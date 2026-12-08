@@ -70,7 +70,6 @@ body{margin:0}
 .chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;font-size:14px;font-weight:400;color:#FFFFFF}
 .chip-nox{background:#2B5C9E}
 .chip-sox{background:#6E45B5}
-.new{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;background:#E5484D;color:#FFFFFF;font-size:11px;font-weight:700;letter-spacing:.04em}
 .badge{display:inline-flex;align-items:center;justify-content:center;min-width:112px;height:28px;padding:0 12px;border-radius:14px;font-size:14px;color:#FFFFFF}
 
 /* Table */
