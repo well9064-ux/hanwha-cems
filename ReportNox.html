@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report &amp; Export · NOx · Hanwha CEMS</title>
+<link rel="stylesheet" href="app.css">
+<style>
+body{margin:0}
+
+body{margin:0}
+.chip{padding:10px 18px;border-radius:6px;border:1px solid #06A63D;background:transparent;color:#06A63D;font-family:inherit;font-size:18px;line-height:24px;font-weight:300;cursor:pointer}
+.chip.on{background:#06A63D;color:#FFFFFF}
+.sec-t{padding:24px 24px 8px;font-size:20px;line-height:30px;letter-spacing:-0.2px}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div style="width: 1920px; height: 1080px; overflow: hidden; font-family: 'HanwhaGothic', sans-serif;">
+  
+
+<div class="app">
+  
+
+<header style="width: 1920px; height: 128px; box-sizing: border-box; background: #2E2E2E; display: flex; align-items: center; justify-content: space-between; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF; font-size: 18px; line-height: 24px; letter-spacing: -0.2px;">
+  <div style="padding: 24px; display: flex; align-items: center; gap: 24px;">
+    <div style="background: #050618; border-radius: 6px; padding: 8px 16px; display: flex; flex-direction: column; gap: 8px;">
+      <div>Current Ship Position : <span style="color: #F37321;">ECA</span></div>
+      <div style="display: flex; gap: 16px;"><span>Latitude: 34.8812</span><span>Longitude: 128.6943</span></div>
+    </div>
+    <div style="background: #050618; border-radius: 6px; padding: 8px 16px; display: flex; flex-direction: column; gap: 8px;">
+      <div style="display: flex; align-items: center;">
+        <span>System Status : </span>
+        <span style="height: 25px; min-width: 25px; box-sizing: border-box; padding: 0 12px; border-radius: 30px; background: #0A6935; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; line-height: 24px; margin-left: 4px;">NORMAL</span>
+      </div>
+      <div style="display: flex; align-items: baseline;">
+        <span>UTC 2026.12.02, 08:42:17</span>
+        <span style="margin-left: 16px;">H<sub style="font-size: 10px;">a</sub> : 12.4g/kg</span>
+        <span style="margin-left: 16px;">T<sub style="font-size: 10px;">a</sub> : 24.6 ℃</span>
+      </div>
+    </div>
+    <a href="Alarm.html" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 70px; height: 70px;">
+      <img src="assets/bell.svg" alt="" style="width: 70px; height: 70px; display: block;">
+      
+        <span style="position: absolute; top: 0; right: 0; min-width: 24px; height: 24px; box-sizing: border-box; padding: 4px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 12px; line-height: 16px; font-weight: 300; text-align: center;">3</span>
+      
+    </a>
+  </div>
+  <div style="padding: 24px 24px 24px 0; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+    <a href="Information.html" aria-label="Information"><img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 188px; height: 48px; display: block;"></a>
+    <div style="display: flex; align-items: center; gap: 4px;">
+      <img src="assets/logout.svg" alt="" style="width: 20px; height: 20px;">
+      <a href="SignIn.html" style="font-size: 16px; line-height: 22px; font-weight: 300; color: #D9E1E5; text-decoration: underline;">Logout</a>
+    </div>
+  </div>
+</header>
+
+  <div class="app-body">
+    <main class="app-main">
+      <div class="cbox">
+        <div style="padding: 24px 24px 0;">
+          <nav class="tabs" aria-label="Report &amp; Export 탭">
+            
+              <a class="tab" href="ReportSummary.html">Summary</a>
+            
+              <a class="tab on" href="ReportNox.html">NOx</a>
+            
+              <a class="tab" href="ReportSox.html">SOx</a>
+            
+              <a class="tab" href="ReportGhg.html">GHG</a>
+            
+          </nav>
+        </div>
+        <div class="divider"></div>
+        <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px; display: flex; flex-direction: column;">
+          <h2 class="tt" style="margin: 0;">Selection of Compliance Report with NOx emission</h2>
+
+          
+            <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px;">
+              <legend class="sec-t" style="padding-left: 0;">Emission Compliance Verification Targets</legend>
+              <div class="panel" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));">
+                <label class="rd" style="height: 48px;"><input type="radio" name="tg" checked><span class="o"></span>ME-P</label>
+                <label class="rd" style="height: 48px;"><input type="radio" name="tg"><span class="o"></span>ME-S</label>
+                <label class="rd" style="height: 48px;"><input type="radio" name="tg"><span class="o"></span>GE-1</label>
+                <label class="rd" style="height: 48px;"><input type="radio" name="tg"><span class="o"></span>GE-2</label>
+                <label class="rd" style="height: 48px;"><input type="radio" name="tg"><span class="o"></span>GE-3</label>
+                <label class="rd" style="height: 48px;"><input type="radio" name="tg"><span class="o"></span>GE-4</label>
+              </div>
+            </fieldset>
+          
+
+          
+          <div style="display: flex; flex-direction: column; gap: 0px;">
+            <h3 class="sec-t" style="margin: 0; padding-left: 0;">Period Select</h3>
+            <div class="panel">
+              <div style="max-width: 800px; display: flex; flex-direction: column;">
+                <span class="h5">Quick Period</span>
+                <div style="height: 12px;"></div>
+                <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                  <button type="button" class="chip">1 Day</button>
+                  <button type="button" class="chip">1 Week</button>
+                  <button type="button" class="chip">1 Month</button>
+                  <button type="button" class="chip">1 Year</button>
+                  <button type="button" class="chip">2 Year</button>
+                </div>
+                <div style="height: 16px;"></div>
+                <span class="h5">Period</span>
+                <div style="height: 8px;"></div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div class="dp" style="flex: 1;"><input aria-label="시작일" value="2026-12-02"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5z" fill="#F4F6F9"></path></svg></div>
+                  <span class="b2">~</span>
+                  <div class="dp" style="flex: 1;"><input aria-label="종료일" value="2026-12-02"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5z" fill="#F4F6F9"></path></svg></div>
+                </div>
+                <div style="height: 16px;"></div>
+                <span class="h5">Time</span>
+                <div style="height: 8px;"></div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div class="dd" style="flex: 1;"><select aria-label="시작 시"><option>00</option></select><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#F4F6F9" stroke-width="1.6"></path></svg></div>
+                  <span style="color: #FFFFFF; font-size: 18px;">:</span>
+                  <div class="dd" style="flex: 1;"><select aria-label="시작 분"><option>00</option></select><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#F4F6F9" stroke-width="1.6"></path></svg></div>
+                  <span class="b2">~</span>
+                  <div class="dd" style="flex: 1;"><select aria-label="종료 시"><option>14</option></select><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#F4F6F9" stroke-width="1.6"></path></svg></div>
+                  <span style="color: #FFFFFF; font-size: 18px;">:</span>
+                  <div class="dd" style="flex: 1;"><select aria-label="종료 분"><option>30</option></select><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#F4F6F9" stroke-width="1.6"></path></svg></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          
+          <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px;">
+            <legend class="sec-t" style="padding-left: 0;">File Types</legend>
+            <div class="panel" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));">
+              <label class="rd" style="height: 48px;"><input type="radio" name="ft" checked><span class="o"></span>PDF File</label>
+              <label class="rd" style="height: 48px;"><input type="radio" name="ft"><span class="o"></span>Excel File</label>
+              <label class="rd" style="height: 48px;"><input type="radio" name="ft"><span class="o"></span>CSV File</label>
+            </div>
+          </fieldset>
+
+          <div style="flex: 1; min-height: 176px; display: flex; align-items: flex-end; justify-content: center; gap: 16px;">
+            <button type="button" class="btn btn-o"><img src="assets/plus.svg" alt="" style="width: 24px; height: 24px;">Report Generation</button>
+            <button type="button" class="btn btn-f"><img src="assets/download.svg" alt="" style="width: 24px; height: 24px;">Export of Report</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 256px; height: 832px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; border-bottom: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="Overview.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Overview</a>
+  
+    <a href="TrendGas.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Trend View</a>
+  
+    <a href="SystemStatus.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Status</a>
+  
+    <a href="History.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="Alarm.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Alarm</a>
+  
+    <a href="ReportSummary.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321;">Report &amp; Export</a>
+  
+    <a href="ManualCalibration.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Manual Operation</a>
+  
+    <a href="SettingSystem.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Setting</a>
+  
+    <a href="Information.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1920px; height: 120px; box-sizing: border-box; padding: 32px; background: #2E2E2E; display: flex; align-items: center; justify-content: space-between; font-family: 'HanwhaGothic', sans-serif; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 56px;">
+    <div style="display: flex; align-items: center;">
+      <span>Ship Name</span><span style="color: #F37321;"> : HO VICTORY</span>
+      <span style="margin-left: 56px;">Ship Type</span><span style="color: #F37321;"> : LNG Carrier</span>
+      <span style="margin-left: 56px;">IMO No.</span><span style="color: #F37321;"> : 9876543</span>
+    </div>
+    <div style="display: flex; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 8px;"><span>Gas Flowrate</span><span>Operating Mode</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px; color: #F37321;"><span>: Carbon Balance Mode</span><span>: Auto Mode</span></div>
+    </div>
+  </div>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="width: 168px; height: 50px;">
+</footer>
+
+</div>
+
+</div>
+
+</div>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+/* CEMS 리모트 앱 공통 스타일 — lib/shared/resources (colors.dart, styles.dart) 및 widgets/components 기준 */
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+
+body{margin:0}
+
+/* 앱 프레임: Header 128 / Body 832 (본문 1664 + Sidebar 256) / Footer 120 */
+.app{width:1920px;height:1080px;display:flex;flex-direction:column;background:#494949;font-family:'HanwhaGothic',sans-serif;color:#F4F6F9;overflow:hidden;position:relative}
+.app *{box-sizing:border-box}
+.app-body{display:flex;height:832px}
+.app-main{width:1664px;height:832px;padding:16px}
+.cbox{height:800px;background:#1F242D;border:1px solid #667085;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+
+/* Typography */
+.h1{font-size:40px;line-height:56px;letter-spacing:-0.6px;font-weight:400}
+.h3{font-size:24px;line-height:32px;letter-spacing:-0.6px;font-weight:400}
+.h4{font-size:20px;line-height:30px;letter-spacing:-0.2px;font-weight:400}
+.h5{font-size:18px;line-height:24px;letter-spacing:-0.2px;font-weight:400}
+.h6{font-size:16px;line-height:24px;letter-spacing:-0.2px;font-weight:400}
+.s2{font-size:14px;line-height:20px;font-weight:400;color:#D9E1E5}
+.s3{font-size:12px;line-height:18px;font-weight:400;color:#D9E1E5}
+.b1{font-size:20px;line-height:26px;letter-spacing:-0.2px;font-weight:300}
+.b2{font-size:18px;line-height:24px;letter-spacing:-0.2px;font-weight:300}
+.b3{font-size:16px;line-height:22px;font-weight:300;color:#D9E1E5}
+.b4{font-size:14px;line-height:20px;font-weight:300;color:#D9E1E5}
+.c1{font-size:12px;line-height:16px;font-weight:300;color:#D9E1E5}
+
+/* Buttons (AppButton) */
+.btn{height:48px;padding:0 24px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:18px;line-height:24px;letter-spacing:-0.2px;font-weight:400;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn-f{background:#21A3E6;color:#FFFFFF;border:none}
+.btn-f:hover{background:#45BEFC}
+.btn-o{background:#243043;color:#21A3E6;border:1px solid #0A72F2}
+.btn-o:hover{background:#667085}
+.btn-r{background:#243043;color:#E31409;border:1px solid #B71818}
+.btn-o:disabled,.btn-r:disabled{background:#050618;border-color:#585A64;color:#C4D2E0;opacity:.6;cursor:default}
+.btn-f:disabled{background:#494949;color:#C4D2E0;opacity:.6;cursor:default}
+.btn-sm{height:40px;width:135px;padding:0}
+
+/* Inputs */
+.inp{height:48px;background:#050618;border:1px solid #9E9E9E;border-radius:4px;color:#F4F6F9;font-family:inherit;font-size:18px;line-height:24px;font-weight:300;letter-spacing:-0.2px;padding:12px 16px;outline:none}
+.inp::placeholder{color:#667085}
+.inp:disabled{background:#29303B;border-color:#BAC7D5;color:#F4F6F9}
+.inp.c{text-align:center}
+.dd{position:relative;height:56px;background:#050618;border:1px solid #BAC7D5;border-radius:4px;display:flex;align-items:center;padding:0 16px;font-size:16px;line-height:22px;font-weight:300;color:#F4F6F9}
+.dd select{appearance:none;-webkit-appearance:none;background:transparent;border:none;color:inherit;font:inherit;flex:1;outline:none;padding:0}
+.dd svg{flex:none}
+.dp{height:56px;border:1px solid #BAC7D5;border-radius:4px;display:flex;align-items:center;gap:8px;padding:0 16px;font-size:16px;line-height:22px;font-weight:300;color:#F4F6F9}
+.dp input{background:transparent;border:none;color:inherit;font:inherit;flex:1;min-width:0;outline:none;padding:0}
+.dp input::placeholder{color:#667085}
+
+/* Radio / Checkbox (Material, 흰 링 → 선택 시 #21A3E6) */
+.rd,.ck{display:inline-flex;align-items:center;gap:10px;font-size:18px;line-height:24px;font-weight:300;letter-spacing:-0.2px;color:#F4F6F9;cursor:pointer;position:relative;min-height:32px;white-space:nowrap}
+.rd input,.ck input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.rd .o{width:20px;height:20px;border:2px solid #FFFFFF;border-radius:50%;flex:none;margin:0 2px}
+.rd input:checked + .o{border-color:#21A3E6;background:radial-gradient(circle,#21A3E6 0 4.5px,transparent 5px)}
+.rd input:disabled + .o{border-color:#C4D2E0}
+.ck .o{width:18px;height:18px;border:1px solid #FFFFFF;border-radius:2px;flex:none;margin:0 3px;display:flex;align-items:center;justify-content:center}
+.ck .o svg{visibility:hidden}
+.ck input:checked + .o{background:#21A3E6;border-color:#21A3E6}
+.ck input:checked + .o svg{visibility:visible}
+
+/* Tabs (CommonTabBar) */
+.tabs{display:flex}
+.tab{flex:1;height:48px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:24px;letter-spacing:-0.2px;color:#06A63D;border-top:1px solid #667085;border-left:1px solid #667085;text-decoration:none}
+.tab:first-child{border-top-left-radius:4px}
+.tab:last-child{border-top-right-radius:4px;border-right:1px solid #667085}
+.tab.on{background:#06A63D;border-color:#06A63D;color:#FFFFFF;font-weight:700}
+.divider{height:1px;background:#667085;flex:none}
+
+/* Section */
+.tt{border-left:4px solid #21A3E6;padding-left:19px;font-size:24px;line-height:32px;letter-spacing:-0.6px}
+.panel{background:#29303B;border-radius:6px;padding:16px 32px}
+
+/* Badge (AppBadge) */
+.badge{display:inline-flex;align-items:center;justify-content:center;width:137px;height:25px;border-radius:30px;font-size:16px;line-height:24px;letter-spacing:-0.2px;color:#F4F6F9}
+
+/* Modal (AppModal) */
+.scrim{position:absolute;inset:0;background:rgba(88,90,100,0.8);backdrop-filter:blur(1.13px);display:flex;align-items:center;justify-content:center;z-index:10}
+.modal{background:#050618;border-radius:4px;padding:16px;display:flex;flex-direction:column}
+.modal-head{display:flex;align-items:center;justify-content:space-between}
+.icon-btn{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:none;cursor:pointer;padding:0}
+.modal-foot{display:flex;justify-content:flex-end;gap:16px}

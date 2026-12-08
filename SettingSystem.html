@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Setting · Hanwha CEMS</title>
+<link rel="stylesheet" href="app.css">
+<style>
+
+body{margin:0}
+.fr{display:flex;align-items:center;gap:16px}
+.fr > label,.fr > span.lb{width:160px;flex:none;font-size:20px;line-height:30px;letter-spacing:-0.2px}
+.sec-t{margin:0;padding:24px 24px 8px;font-size:20px;line-height:30px;letter-spacing:-0.2px;font-weight:400}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;row-gap:16px}
+.sg .c{display:flex;align-items:center;gap:8px;height:40px}
+.sg .c label{width:182px;flex:none;font-size:20px;line-height:30px;letter-spacing:-0.2px}
+.sg .inp{flex:1;min-width:0;height:40px;padding:8px 16px}
+.mc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:18px;row-gap:12px}
+.mc .c{display:flex;align-items:center;gap:8px;height:52px}
+.mc .l{width:38px;text-align:right;font-size:18px;line-height:24px;font-weight:300}
+.mc .inp{width:80px;height:40px;padding:8px}
+.mc .u{width:50px;font-size:18px;line-height:24px;font-weight:300}
+.pt{border:1px solid #667085;border-radius:6px;overflow:hidden;background:#1F242D}
+.pt table{width:100%;border-collapse:collapse;table-layout:fixed}
+.pt th{background:#050618;padding:12.5px 12px;font-size:18px;font-weight:700;border-bottom:0.5px solid #667085}
+.pt td{height:70px;text-align:center;border-bottom:0.5px solid #667085;font-size:20px;line-height:26px;font-weight:300}
+.pt tr:last-child td{border-bottom:none}
+.pt .p1{border-right:0.5px solid #667085}
+.pt .vc{display:flex;align-items:center;justify-content:center;gap:8px}
+.pt .vc .inp{width:90px}
+.at{width:100%;border-collapse:collapse;table-layout:fixed}
+.at th{height:80px;background:#050618;font-size:24px;line-height:32px;letter-spacing:-0.6px;font-weight:400;padding:12px 16px}
+.at td{height:60px;background:#1F242D;border-bottom:1px solid #667085;text-align:center;font-size:20px;line-height:26px;font-weight:300;padding:0 16px}
+.pg{display:flex;align-items:center;justify-content:center;background:#050618;border:1px solid #667085;border-radius:4px;color:#FFFFFF;font-family:inherit;cursor:pointer}
+.pg.ic{width:42px;height:42px;padding:0}
+.pg.n{padding:5px 14px;font-size:20px;line-height:30px}
+.pg.on{background:#21A3E6}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div class="app">
+  
+
+<header style="width: 1920px; height: 128px; box-sizing: border-box; background: #2E2E2E; display: flex; align-items: center; justify-content: space-between; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF; font-size: 18px; line-height: 24px; letter-spacing: -0.2px;">
+  <div style="padding: 24px; display: flex; align-items: center; gap: 24px;">
+    <div style="background: #050618; border-radius: 6px; padding: 8px 16px; display: flex; flex-direction: column; gap: 8px;">
+      <div>Current Ship Position : <span style="color: #F37321;">ECA</span></div>
+      <div style="display: flex; gap: 16px;"><span>Latitude: 34.8812</span><span>Longitude: 128.6943</span></div>
+    </div>
+    <div style="background: #050618; border-radius: 6px; padding: 8px 16px; display: flex; flex-direction: column; gap: 8px;">
+      <div style="display: flex; align-items: center;">
+        <span>System Status : </span>
+        <span style="height: 25px; min-width: 25px; box-sizing: border-box; padding: 0 12px; border-radius: 30px; background: #0A6935; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; line-height: 24px; margin-left: 4px;">NORMAL</span>
+      </div>
+      <div style="display: flex; align-items: baseline;">
+        <span>UTC 2026.12.02, 08:42:17</span>
+        <span style="margin-left: 16px;">H<sub style="font-size: 10px;">a</sub> : 12.4g/kg</span>
+        <span style="margin-left: 16px;">T<sub style="font-size: 10px;">a</sub> : 24.6 ℃</span>
+      </div>
+    </div>
+    <a href="Alarm.html" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 70px; height: 70px;">
+      <img src="assets/bell.svg" alt="" style="width: 70px; height: 70px; display: block;">
+      
+        <span style="position: absolute; top: 0; right: 0; min-width: 24px; height: 24px; box-sizing: border-box; padding: 4px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 12px; line-height: 16px; font-weight: 300; text-align: center;">3</span>
+      
+    </a>
+  </div>
+  <div style="padding: 24px 24px 24px 0; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+    <a href="Information.html" aria-label="Information"><img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 188px; height: 48px; display: block;"></a>
+    <div style="display: flex; align-items: center; gap: 4px;">
+      <img src="assets/logout.svg" alt="" style="width: 20px; height: 20px;">
+      <a href="SignIn.html" style="font-size: 16px; line-height: 22px; font-weight: 300; color: #D9E1E5; text-decoration: underline;">Logout</a>
+    </div>
+  </div>
+</header>
+
+  <div class="app-body">
+    <main class="app-main">
+      <div class="cbox">
+        <div style="height: 24px; flex: none;"></div>
+        <div style="padding: 0 24px;">
+          <nav class="tabs" aria-label="System Setting 탭">
+            
+              <a class="tab on" href="SettingSystem.html">System Configuration</a>
+            
+              <a class="tab" href="SettingMeasure.html">Measure Configuration</a>
+            
+              <a class="tab" href="SettingParameter.html">Parameter Configuration</a>
+            
+              <a class="tab" href="SettingAccount.html">Account Management</a>
+            
+          </nav>
+        </div>
+        <div class="divider"></div>
+        <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+
+          
+          
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <h2 class="tt" style="margin: 0;">System Settings</h2>
+              <button type="button" class="btn btn-f" style="min-width: 91px;">Save</button>
+            </div>
+            <div>
+              <div style="padding: 0 24px; display: flex; flex-direction: column;">
+                <div class="fr"><label for="s-name">Ship Name</label><input id="s-name" class="inp" style="width: 354px;" value="HO VICTORY"></div>
+                <div style="height: 16px;"></div>
+                <div class="fr"><label for="s-imo">IMO No.</label><input id="s-imo" class="inp" style="width: 354px;" value="9876543"></div>
+                <div style="height: 16px;"></div>
+                <div class="fr"><label for="s-type">Ship Type</label><input id="s-type" class="inp" style="width: 354px;" value="LNG Carrier"></div>
+                <div style="height: 16px;"></div>
+                <div class="fr" role="radiogroup" aria-label="Gas Flowrate">
+                  <span class="lb">Gas Flowrate</span>
+                  <div style="display: flex; gap: 24px;">
+                    <label class="rd" style="padding-right: 8px;"><input type="radio" name="gf"><span class="o"></span>Direct Measurement</label>
+                    <label class="rd" style="padding-right: 8px;"><input type="radio" name="gf" checked><span class="o"></span>Carbon Balance</label>
+                    <label class="rd" style="padding-right: 8px;"><input type="radio" name="gf"><span class="o"></span>Air And Fuel Measurement</label>
+                  </div>
+                </div>
+                <div style="height: 24px;"></div>
+                <div class="fr"><label for="s-mp">Measuring Points</label><input id="s-mp" class="inp c" style="width: 120px;" placeholder="count" value="6"></div>
+              </div>
+              <h3 class="sec-t">Measuring Stack Name Setting</h3>
+              <div class="panel sg" style="padding: 24px 32px;">
+                
+                  <div class="c"><label>#1 Position Name</label><input class="inp c" aria-label="#1 Position Name" value="ME-P"></div>
+                
+                  <div class="c"><label>#2 Position Name</label><input class="inp c" aria-label="#2 Position Name" value="ME-S"></div>
+                
+                  <div class="c"><label>#3 Position Name</label><input class="inp c" aria-label="#3 Position Name" value="GE-1"></div>
+                
+                  <div class="c"><label>#4 Position Name</label><input class="inp c" aria-label="#4 Position Name" value="GE-2"></div>
+                
+                  <div class="c"><label>#5 Position Name</label><input class="inp c" aria-label="#5 Position Name" value="GE-3"></div>
+                
+                  <div class="c"><label>#6 Position Name</label><input class="inp c" aria-label="#6 Position Name" value="GE-4"></div>
+                
+              </div>
+              <h3 class="sec-t">Communication Setting</h3>
+              <div style="background: #29303B; padding: 16px 32px;">
+                <a href="SettingModbusModal.html" class="btn btn-o" style="height: 40px;">Modbus RTU</a>
+              </div>
+            </div>
+          
+
+          
+          
+
+          
+          
+
+          
+          
+
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 256px; height: 832px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; border-bottom: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="Overview.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Overview</a>
+  
+    <a href="TrendGas.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Trend View</a>
+  
+    <a href="SystemStatus.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Status</a>
+  
+    <a href="History.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="Alarm.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Alarm</a>
+  
+    <a href="ReportSummary.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Report &amp; Export</a>
+  
+    <a href="ManualCalibration.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Manual Operation</a>
+  
+    <a href="SettingSystem.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321;">System Setting</a>
+  
+    <a href="Information.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1920px; height: 120px; box-sizing: border-box; padding: 32px; background: #2E2E2E; display: flex; align-items: center; justify-content: space-between; font-family: 'HanwhaGothic', sans-serif; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 56px;">
+    <div style="display: flex; align-items: center;">
+      <span>Ship Name</span><span style="color: #F37321;"> : HO VICTORY</span>
+      <span style="margin-left: 56px;">Ship Type</span><span style="color: #F37321;"> : LNG Carrier</span>
+      <span style="margin-left: 56px;">IMO No.</span><span style="color: #F37321;"> : 9876543</span>
+    </div>
+    <div style="display: flex; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 8px;"><span>Gas Flowrate</span><span>Operating Mode</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px; color: #F37321;"><span>: Carbon Balance Mode</span><span>: Auto Mode</span></div>
+    </div>
+  </div>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="width: 168px; height: 50px;">
+</footer>
+
+</div>
+
+</div>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});})();
+</script>
+</body>
+</html>

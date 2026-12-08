@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header · Hanwha CEMS</title>
+<link rel="stylesheet" href="app.css">
+<style>
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:128px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<header style="width: 1920px; height: 128px; box-sizing: border-box; background: #2E2E2E; display: flex; align-items: center; justify-content: space-between; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF; font-size: 18px; line-height: 24px; letter-spacing: -0.2px;">
+  <div style="padding: 24px; display: flex; align-items: center; gap: 24px;">
+    <div style="background: #050618; border-radius: 6px; padding: 8px 16px; display: flex; flex-direction: column; gap: 8px;">
+      <div>Current Ship Position : <span style="color: #F37321;">ECA</span></div>
+      <div style="display: flex; gap: 16px;"><span>Latitude: 34.8812</span><span>Longitude: 128.6943</span></div>
+    </div>
+    <div style="background: #050618; border-radius: 6px; padding: 8px 16px; display: flex; flex-direction: column; gap: 8px;">
+      <div style="display: flex; align-items: center;">
+        <span>System Status : </span>
+        <span style="height: 25px; min-width: 25px; box-sizing: border-box; padding: 0 12px; border-radius: 30px; background: #0A6935; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; line-height: 24px; margin-left: 4px;">NORMAL</span>
+      </div>
+      <div style="display: flex; align-items: baseline;">
+        <span>UTC 2026.12.02, 08:42:17</span>
+        <span style="margin-left: 16px;">H<sub style="font-size: 10px;">a</sub> : 12.4g/kg</span>
+        <span style="margin-left: 16px;">T<sub style="font-size: 10px;">a</sub> : 24.6 ℃</span>
+      </div>
+    </div>
+    <a href="Alarm.html" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 70px; height: 70px;">
+      <img src="assets/bell.svg" alt="" style="width: 70px; height: 70px; display: block;">
+      
+        <span style="position: absolute; top: 0; right: 0; min-width: 24px; height: 24px; box-sizing: border-box; padding: 4px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 12px; line-height: 16px; font-weight: 300; text-align: center;">3</span>
+      
+    </a>
+  </div>
+  <div style="padding: 24px 24px 24px 0; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+    <a href="Information.html" aria-label="Information"><img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 188px; height: 48px; display: block;"></a>
+    <div style="display: flex; align-items: center; gap: 4px;">
+      <img src="assets/logout.svg" alt="" style="width: 20px; height: 20px;">
+      <a href="SignIn.html" style="font-size: 16px; line-height: 22px; font-weight: 300; color: #D9E1E5; text-decoration: underline;">Logout</a>
+    </div>
+  </div>
+</header>
+
+</div>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1920,innerHeight/128);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});})();
+</script>
+</body>
+</html>

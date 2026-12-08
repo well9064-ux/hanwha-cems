@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEMS 리모트 앱 화면 목록 · Hanwha CEMS</title>
+<link rel="stylesheet" href="app.css">
+<style>
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+a{color:#F37321;text-decoration:none}a:hover{color:#F89B6C}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 72px 96px; background: #2E2E2E; color: #FFFFFF; font-family: 'HanwhaGothic', sans-serif; display: flex; flex-direction: column; gap: 48px;">
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="font-size: 16px; line-height: 24px; color: #BAC7D5; letter-spacing: 0.08em;">hanwha-remote-application-client · Flutter Desktop (Windows)</div>
+      <h1 style="margin: 0; font-size: 40px; line-height: 56px; font-weight: 400; letter-spacing: -0.6px;">CEMS 리모트 앱 — 구현 화면 목록</h1>
+      <div style="font-size: 18px; line-height: 24px; font-weight: 300; color: #D0D5DD;">기준 해상도 1920 × 1080 (코드의 LayoutType.lg) · 데이터 값은 코드의 필드 구조를 따른 예시값</div>
+    </div>
+    <img src="assets/logo-cems.png" alt="CEMS 로고" style="width: 282px; height: 72px;">
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; flex-grow: 1;">
+    
+      <div style="background: #1F242D; border: 1px solid #667085; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: baseline; gap: 12px;">
+          <span style="font-size: 18px; color: #F37321; font-weight: 700;">01</span>
+          <span style="font-size: 22px; line-height: 30px;">로그인</span>
+        </div>
+        <div style="font-size: 14px; line-height: 20px; color: #BAC7D5; font-family: ui-monospace, Menlo, monospace;">/sign-in</div>
+        <div style="height: 1px; background: #585A64;"></div>
+        
+          <a href="SignIn.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Sign In</a>
+        
+        <div style="margin-top: auto; font-size: 12px; line-height: 16px; color: #98A2B3; font-family: ui-monospace, Menlo, monospace;">features/sign_in</div>
+      </div>
+    
+      <div style="background: #1F242D; border: 1px solid #667085; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: baseline; gap: 12px;">
+          <span style="font-size: 18px; color: #F37321; font-weight: 700;">02</span>
+          <span style="font-size: 22px; line-height: 30px;">Overview</span>
+        </div>
+        <div style="font-size: 14px; line-height: 20px; color: #BAC7D5; font-family: ui-monospace, Menlo, monospace;">/overview</div>
+        <div style="height: 1px; background: #585A64;"></div>
+        
+          <a href="Overview.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Overview</a>
+        
+        <div style="margin-top: auto; font-size: 12px; line-height: 16px; color: #98A2B3; font-family: ui-monospace, Menlo, monospace;">features/overview</div>
+      </div>
+    
+      <div style="background: #1F242D; border: 1px solid #667085; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: baseline; gap: 12px;">
+          <span style="font-size: 18px; color: #F37321; font-weight: 700;">03</span>
+          <span style="font-size: 22px; line-height: 30px;">Trend View</span>
+        </div>
+        <div style="font-size: 14px; line-height: 20px; color: #BAC7D5; font-family: ui-monospace, Menlo, monospace;">/trend-view</div>
+        <div style="height: 1px; background: #585A64;"></div>
+        
+          <a href="TrendGas.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Gas 탭</a>
+        
+          <a href="TrendTime.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Time 탭</a>
+        
+        <div style="margin-top: auto; font-size: 12px; line-height: 16px; color: #98A2B3; font-family: ui-monospace, Menlo, monospace;">features/trend_view</div>
+      </div>
+    
+      <div style="background: #1F242D; border: 1px solid #667085; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: baseline; gap: 12px;">
+          <span style="font-size: 18px; color: #F37321; font-weight: 700;">04</span>
+          <span style="font-size: 22px; line-height: 30px;">System Status</span>
+        </div>
+        <div style="font-size: 14px; line-height: 20px; color: #BAC7D5; font-family: ui-monospace, Menlo, monospace;">/system-status</div>
+        <div style="height: 1px; background: #585A64;"></div>
+        
+          <a href="SystemStatus.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ System Status</a>
+        
+        <div style="margin-top: auto; font-size: 12px; line-height: 16px; color: #98A2B3; font-family: ui-monospace, Menlo, monospace;">features/system_status</div>
+      </div>
+    
+      <div style="background: #1F242D; border: 1px solid #667085; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: baseline; gap: 12px;">
+          <span style="font-size: 18px; color: #F37321; font-weight: 700;">05</span>
+          <span style="font-size: 22px; line-height: 30px;">History</span>
+        </div>
+        <div style="font-size: 14px; line-height: 20px; color: #BAC7D5; font-family: ui-monospace, Menlo, monospace;">/history</div>
+        <div style="height: 1px; background: #585A64;"></div>
+        
+          <a href="History.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ History 목록</a>
+        
+          <a href="HistoryExportModal.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Export 모달</a>
+        
+          <a href="HistoryInfoModal.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Information 모달</a>
+        
+        <div style="margin-top: auto; font-size: 12px; line-height: 16px; color: #98A2B3; font-family: ui-monospace, Menlo, monospace;">features/history</div>
+      </div>
+    
+      <div style="background: #1F242D; border: 1px solid #667085; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: baseline; gap: 12px;">
+          <span style="font-size: 18px; color: #F37321; font-weight: 700;">06</span>
+          <span style="font-size: 22px; line-height: 30px;">Alarm</span>
+        </div>
+        <div style="font-size: 14px; line-height: 20px; color: #BAC7D5; font-family: ui-monospace, Menlo, monospace;">/alarm</div>
+        <div style="height: 1px; background: #585A64;"></div>
+        
+          <a href="Alarm.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Alarm</a>
+        
+        <div style="margin-top: auto; font-size: 12px; line-height: 16px; color: #98A2B3; font-family: ui-monospace, Menlo, monospace;">features/alarm</div>
+      </div>
+    
+      <div style="background: #1F242D; border: 1px solid #667085; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: baseline; gap: 12px;">
+          <span style="font-size: 18px; color: #F37321; font-weight: 700;">07</span>
+          <span style="font-size: 22px; line-height: 30px;">Report &amp; Export</span>
+        </div>
+        <div style="font-size: 14px; line-height: 20px; color: #BAC7D5; font-family: ui-monospace, Menlo, monospace;">/report-and-export</div>
+        <div style="height: 1px; background: #585A64;"></div>
+        
+          <a href="ReportSummary.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Summary</a>
+        
+          <a href="ReportNox.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ NOx</a>
+        
+          <a href="ReportSox.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ SOx</a>
+        
+          <a href="ReportGhg.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ GHG</a>
+        
+        <div style="margin-top: auto; font-size: 12px; line-height: 16px; color: #98A2B3; font-family: ui-monospace, Menlo, monospace;">features/report_and_export</div>
+      </div>
+    
+      <div style="background: #1F242D; border: 1px solid #667085; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: baseline; gap: 12px;">
+          <span style="font-size: 18px; color: #F37321; font-weight: 700;">08</span>
+          <span style="font-size: 22px; line-height: 30px;">Manual Operation</span>
+        </div>
+        <div style="font-size: 14px; line-height: 20px; color: #BAC7D5; font-family: ui-monospace, Menlo, monospace;">/manual-operation</div>
+        <div style="height: 1px; background: #585A64;"></div>
+        
+          <a href="ManualCalibration.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Calibration</a>
+        
+          <a href="ManualMeasuring.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Measuring</a>
+        
+          <a href="ManualLeakage.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Leakage Test</a>
+        
+          <a href="ManualConfirmDialog.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ 실행 확인 다이얼로그</a>
+        
+          <a href="ManualPurge.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Purge (숨김 탭)</a>
+        
+          <a href="ManualSystemCheck.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ System Check (숨김 탭)</a>
+        
+        <div style="margin-top: auto; font-size: 12px; line-height: 16px; color: #98A2B3; font-family: ui-monospace, Menlo, monospace;">features/manual_operation</div>
+      </div>
+    
+      <div style="background: #1F242D; border: 1px solid #667085; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: baseline; gap: 12px;">
+          <span style="font-size: 18px; color: #F37321; font-weight: 700;">09</span>
+          <span style="font-size: 22px; line-height: 30px;">Information</span>
+        </div>
+        <div style="font-size: 14px; line-height: 20px; color: #BAC7D5; font-family: ui-monospace, Menlo, monospace;">/information</div>
+        <div style="height: 1px; background: #585A64;"></div>
+        
+          <a href="Information.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Information</a>
+        
+          <a href="InformationManualModal.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Manual Select 모달</a>
+        
+        <div style="margin-top: auto; font-size: 12px; line-height: 16px; color: #98A2B3; font-family: ui-monospace, Menlo, monospace;">features/information</div>
+      </div>
+    
+      <div style="background: #1F242D; border: 1px solid #667085; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: baseline; gap: 12px;">
+          <span style="font-size: 18px; color: #F37321; font-weight: 700;">10</span>
+          <span style="font-size: 22px; line-height: 30px;">System Setting</span>
+        </div>
+        <div style="font-size: 14px; line-height: 20px; color: #BAC7D5; font-family: ui-monospace, Menlo, monospace;">/system-setting</div>
+        <div style="height: 1px; background: #585A64;"></div>
+        
+          <a href="SettingSystem.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ System Configuration</a>
+        
+          <a href="SettingModbusModal.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Modbus 설정 모달</a>
+        
+          <a href="SettingMeasure.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Measure Configuration</a>
+        
+          <a href="SettingParameter.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Parameter Configuration</a>
+        
+          <a href="SettingAccount.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Account Management</a>
+        
+          <a href="SettingAccountAddModal.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Add Customer 모달</a>
+        
+        <div style="margin-top: auto; font-size: 12px; line-height: 16px; color: #98A2B3; font-family: ui-monospace, Menlo, monospace;">features/system_setting</div>
+      </div>
+    
+      <div style="background: #1F242D; border: 1px solid #667085; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: baseline; gap: 12px;">
+          <span style="font-size: 18px; color: #F37321; font-weight: 700;">—</span>
+          <span style="font-size: 22px; line-height: 30px;">공통 레이아웃</span>
+        </div>
+        <div style="font-size: 14px; line-height: 20px; color: #BAC7D5; font-family: ui-monospace, Menlo, monospace;">shared/layouts</div>
+        <div style="height: 1px; background: #585A64;"></div>
+        
+          <a href="Header.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Header</a>
+        
+          <a href="Sidebar.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Sidebar</a>
+        
+          <a href="Footer.html" style="font-size: 16px; line-height: 22px; font-weight: 300;">→ Footer</a>
+        
+        <div style="margin-top: auto; font-size: 12px; line-height: 16px; color: #98A2B3; font-family: ui-monospace, Menlo, monospace;">header · sidebar · footer</div>
+      </div>
+    
+  </div>
+
+  <div style="display: flex; gap: 32px; font-size: 14px; line-height: 20px; color: #D0D5DD; font-weight: 300;">
+    <span>공통 레이아웃: Header(128) · Sidebar(256, 우측) · Footer(120) · 본문 padding 16</span>
+    <span>관리자 전용 메뉴: Manual Operation · System Setting</span>
+  </div>
+</div>
+
+</div>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});})();
+</script>
+</body>
+</html>

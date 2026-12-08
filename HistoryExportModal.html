@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History · Export 모달 · Hanwha CEMS</title>
+<link rel="stylesheet" href="app.css">
+<style>
+body{margin:0}
+
+body{margin:0}
+.ht{width:100%;border-collapse:collapse;table-layout:fixed}
+.ht th{height:80px;background:#050618;border-bottom:0.5px solid #667085;padding:12.5px 12px;font-size:18px;font-weight:700;color:#F4F6F9}
+.ht th:first-child{border-top-left-radius:6px}
+.ht th:last-child{border-top-right-radius:6px}
+.ht td{height:55px;border-bottom:0.5px solid #667085;text-align:center;font-size:20px;line-height:30px;letter-spacing:-0.2px;padding:0 12px}
+.ht td.d{text-align:left}
+.srt{display:inline-flex;align-items:center;gap:4px}
+.fab{width:74px;height:48px;padding:0;border-radius:4px;background:#243043;border:1px solid #0A72F2;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div style="position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: 'HanwhaGothic', sans-serif; color: #F4F6F9;">
+  
+
+<div class="app">
+  
+
+<header style="width: 1920px; height: 128px; box-sizing: border-box; background: #2E2E2E; display: flex; align-items: center; justify-content: space-between; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF; font-size: 18px; line-height: 24px; letter-spacing: -0.2px;">
+  <div style="padding: 24px; display: flex; align-items: center; gap: 24px;">
+    <div style="background: #050618; border-radius: 6px; padding: 8px 16px; display: flex; flex-direction: column; gap: 8px;">
+      <div>Current Ship Position : <span style="color: #F37321;">ECA</span></div>
+      <div style="display: flex; gap: 16px;"><span>Latitude: 34.8812</span><span>Longitude: 128.6943</span></div>
+    </div>
+    <div style="background: #050618; border-radius: 6px; padding: 8px 16px; display: flex; flex-direction: column; gap: 8px;">
+      <div style="display: flex; align-items: center;">
+        <span>System Status : </span>
+        <span style="height: 25px; min-width: 25px; box-sizing: border-box; padding: 0 12px; border-radius: 30px; background: #0A6935; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; line-height: 24px; margin-left: 4px;">NORMAL</span>
+      </div>
+      <div style="display: flex; align-items: baseline;">
+        <span>UTC 2026.12.02, 08:42:17</span>
+        <span style="margin-left: 16px;">H<sub style="font-size: 10px;">a</sub> : 12.4g/kg</span>
+        <span style="margin-left: 16px;">T<sub style="font-size: 10px;">a</sub> : 24.6 ℃</span>
+      </div>
+    </div>
+    <a href="Alarm.html" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 70px; height: 70px;">
+      <img src="assets/bell.svg" alt="" style="width: 70px; height: 70px; display: block;">
+      
+        <span style="position: absolute; top: 0; right: 0; min-width: 24px; height: 24px; box-sizing: border-box; padding: 4px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 12px; line-height: 16px; font-weight: 300; text-align: center;">3</span>
+      
+    </a>
+  </div>
+  <div style="padding: 24px 24px 24px 0; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+    <a href="Information.html" aria-label="Information"><img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 188px; height: 48px; display: block;"></a>
+    <div style="display: flex; align-items: center; gap: 4px;">
+      <img src="assets/logout.svg" alt="" style="width: 20px; height: 20px;">
+      <a href="SignIn.html" style="font-size: 16px; line-height: 22px; font-weight: 300; color: #D9E1E5; text-decoration: underline;">Logout</a>
+    </div>
+  </div>
+</header>
+
+  <div class="app-body">
+    <main class="app-main">
+      <div class="cbox">
+        <div style="padding: 24px; display: flex; align-items: flex-start;">
+          <div style="flex: 375; min-width: 0;">
+            <a href="HistoryExportModal.html" class="btn btn-f"><img src="assets/download-25.svg" alt="" style="width: 25px; height: 24px;">Export</a>
+          </div>
+          <div style="flex: 618; min-width: 0; display: flex; align-items: flex-start;">
+            <div class="dp" style="flex: 1;"><input aria-label="시작일" placeholder="Select a date" value="2026-11-25"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5z" fill="#F4F6F9"></path></svg></div>
+            <span class="b2" style="margin: 16px 8px 0;">~</span>
+            <div class="dp" style="flex: 1;"><input aria-label="종료일" placeholder="Select a date" value="2026-12-02"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5z" fill="#F4F6F9"></path></svg></div>
+            <button type="button" class="btn btn-o" style="margin-left: 12px;"><img src="assets/search.svg" alt="" style="width: 19px; height: 19px;">Search</button>
+            <button type="button" class="btn btn-o" style="margin-left: 12px;">Reset</button>
+            <a href="HistoryInfoModal.html" aria-label="Type 설명 보기" style="margin-left: 12px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 18px;"><img src="assets/info.svg" alt="" style="width: 24px; height: 24px;"></a>
+          </div>
+        </div>
+        <div style="flex: 1; position: relative; overflow: hidden; background: #1F242D; border-radius: 6px;">
+          <table class="ht">
+            <colgroup><col style="width: 18.75%;"><col style="width: 15.625%;"><col style="width: 18.75%;"><col style="width: 46.875%;"></colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col"><span class="srt">Time <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8L15.2 9l1.4-1.4L12 3 7.4 7.6 8.8 9zm0 12.4L8.8 15l-1.4 1.4L12 21l4.6-4.6-1.4-1.4z" fill="#BAC7D5"></path></svg></span></th>
+                <th scope="col"><span class="srt">Type <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8L15.2 9l1.4-1.4L12 3 7.4 7.6 8.8 9zm0 12.4L8.8 15l-1.4 1.4L12 21l4.6-4.6-1.4-1.4z" fill="#BAC7D5"></path></svg></span></th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+                <tr><td>2026-12-02</td><td>10:23:45</td><td><span class="badge" style="background: #21A3E6;">Information</span></td><td class="d">User 'admin' logged in</td></tr>
+              
+                <tr><td>2026-12-02</td><td>10:21:02</td><td><span class="badge" style="background: #3322F2;">Command</span></td><td class="d">Measuring run command sent (ME-P)</td></tr>
+              
+                <tr><td>2026-12-02</td><td>10:18:37</td><td><span class="badge" style="background: #0A6935;">Normal</span></td><td class="d">Measure configuration saved</td></tr>
+              
+                <tr><td>2026-12-02</td><td>09:55:10</td><td><span class="badge" style="background: #640D0D;">Fail</span></td><td class="d">Calibration command failed</td></tr>
+              
+                <tr><td>2026-12-02</td><td>09:40:29</td><td><span class="badge" style="background: #21A3E6;">Information</span></td><td class="d">Report exported (PDF)</td></tr>
+              
+                <tr><td>2026-12-02</td><td>09:12:03</td><td><span class="badge" style="background: #3322F2;">Command</span></td><td class="d">Auto Select command</td></tr>
+              
+                <tr><td>2026-12-01</td><td>17:40:29</td><td><span class="badge" style="background: #0A6935;">Normal</span></td><td class="d">Parameter configuration saved</td></tr>
+              
+                <tr><td>2026-12-01</td><td>16:02:44</td><td><span class="badge" style="background: #3322F2;">Command</span></td><td class="d">Leakage run command sent (GE-1)</td></tr>
+              
+                <tr><td>2026-12-01</td><td>14:31:18</td><td><span class="badge" style="background: #21A3E6;">Information</span></td><td class="d">User 'chief.eng' logged in</td></tr>
+              
+                <tr><td>2026-12-01</td><td>11:08:52</td><td><span class="badge" style="background: #640D0D;">Fail</span></td><td class="d">Purge command failed</td></tr>
+              
+            </tbody>
+          </table>
+          <div style="position: absolute; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px;">
+            <button type="button" class="fab" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17.6L7.4 19l4.6-4.6 4.6 4.6 1.4-1.4-6-6zm0-6L7.4 13 12 8.4l4.6 4.6 1.4-1.4-6-6z" fill="#21A3E6"></path></svg></button>
+            <button type="button" class="fab" aria-label="위로"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 15.4L12 10.8l4.6 4.6L18 14l-6-6-6 6z" fill="#21A3E6"></path></svg></button>
+            <button type="button" class="fab" aria-label="아래로"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6L12 13.2l4.6-4.6L18 10l-6 6-6-6z" fill="#21A3E6"></path></svg></button>
+            <button type="button" class="fab" aria-label="맨 아래로"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6.4L16.6 5 12 9.6 7.4 5 6 6.4l6 6zm0 6L16.6 11 12 15.6 7.4 11 6 12.4l6 6z" fill="#21A3E6"></path></svg></button>
+          </div>
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 256px; height: 832px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; border-bottom: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="Overview.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Overview</a>
+  
+    <a href="TrendGas.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Trend View</a>
+  
+    <a href="SystemStatus.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Status</a>
+  
+    <a href="History.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321;">History</a>
+  
+    <a href="Alarm.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Alarm</a>
+  
+    <a href="ReportSummary.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Report &amp; Export</a>
+  
+    <a href="ManualCalibration.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Manual Operation</a>
+  
+    <a href="SettingSystem.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Setting</a>
+  
+    <a href="Information.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1920px; height: 120px; box-sizing: border-box; padding: 32px; background: #2E2E2E; display: flex; align-items: center; justify-content: space-between; font-family: 'HanwhaGothic', sans-serif; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 56px;">
+    <div style="display: flex; align-items: center;">
+      <span>Ship Name</span><span style="color: #F37321;"> : HO VICTORY</span>
+      <span style="margin-left: 56px;">Ship Type</span><span style="color: #F37321;"> : LNG Carrier</span>
+      <span style="margin-left: 56px;">IMO No.</span><span style="color: #F37321;"> : 9876543</span>
+    </div>
+    <div style="display: flex; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 8px;"><span>Gas Flowrate</span><span>Operating Mode</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px; color: #F37321;"><span>: Carbon Balance Mode</span><span>: Auto Mode</span></div>
+    </div>
+  </div>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="width: 168px; height: 50px;">
+</footer>
+
+</div>
+
+  <div class="scrim">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="hem-t" style="width: 1056px; box-sizing: border-box;">
+      <div class="modal-head">
+        <h2 id="hem-t" class="h3" style="margin: 0;">History Export</h2>
+        <a href="History.html" class="icon-btn" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#F9FAFB" stroke-width="2" stroke-linecap="round"></path></svg></a>
+      </div>
+      <div style="height: 40px;"></div>
+      <div style="display: flex; flex-direction: column; gap: 32px;">
+        <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px;">
+          <legend class="h4" style="padding: 0; margin-bottom: 4px;">Period</legend>
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));">
+            <label class="rd" style="height: 48px;"><input type="radio" name="hp" checked><span class="o"></span>1 Day</label>
+            <label class="rd" style="height: 48px;"><input type="radio" name="hp"><span class="o"></span>1 Week</label>
+            <label class="rd" style="height: 48px;"><input type="radio" name="hp"><span class="o"></span>1 Month</label>
+            <label class="rd" style="height: 48px;"><input type="radio" name="hp"><span class="o"></span>3 Month</label>
+            <label class="rd" style="height: 48px;"><input type="radio" name="hp"><span class="o"></span>6 Month</label>
+            <label class="rd" style="height: 48px;"><input type="radio" name="hp"><span class="o"></span>All</label>
+          </div>
+          <div style="display: flex; gap: 16px;">
+            <div style="flex: 2;"><label class="rd" style="height: 48px;"><input type="radio" name="hp"><span class="o"></span>Set the period</label></div>
+            <div style="flex: 9; display: flex; flex-direction: column; padding-top: 3px;">
+              <span class="b2">Period</span>
+              <div style="height: 6px;"></div>
+              <div style="display: flex; align-items: center; gap: 8px; opacity: 0.6;">
+                <div class="dp" style="flex: 1;"><input aria-label="시작일" value="2026-12-01" disabled><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5z" fill="#F4F6F9"></path></svg></div>
+                <span class="b2">~</span>
+                <div class="dp" style="flex: 1;"><input aria-label="종료일" value="2026-12-02" disabled><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5z" fill="#F4F6F9"></path></svg></div>
+              </div>
+              <div style="height: 16px;"></div>
+              <span class="b2">Time</span>
+              <div style="height: 6px;"></div>
+              <div style="display: flex; align-items: center; gap: 8px; opacity: 0.6;">
+                <div class="dd" style="flex: 1;"><select aria-label="시작 시" disabled><option>10</option></select><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#F4F6F9" stroke-width="1.6"></path></svg></div>
+                <span class="b2">:</span>
+                <div class="dd" style="flex: 1;"><select aria-label="시작 분" disabled><option>20</option></select><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#F4F6F9" stroke-width="1.6"></path></svg></div>
+                <span class="b2">~</span>
+                <div class="dd" style="flex: 1;"><select aria-label="종료 시" disabled><option>10</option></select><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#F4F6F9" stroke-width="1.6"></path></svg></div>
+                <span class="b2">:</span>
+                <div class="dd" style="flex: 1;"><select aria-label="종료 분" disabled><option>20</option></select><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#F4F6F9" stroke-width="1.6"></path></svg></div>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px;">
+          <legend class="h4" style="padding: 0; margin-bottom: 4px;">File Types</legend>
+          <div style="display: flex; gap: 8px;">
+            <label class="rd" style="padding-right: 8px;"><input type="radio" name="hf" checked><span class="o"></span>CSV</label>
+            <label class="rd" style="padding-right: 8px;"><input type="radio" name="hf"><span class="o"></span>Text File</label>
+          </div>
+        </fieldset>
+      </div>
+      <div style="height: 56px;"></div>
+      <div class="modal-foot">
+        <a href="History.html" class="btn btn-o" style="min-width: 92px;">CLOSE</a>
+        <a href="History.html" class="btn btn-f" style="min-width: 92px;">OK</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});})();
+</script>
+</body>
+</html>

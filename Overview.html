@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Hanwha CEMS</title>
+<link rel="stylesheet" href="app.css">
+<style>
+
+body{margin:0}
+.ov-card{background:#1F242D;border:1px solid #667085;border-radius:4px;overflow:hidden}
+.ov-card .hd{height:30px;background:#050618;border-bottom:1px solid #667085;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:24px;letter-spacing:-0.2px}
+.ov-card .vl{height:28px;display:flex;align-items:center;justify-content:center;gap:3px;font-size:18px;letter-spacing:-0.2px}
+.ov-t td,.ov-t th{border-bottom:1px solid #667085;padding:0 8px;text-align:center}
+.ov-t th{height:48px;background:#050618;font-weight:400}
+.ov-t td{height:36px;background:#1F242D;font-size:18px;line-height:24px;font-weight:300;letter-spacing:-0.2px}
+.ov-t tr:last-child td{border-bottom:none}
+.ov-t .eng{width:150px;border-right:1px solid #667085;font-size:18px;font-weight:400}
+.lg{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;line-height:24px;letter-spacing:-0.2px;color:#FFFFFF}
+.lg i{width:10px;height:10px;display:inline-block}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div class="app">
+  
+
+<header style="width: 1920px; height: 128px; box-sizing: border-box; background: #2E2E2E; display: flex; align-items: center; justify-content: space-between; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF; font-size: 18px; line-height: 24px; letter-spacing: -0.2px;">
+  <div style="padding: 24px; display: flex; align-items: center; gap: 24px;">
+    <div style="background: #050618; border-radius: 6px; padding: 8px 16px; display: flex; flex-direction: column; gap: 8px;">
+      <div>Current Ship Position : <span style="color: #F37321;">ECA</span></div>
+      <div style="display: flex; gap: 16px;"><span>Latitude: 34.8812</span><span>Longitude: 128.6943</span></div>
+    </div>
+    <div style="background: #050618; border-radius: 6px; padding: 8px 16px; display: flex; flex-direction: column; gap: 8px;">
+      <div style="display: flex; align-items: center;">
+        <span>System Status : </span>
+        <span style="height: 25px; min-width: 25px; box-sizing: border-box; padding: 0 12px; border-radius: 30px; background: #0A6935; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; line-height: 24px; margin-left: 4px;">NORMAL</span>
+      </div>
+      <div style="display: flex; align-items: baseline;">
+        <span>UTC 2026.12.02, 08:42:17</span>
+        <span style="margin-left: 16px;">H<sub style="font-size: 10px;">a</sub> : 12.4g/kg</span>
+        <span style="margin-left: 16px;">T<sub style="font-size: 10px;">a</sub> : 24.6 ℃</span>
+      </div>
+    </div>
+    <a href="Alarm.html" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 70px; height: 70px;">
+      <img src="assets/bell.svg" alt="" style="width: 70px; height: 70px; display: block;">
+      
+        <span style="position: absolute; top: 0; right: 0; min-width: 24px; height: 24px; box-sizing: border-box; padding: 4px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 12px; line-height: 16px; font-weight: 300; text-align: center;">3</span>
+      
+    </a>
+  </div>
+  <div style="padding: 24px 24px 24px 0; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+    <a href="Information.html" aria-label="Information"><img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 188px; height: 48px; display: block;"></a>
+    <div style="display: flex; align-items: center; gap: 4px;">
+      <img src="assets/logout.svg" alt="" style="width: 20px; height: 20px;">
+      <a href="SignIn.html" style="font-size: 16px; line-height: 22px; font-weight: 300; color: #D9E1E5; text-decoration: underline;">Logout</a>
+    </div>
+  </div>
+</header>
+
+  <div class="app-body">
+    <main class="app-main">
+      <div class="cbox" style="padding: 24px; gap: 0;">
+        
+        <div style="height: 420px; display: flex; gap: 12px;">
+          <div style="flex: 1; min-width: 0; padding: 4px 0; display: flex; flex-direction: column;">
+            <div class="s3" style="height: 22px; padding-right: 22px; display: flex; justify-content: space-between;"><span>(ppm)</span><span>(%)</span></div>
+            <div style="height: 6px;"></div>
+<svg width="1330" height="352" viewBox="0 0 1330 352" role="img" aria-label="측정 지점별 배출가스 누적 막대 차트 (ppm) 및 CO₂ % 선" style="display:block;font-family:HanwhaGothic,sans-serif">
+<line x1="50" y1="326.0" x2="1280" y2="326.0" stroke="#667085" stroke-width="1" stroke-dasharray="6 6"></line>
+<text x="42" y="331.0" text-anchor="end" font-size="16" fill="#F4F6F9">0</text>
+<text x="1288" y="331.0" font-size="16" fill="#D0D5DD">0</text>
+<line x1="50" y1="293.4" x2="1280" y2="293.4" stroke="#667085" stroke-width="1" stroke-dasharray="6 6"></line>
+<line x1="50" y1="260.8" x2="1280" y2="260.8" stroke="#667085" stroke-width="1" stroke-dasharray="6 6"></line>
+<text x="42" y="265.8" text-anchor="end" font-size="16" fill="#F4F6F9">264</text>
+<text x="1288" y="265.8" font-size="16" fill="#D0D5DD">1</text>
+<line x1="50" y1="228.2" x2="1280" y2="228.2" stroke="#667085" stroke-width="1" stroke-dasharray="6 6"></line>
+<line x1="50" y1="195.6" x2="1280" y2="195.6" stroke="#667085" stroke-width="1" stroke-dasharray="6 6"></line>
+<text x="42" y="200.6" text-anchor="end" font-size="16" fill="#F4F6F9">528</text>
+<text x="1288" y="200.6" font-size="16" fill="#D0D5DD">3</text>
+<line x1="50" y1="163.0" x2="1280" y2="163.0" stroke="#667085" stroke-width="1" stroke-dasharray="6 6"></line>
+<line x1="50" y1="130.4" x2="1280" y2="130.4" stroke="#667085" stroke-width="1" stroke-dasharray="6 6"></line>
+<text x="42" y="135.4" text-anchor="end" font-size="16" fill="#F4F6F9">792</text>
+<text x="1288" y="135.4" font-size="16" fill="#D0D5DD">4</text>
+<line x1="50" y1="97.8" x2="1280" y2="97.8" stroke="#667085" stroke-width="1" stroke-dasharray="6 6"></line>
+<line x1="50" y1="65.2" x2="1280" y2="65.2" stroke="#667085" stroke-width="1" stroke-dasharray="6 6"></line>
+<text x="42" y="70.2" text-anchor="end" font-size="16" fill="#F4F6F9">1,056</text>
+<text x="1288" y="70.2" font-size="16" fill="#D0D5DD">5</text>
+<line x1="50" y1="32.6" x2="1280" y2="32.6" stroke="#667085" stroke-width="1" stroke-dasharray="6 6"></line>
+<line x1="50" y1="0.5" x2="1280" y2="0.5" stroke="#667085" stroke-width="1" stroke-dasharray="6 6"></line>
+<text x="42" y="12" text-anchor="end" font-size="16" fill="#F4F6F9">1,320</text>
+<text x="1288" y="12" font-size="16" fill="#D0D5DD">7</text>
+<rect x="131.5" y="115.6" width="42" height="210.4" fill="#AFBF70"></rect>
+<rect x="131.5" y="104.5" width="42" height="11.1" fill="#728037"></rect>
+<rect x="131.5" y="74.8" width="42" height="29.6" fill="#F9AF68"></rect>
+<rect x="131.5" y="74.3" width="42" height="0.5" fill="#C0AAD0"></rect>
+<rect x="131.5" y="70.4" width="42" height="4.0" fill="#7354A3"></rect>
+<rect x="131.5" y="64.2" width="42" height="6.2" fill="#5990D9"></rect>
+<text x="152.5" y="348" text-anchor="middle" font-size="16" fill="#F4F6F9">ME-P</text>
+<rect x="336.5" y="128.9" width="42" height="197.1" fill="#AFBF70"></rect>
+<rect x="336.5" y="118.5" width="42" height="10.4" fill="#728037"></rect>
+<rect x="336.5" y="91.4" width="42" height="27.2" fill="#F9AF68"></rect>
+<rect x="336.5" y="90.9" width="42" height="0.5" fill="#C0AAD0"></rect>
+<rect x="336.5" y="87.4" width="42" height="3.5" fill="#7354A3"></rect>
+<rect x="336.5" y="81.5" width="42" height="5.9" fill="#5990D9"></rect>
+<text x="357.5" y="348" text-anchor="middle" font-size="16" fill="#F4F6F9">ME-S</text>
+<rect x="541.5" y="102.5" width="42" height="223.5" fill="#AFBF70"></rect>
+<rect x="541.5" y="89.7" width="42" height="12.8" fill="#728037"></rect>
+<rect x="541.5" y="66.2" width="42" height="23.5" fill="#F9AF68"></rect>
+<rect x="541.5" y="65.4" width="42" height="0.7" fill="#C0AAD0"></rect>
+<rect x="541.5" y="61.0" width="42" height="4.4" fill="#7354A3"></rect>
+<rect x="541.5" y="54.3" width="42" height="6.7" fill="#5990D9"></rect>
+<text x="562.5" y="348" text-anchor="middle" font-size="16" fill="#F4F6F9">GE-1</text>
+<rect x="746.5" y="167.9" width="42" height="158.1" fill="#AFBF70"></rect>
+<rect x="746.5" y="159.3" width="42" height="8.6" fill="#728037"></rect>
+<rect x="746.5" y="137.6" width="42" height="21.7" fill="#F9AF68"></rect>
+<rect x="746.5" y="137.1" width="42" height="0.5" fill="#C0AAD0"></rect>
+<rect x="746.5" y="134.1" width="42" height="3.0" fill="#7354A3"></rect>
+<rect x="746.5" y="129.2" width="42" height="4.9" fill="#5990D9"></rect>
+<text x="767.5" y="348" text-anchor="middle" font-size="16" fill="#F4F6F9">GE-2</text>
+<rect x="951.5" y="152.6" width="42" height="173.4" fill="#AFBF70"></rect>
+<rect x="951.5" y="143.2" width="42" height="9.4" fill="#728037"></rect>
+<rect x="951.5" y="120.5" width="42" height="22.7" fill="#F9AF68"></rect>
+<rect x="951.5" y="120.0" width="42" height="0.5" fill="#C0AAD0"></rect>
+<rect x="951.5" y="116.8" width="42" height="3.2" fill="#7354A3"></rect>
+<rect x="951.5" y="111.4" width="42" height="5.4" fill="#5990D9"></rect>
+<text x="972.5" y="348" text-anchor="middle" font-size="16" fill="#F4F6F9">GE-3</text>
+<rect x="1156.5" y="180.8" width="42" height="145.2" fill="#AFBF70"></rect>
+<rect x="1156.5" y="173.1" width="42" height="7.7" fill="#728037"></rect>
+<rect x="1156.5" y="153.4" width="42" height="19.8" fill="#F9AF68"></rect>
+<rect x="1156.5" y="152.9" width="42" height="0.5" fill="#C0AAD0"></rect>
+<rect x="1156.5" y="150.2" width="42" height="2.7" fill="#7354A3"></rect>
+<rect x="1156.5" y="145.5" width="42" height="4.7" fill="#5990D9"></rect>
+<text x="1177.5" y="348" text-anchor="middle" font-size="16" fill="#F4F6F9">GE-4</text>
+<polyline fill="none" stroke="#B27942" stroke-width="2" points="152.5,75.2 357.5,82.1 562.5,29.6 767.5,110.5 972.5,93.3 1177.5,119.8"></polyline>
+<circle cx="152.5" cy="75.2" r="3" fill="#B27942"></circle>
+<circle cx="357.5" cy="82.1" r="3" fill="#B27942"></circle>
+<circle cx="562.5" cy="29.6" r="3" fill="#B27942"></circle>
+<circle cx="767.5" cy="110.5" r="3" fill="#B27942"></circle>
+<circle cx="972.5" cy="93.3" r="3" fill="#B27942"></circle>
+<circle cx="1177.5" cy="119.8" r="3" fill="#B27942"></circle>
+</svg>
+            <div style="height: 8px;"></div>
+            <div style="height: 24px; display: flex;">
+              <span class="lg"><i style="background: #AFBF70;"></i>NO [ppm]</span>
+              <span class="lg"><i style="background: #728037;"></i>NO₂ [ppm]</span>
+              <span class="lg"><i style="background: #F9AF68;"></i>CO [ppm]</span>
+              <span class="lg"><svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><rect x="0" y="4.5" width="24" height="3" rx="1.5" fill="#B27942"></rect><circle cx="12" cy="6" r="6" fill="#B27942"></circle></svg>CO₂ [%]</span>
+              <span class="lg"><i style="background: #C0AAD0;"></i>N₂O [ppm]</span>
+              <span class="lg"><i style="background: #7354A3;"></i>CH₄ [ppm]</span>
+              <span class="lg"><i style="background: #5990D9;"></i>SO₂ [ppm]</span>
+            </div>
+          </div>
+          
+          <div style="width: 240px; height: 306px; display: flex; flex-direction: column; gap: 12px;">
+            <div style="height: 36px; display: flex; justify-content: flex-end;">
+              <div role="group" aria-label="단위 선택" style="width: 174px; height: 36px; border-radius: 40px; background: #1F242D; border: 1px solid #06A63D; padding: 3px; display: flex; gap: 8px;">
+                <button type="button" style="width: 79px; height: 28px; border-radius: 40px; border: none; background: transparent; color: #667085; font-family: inherit; font-size: 18px; font-weight: 400;">g/kWh</button>
+                <button type="button" aria-pressed="true" style="width: 79px; height: 28px; border-radius: 40px; border: none; background: #06A63D; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 300;">ppm/%</button>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;">
+              <div class="ov-card"><div class="hd">NO</div><div class="vl">747.5<span class="s3">ppm</span></div></div>
+              <div class="ov-card"><div class="hd">NO₂</div><div class="vl">40.5<span class="s3">ppm</span></div></div>
+              <div class="ov-card"><div class="hd">CO₂</div><div class="vl">4.9<span class="s3">%</span></div></div>
+              <div class="ov-card"><div class="hd">SO₂</div><div class="vl">22.8<span class="s3">ppm</span></div></div>
+              <div class="ov-card"><div class="hd">N₂O</div><div class="vl">2.2<span class="s3">ppm</span></div></div>
+              <div class="ov-card"><div class="hd">CO</div><div class="vl">97.5<span class="s3">ppm</span></div></div>
+              <div class="ov-card"><div class="hd">CH₄</div><div class="vl">14.0<span class="s3">ppm</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div style="height: 16px;"></div>
+        
+        <div style="border: 1px solid #667085; border-radius: 6px; overflow: hidden; background: #050618;">
+          <table class="ov-t" style="width: 100%; border-collapse: collapse; table-layout: fixed;">
+            <thead>
+              <tr>
+                <th class="eng h3" style="font-size: 24px;">Eng.</th>
+                <th><span class="h4">NO</span> <span class="s3">[ppm]</span></th>
+                <th><span class="h4">NO₂</span> <span class="s3">[ppm]</span></th>
+                <th><span class="h4">CO</span> <span class="s3">[ppm]</span></th>
+                <th><span class="h4">CO₂</span> <span class="s3">[%]</span></th>
+                <th><span class="h4">N₂O</span> <span class="s3">[ppm]</span></th>
+                <th><span class="h4">CH₄</span> <span class="s3">[ppm]</span></th>
+                <th><span class="h4">SO₂</span> <span class="s3">[ppm]</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="eng">ME-P</td><td>852.25</td><td>45.10</td><td>120.33</td><td>5.12</td><td>2.15</td><td>15.80</td><td>25.40</td></tr>
+              <tr><td class="eng">ME-S</td><td>798.60</td><td>41.72</td><td>110.05</td><td>4.98</td><td>1.98</td><td>14.21</td><td>23.95</td></tr>
+              <tr><td class="eng">GE-1</td><td>905.10</td><td>52.33</td><td>95.40</td><td>6.05</td><td>2.70</td><td>18.44</td><td>27.12</td></tr>
+              <tr><td class="eng">GE-2</td><td>640.48</td><td>35.02</td><td>88.17</td><td>4.40</td><td>1.85</td><td>12.06</td><td>20.31</td></tr>
+              <tr><td class="eng">GE-3</td><td>702.91</td><td>38.44</td><td>92.08</td><td>4.75</td><td>1.92</td><td>13.27</td><td>22.18</td></tr>
+              <tr><td class="eng">GE-4</td><td>588.36</td><td>31.29</td><td>80.62</td><td>4.21</td><td>1.77</td><td>11.35</td><td>19.04</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="height: 12px;"></div>
+        
+        <div class="h5" style="height: 36px; padding-bottom: 2px; display: flex; align-items: center; justify-content: space-between;">
+          <span style="display: flex; gap: 12px;"><span>NOx</span><span style="color: #F37321;">9.85</span><span>g/kWh</span></span>
+          <span style="display: flex; gap: 12px;"><span>SO₂/CO₂ Ratio</span><span style="color: #F37321;">4.12</span><span>µg/m²</span></span>
+          <span style="display: flex; gap: 12px;"><span>Total CO₂e</span><span style="color: #F37321;">655.37</span><span>tCO₂e</span></span>
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 256px; height: 832px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; border-bottom: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="Overview.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321;">Overview</a>
+  
+    <a href="TrendGas.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Trend View</a>
+  
+    <a href="SystemStatus.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Status</a>
+  
+    <a href="History.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="Alarm.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Alarm</a>
+  
+    <a href="ReportSummary.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Report &amp; Export</a>
+  
+    <a href="ManualCalibration.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Manual Operation</a>
+  
+    <a href="SettingSystem.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Setting</a>
+  
+    <a href="Information.html" style="display: block; box-sizing: border-box; padding: 20px 24px; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1920px; height: 120px; box-sizing: border-box; padding: 32px; background: #2E2E2E; display: flex; align-items: center; justify-content: space-between; font-family: 'HanwhaGothic', sans-serif; font-size: 18px; line-height: 24px; letter-spacing: -0.2px; color: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 56px;">
+    <div style="display: flex; align-items: center;">
+      <span>Ship Name</span><span style="color: #F37321;"> : HO VICTORY</span>
+      <span style="margin-left: 56px;">Ship Type</span><span style="color: #F37321;"> : LNG Carrier</span>
+      <span style="margin-left: 56px;">IMO No.</span><span style="color: #F37321;"> : 9876543</span>
+    </div>
+    <div style="display: flex; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 8px;"><span>Gas Flowrate</span><span>Operating Mode</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px; color: #F37321;"><span>: Carbon Balance Mode</span><span>: Auto Mode</span></div>
+    </div>
+  </div>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="width: 168px; height: 50px;">
+</footer>
+
+</div>
+
+</div>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});})();
+</script>
+</body>
+</html>

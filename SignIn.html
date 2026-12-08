@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign In · Hanwha CEMS</title>
+<link rel="stylesheet" href="app.css">
+<style>
+
+body{margin:0}
+.lf{display:flex;align-items:center;height:62px;background:#050618;border:1px solid #9E9E9E;border-radius:4px}
+.lf input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:#F4F6F9;font-family:inherit;font-size:18px;line-height:24px;font-weight:300;padding:19px 0}
+.lf input::placeholder{color:#667085}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div class="app" style="flex-direction: row; background: #1F242D;">
+  <div style="width: 1300px; height: 1080px; background: #050618; display: flex; align-items: center; justify-content: center;">
+    <img src="assets/logo-signin.png" alt="CEMS Hanwha Engine CEMS" style="width: 456px; height: 385px;">
+  </div>
+  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px;">
+    <h1 class="h1" style="margin: 0;">Login</h1>
+    <form style="padding: 0 60px; display: flex; flex-direction: column; align-items: center;">
+      <div style="width: 500px; display: flex; flex-direction: column;">
+        <label for="sid" class="h4" style="padding-bottom: 4px;">ID</label>
+        <div class="lf">
+          <img src="assets/user.svg" alt="" style="width: 24px; height: 24px; margin: 0 12px;">
+          <input id="sid" type="text" placeholder="Please enter your ID">
+        </div>
+      </div>
+      <div style="width: 500px; display: flex; flex-direction: column; margin-top: 24px;">
+        <label for="spw" class="h4" style="padding-bottom: 4px;">Password</label>
+        <div class="lf">
+          <img src="assets/lock.svg" alt="" style="width: 24px; height: 24px; margin: 0 12px;">
+          <input id="spw" type="password" placeholder="Please enter your password">
+          <button type="button" class="icon-btn" aria-label="비밀번호 표시" style="margin-right: 8px;"><img src="assets/eye.svg" alt="" style="width: 24px; height: 24px;"></button>
+        </div>
+      </div>
+      <a href="Overview.html" class="btn btn-f" style="width: 500px; margin-top: 56px;">Login</a>
+    </form>
+  </div>
+</div>
+
+</div>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});})();
+</script>
+</body>
+</html>
