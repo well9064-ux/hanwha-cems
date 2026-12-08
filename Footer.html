@@ -36,10 +36,12 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
 </footer>
 
 </div>
+<script src="dc-components.js"></script>
+<script src="dc-runtime.js"></script>
 <script>
 (function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1920,innerHeight/120);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
-document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});
-document.querySelectorAll('table.el').forEach(function(t){var pill=t.querySelector('.apill');t.querySelectorAll('tbody tr').forEach(function(tr){tr.addEventListener('click',function(e){if(e.target.closest('.apill,label'))return;var on=tr.classList.contains('sel');t.querySelectorAll('tbody tr').forEach(function(r){r.classList.remove('sel');r.setAttribute('aria-selected','false');});if(!pill)return;if(on){pill.remove();return;}tr.classList.add('sel');tr.setAttribute('aria-selected','true');tr.querySelector('td.act').appendChild(pill);var n=tr.querySelector('.rowbtn').textContent;pill.querySelectorAll('a')[0].setAttribute('aria-label',n+' 수정');pill.querySelectorAll('a')[1].setAttribute('aria-label',n+' 삭제');});});});})();
+document.addEventListener('submit',function(e){e.preventDefault();});
+try{window.__dcStart("Footer",s);}catch(e){console.error(e);}})();
 </script>
 </body>
 </html>

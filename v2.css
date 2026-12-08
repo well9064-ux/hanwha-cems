@@ -44,7 +44,9 @@ body{margin:0}
 .inp.err{border-color:#FF5656;box-shadow:0 0 0 1px #FF5656}
 .inp:disabled{background:#29303B;color:#98A2B3;border-color:#585A64}
 .dd{position:relative;height:48px;background:#050618;border:1px solid #BAC7D5;border-radius:6px;display:flex;align-items:center;padding:0 14px;font-size:17px;font-weight:300;color:#F4F6F9}
-.dd select{appearance:none;-webkit-appearance:none;background:transparent;border:none;color:inherit;font:inherit;flex:1;outline:none;padding:0;height:100%}
+.dd select{appearance:none;-webkit-appearance:none;background:transparent;border:none;color:inherit;font:inherit;flex:1;outline:none;padding:0;height:100%;color-scheme:dark}
+.dd select option{background:#1F242D;color:#F4F6F9}
+.dd select option:checked{background:#0A72F2;color:#FFFFFF}
 .dd.off{opacity:.45}
 .lbl{font-size:16px;line-height:22px;color:#D9E1E5;font-weight:400}
 
@@ -70,6 +72,7 @@ body{margin:0}
 .chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;font-size:14px;font-weight:400;color:#FFFFFF}
 .chip-nox{background:#2B5C9E}
 .chip-sox{background:#6E45B5}
+.new{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;background:#E5484D;color:#FFFFFF;font-size:11px;font-weight:700;letter-spacing:.04em}
 .badge{display:inline-flex;align-items:center;justify-content:center;min-width:112px;height:28px;padding:0 12px;border-radius:14px;font-size:14px;color:#FFFFFF}
 
 /* Table */

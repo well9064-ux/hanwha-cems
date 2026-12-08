@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 · Information · Manual Viewer (전체 화면) · Hanwha CEMS</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+
+body{margin:0}
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mi{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:64px;padding:10px 14px;border-radius:6px;border:1px solid #3A4250;background:#243043;color:#F4F6F9;font-family:inherit;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.mi .n{font-size:17px;line-height:22px}
+.mi .m{font-size:13px;color:#98A2B3}
+.mi.on{background:#0A72F2;border-color:#0A72F2}
+.mi.on .m{color:#DCEBFF}
+.tbar{height:60px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;background:#14171D;border-bottom:1px solid #3A4250}
+.ib{width:48px;height:48px;border-radius:6px;background:#243043;border:1px solid #0A72F2;color:#45BEFC;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-family:inherit;font-size:22px}
+.ib:disabled{opacity:.35;cursor:default}
+.ib:active:not(:disabled){background:#0A72F2;color:#FFFFFF}
+.pgn{min-width:110px;text-align:center;font-size:17px;color:#F4F6F9}
+.zv{min-width:64px;text-align:center;font-size:16px;color:#F4F6F9}
+.pv{flex:1;min-height:0;overflow:auto;background:#3A404C;padding:20px 0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-color:#8A94A6 #2A2F38}
+.pv::-webkit-scrollbar{width:16px;height:16px}
+.pv::-webkit-scrollbar-track{background:#2A2F38}
+.pv::-webkit-scrollbar-thumb{background:#8A94A6;border-radius:8px;border:3px solid #2A2F38}
+.pw{margin:0 auto 20px;box-shadow:0 2px 10px rgba(0,0,0,.45);background:#FFFFFF;overflow:hidden}
+.sheet{width:595px;height:842px;transform-origin:0 0;background:#FFFFFF;color:#1F242D;font-family:'HanwhaGothic',sans-serif;box-sizing:border-box;padding:44px 52px 40px;position:relative}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#667085;border-bottom:2px solid #F37321;padding-bottom:6px;margin-bottom:22px}
+.sheet .ft{position:absolute;left:52px;right:52px;bottom:24px;display:flex;justify-content:space-between;font-size:10px;color:#98A2B3;border-top:1px solid #D0D5DD;padding-top:6px}
+.sheet h2{font-size:20px;line-height:26px;margin:0 0 12px;color:#14171D;font-weight:700}
+.sheet h3{font-size:14px;line-height:20px;margin:16px 0 6px;color:#0A4FA8;font-weight:700}
+.sheet p{font-size:11.5px;line-height:18px;margin:0 0 8px;color:#344054}
+.sheet .fig{height:150px;border:1px solid #D0D5DD;border-radius:4px;background:repeating-linear-gradient(45deg,#F2F4F7,#F2F4F7 10px,#E9EDF2 10px,#E9EDF2 20px);display:flex;align-items:center;justify-content:center;font-size:11px;color:#667085;margin:8px 0 4px}
+.sheet .cap{font-size:10px;color:#667085;text-align:center;margin:0 0 10px}
+.sheet table{width:100%;border-collapse:collapse;font-size:10.5px;margin:6px 0 10px}
+.sheet th{background:#1F242D;color:#FFFFFF;text-align:left;padding:5px 8px;font-weight:700}
+.sheet td{border-bottom:1px solid #D0D5DD;padding:5px 8px;color:#344054}
+.sheet .toc{display:flex;justify-content:space-between;font-size:12px;line-height:26px;border-bottom:1px dotted #98A2B3;color:#344054}
+.cover{display:flex;flex-direction:column;height:100%}
+.cover .band{height:8px;background:#F37321;margin:0 -52px 120px}
+.cover .k{font-size:12px;letter-spacing:2px;color:#F37321;font-weight:700}
+.cover .t{font-size:34px;line-height:42px;font-weight:700;color:#14171D;margin:10px 0 12px}
+.cover .s{font-size:14px;color:#475467}
+.cover .meta{margin-top:auto;font-size:11px;line-height:20px;color:#475467;border-top:1px solid #D0D5DD;padding-top:12px}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:1024px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div class="v2">
+  
+
+<header style="width: 1280px; height: 96px; box-sizing: border-box; padding: 12px 16px; background: #2E2E2E; display: flex; align-items: center; gap: 12px; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF;">
+  <div style="width: 340px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: baseline; gap: 6px; font-size: 17px; line-height: 24px; white-space: nowrap; overflow: hidden;">
+      <span style="flex: none;">Ship Position :</span>
+      <span style="color: #F37321; overflow: hidden; text-overflow: ellipsis; font-weight: 700;" title="North American ECA">North American ECA</span>
+    </div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">Lat 40° 30′ N · Lon 70° 12′ W</div>
+  </div>
+  <div style="width: 360px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px;">System Status : <span style="height: 24px; padding: 0 12px; border-radius: 12px; background: #0A6935; font-size: 15px; display: inline-flex; align-items: center;">NORMAL</span></div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">UTC 12-08 05:26 · H<sub style="font-size: 10px;">a</sub> 12.4 g/kg · T<sub style="font-size: 10px;">a</sub> 24.6 ℃</div>
+  </div>
+  <a href="#" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
+    <img src="assets/bell.svg" alt="" style="width: 64px; height: 64px; display: block;">
+    <span style="position: absolute; top: -2px; right: -2px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 13px; line-height: 24px; text-align: center;">3</span>
+  </a>
+  <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+    <img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 150px; height: 38px; display: block;">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px;">
+      <span><span style="color: #FFFFFF;">admin</span> · <span style="color: #FF6B6B;">Super Administrator</span></span>
+      <a href="#" style="height: 36px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; text-decoration: none; font-size: 15px;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</a>
+    </div>
+  </div>
+</header>
+
+  <div class="v2-body">
+    <main class="v2-main">
+      <div class="cb">
+        
+        <div style="height: 76px; flex: none; padding: 0 20px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #667085;">
+          <a href="V2Information.html" class="btn btn-o" style="min-width: 128px;"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Back</a>
+          <div style="display: flex; flex-direction: column;">
+            <span class="t-sm">Information › Manual Viewer</span>
+            <h1 class="t-page" style="margin: 0;">Manual Viewer</h1>
+          </div>
+          <span class="new" style="margin-left: 4px;">NEW</span>
+          <span class="t-sm" style="margin-left: auto;">CEMS_Operation_Manual_v1.3.pdf</span>
+          <button type="button" class="btn btn-f" style="min-width: 140px;" onClick="() =&gt; {
+      const asc = (t) =&gt; String(t).replace(/₂/g, '2').replace(/×/g, 'x').replace(/…/g, '...').replace(/©/g, '(c)').replace(/[–—]/g, '-').replace(/→/g, '-&gt;').replace(/·/g, '-').replace(/≤/g, '&lt;=').replace(/[^\x20-\x7E]/g, '?').replace(/([\\()])/g, '\\$1');
+      const wrap = (t, n) =&gt; { const out = []; let line = ''; String(t).split(' ').forEach((w) =&gt; { if ((line + ' ' + w).trim().length &gt; n) { out.push(line.trim()); line = w; } else line += ' ' + w; }); if (line.trim()) out.push(line.trim()); return out; };
+      const streams = pages.map((pg) =&gt; {
+        const ops = []; let y = 790;
+        const txt = (t, size, x, bold) =&gt; { ops.push('BT /' + (bold ? 'F2' : 'F1') + ' ' + size + ' Tf ' + x + ' ' + y + ' Td (' + asc(t) + ') Tj ET'); };
+        if (pg.cover) { y = 560; txt('HANWHA ENGINE - CEMS', 11, 52, true); y -= 40; txt(D.name, 30, 52, true); y -= 26; txt('Continuous Emission Monitoring System - Remote App', 13, 52); y = 120; txt('Document: ' + D.file, 10, 52); y -= 16; txt('Revision ' + D.rev, 10, 52); return ops.join('\n'); }
+        txt(D.name, 9, 52); txt('Rev. ' + D.rev, 9, 440); y -= 34; txt(pg.title, 18, 52, true); y -= 26;
+        pg.blocks.forEach((b) =&gt; {
+          if (b.h) { y -= 6; txt(b.h, 12, 52, true); y -= 18; }
+          if (b.p) wrap(b.p, 92).forEach((l) =&gt; { txt(l, 10, 52); y -= 15; });
+          if (b.fig) { ops.push('0.8 G 52 ' + (y - 110) + ' 491 110 re S 0 G'); y -= 60; txt('[ ' + b.fig + ' ]', 10, 230); y -= 64; txt(b.cap, 9, 210); y -= 18; }
+          if (b.toc) { txt(b.toc, 11, 52); txt(b.tp, 11, 530); y -= 22; }
+          if (b.rows) { txt(b.c1, 10, 56, true); txt(b.c2, 10, 230, true); y -= 16; b.rows.forEach((r) =&gt; { txt(r.a, 10, 56); txt(r.b, 10, 230); y -= 15; }); y -= 8; }
+          y -= 4;
+        });
+        y = 30; txt('Hanwha Engine CEMS', 8, 52); txt(pg.no + ' / ' + total, 8, 520);
+        return ops.join('\n');
+      });
+      const objs = ['&lt;&lt; /Type /Catalog /Pages 2 0 R &gt;&gt;', '', '&lt;&lt; /Type /Font /Subtype /Type1 /BaseFont /Helvetica &gt;&gt;', '&lt;&lt; /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold &gt;&gt;'];
+      const kids = [];
+      streams.forEach((st) =&gt; {
+        const c = objs.length + 1; objs.push('&lt;&lt; /Length ' + st.length + ' &gt;&gt;\nstream\n' + st + '\nendstream');
+        const pid = objs.length + 1; kids.push(pid + ' 0 R');
+        objs.push('&lt;&lt; /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources &lt;&lt; /Font &lt;&lt; /F1 3 0 R /F2 4 0 R &gt;&gt; &gt;&gt; /Contents ' + c + ' 0 R &gt;&gt;');
+      });
+      objs[1] = '&lt;&lt; /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' &gt;&gt;';
+      let pdf = '%PDF-1.4\n'; const offs = [];
+      objs.forEach((o, i) =&gt; { offs.push(pdf.length); pdf += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+      const xref = pdf.length;
+      pdf += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + offs.map((o) =&gt; String(o).padStart(10, '0') + ' 00000 n \n').join('') + 'trailer\n&lt;&lt; /Size ' + (objs.length + 1) + ' /Root 1 0 R &gt;&gt;\nstartxref\n' + xref + '\n%%EOF';
+      try {
+        const url = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+        const a = document.createElement('a'); a.href = url; a.download = D.file; a.click();
+        setTimeout(() =&gt; URL.revokeObjectURL(url), 2000);
+        this.setState({ savedMsg: '✓ Saved ' + D.file + ' (' + total + ' pages)' });
+      } catch (err) { this.setState({ savedMsg: '⚠ Save is not available here.' }); }
+      clearTimeout(this._st); this._st = setTimeout(() =&gt; this.setState({ savedMsg: null }), 4000);
+    }"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Save PDF</button>
+        </div>
+
+        <div style="flex: 1; min-height: 0; padding: 16px 20px; display: flex; gap: 20px;">
+          
+          <div style="width: 236px; flex: none; display: flex; flex-direction: column; gap: 12px;">
+            <h2 class="t-sec" style="margin: 0;">Manuals</h2>
+            <div class="mlist" role="listbox" aria-label="매뉴얼 선택">
+              
+                <button type="button" class="mi on" role="option" aria-selected="true" onClick="(e) =&gt; { const el = e.currentTarget.closest('.cb').querySelector('.pv'); if (el) el.scrollTop = 0; this.setState({ doc: k, page: 1 }); }"><span class="n">Operation Manual</span><span class="m">PDF · 8 pages · v1.3</span></button>
+              
+                <button type="button" class="mi" role="option" aria-selected="false" onClick="(e) =&gt; { const el = e.currentTarget.closest('.cb').querySelector('.pv'); if (el) el.scrollTop = 0; this.setState({ doc: k, page: 1 }); }"><span class="n">System Configuration</span><span class="m">PDF · 5 pages · v1.2</span></button>
+              
+                <button type="button" class="mi" role="option" aria-selected="false" onClick="(e) =&gt; { const el = e.currentTarget.closest('.cb').querySelector('.pv'); if (el) el.scrollTop = 0; this.setState({ doc: k, page: 1 }); }"><span class="n">Software Manual</span><span class="m">PDF · 5 pages · v2.0</span></button>
+              
+                <button type="button" class="mi" role="option" aria-selected="false" onClick="(e) =&gt; { const el = e.currentTarget.closest('.cb').querySelector('.pv'); if (el) el.scrollTop = 0; this.setState({ doc: k, page: 1 }); }"><span class="n">Wiring Manual</span><span class="m">PDF · 4 pages · v1.0</span></button>
+              
+            </div>
+            
+            <div class="t-sm" style="margin-top: auto; line-height: 20px; color: #98A2B3;">PDF preview · read only<br>Swipe or use ▲▼ to move pages</div>
+          </div>
+
+          
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; border: 1px solid #667085; border-radius: 6px; overflow: hidden;">
+            <div class="tbar">
+              <button type="button" class="ib" aria-label="첫 페이지" onClick="(e) =&gt; go(e, 1)" disabled><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17.6L7.4 19l4.6-4.6 4.6 4.6 1.4-1.4-6-6zm0-6L7.4 13 12 8.4l4.6 4.6 1.4-1.4-6-6z" fill="currentColor"></path></svg></button>
+              <button type="button" class="ib" aria-label="이전 페이지" onClick="(e) =&gt; go(e, page - 1)" disabled><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 15.4L12 10.8l4.6 4.6L18 14l-6-6-6 6z" fill="currentColor"></path></svg></button>
+              <span class="pgn" aria-live="polite">1 / 8</span>
+              <button type="button" class="ib" aria-label="다음 페이지" onClick="(e) =&gt; go(e, page + 1)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6L12 13.2l4.6-4.6L18 10l-6 6-6-6z" fill="currentColor"></path></svg></button>
+              <button type="button" class="ib" aria-label="마지막 페이지" onClick="(e) =&gt; go(e, total)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6.4L16.6 5 12 9.6 7.4 5 6 6.4l6 6zm0 6L16.6 11 12 15.6 7.4 11 6 12.4l6 6z" fill="currentColor"></path></svg></button>
+              <span style="flex: 1;"></span>
+              <button type="button" class="ib" aria-label="축소" onClick="(e) =&gt; setZoom(e, ZS[Math.max(0, zi - 1)])">−</button>
+              <span class="zv">120%</span>
+              <button type="button" class="ib" aria-label="확대" onClick="(e) =&gt; setZoom(e, ZS[Math.min(ZS.length - 1, zi + 1)])">+</button>
+              <button type="button" class="btn btn-on" style="min-width: 108px;" onClick="(e) =&gt; setZoom(e, FIT)">Fit Width</button>
+            </div>
+            <div class="pv" onScroll="(e) =&gt; { const el = e.currentTarget; const n = Math.min(total, Math.floor((el.scrollTop + el.clientHeight / 3) / (ph + GAP)) + 1); if (n !== page) this.setState({ page: n }); }">
+              
+                <div class="pw" style="width: 714px; height: 1010px;">
+                  <div class="sheet" style="transform: scale(1.2);">
+                    
+                      <div class="cover">
+                        <div class="band"></div>
+                        <span class="k">HANWHA ENGINE · CEMS</span>
+                        <span class="t">Operation Manual</span>
+                        <span class="s">Continuous Emission Monitoring System — Remote App</span>
+                        <div class="meta">Document: CEMS_Operation_Manual_v1.3.pdf<br>Revision 1.3 (2026-11)<br>© Hanwha Engine Co., Ltd. All rights reserved.</div>
+                      </div>
+                    
+                    
+                  </div>
+                </div>
+              
+                <div class="pw" style="width: 714px; height: 1010px;">
+                  <div class="sheet" style="transform: scale(1.2);">
+                    
+                    
+                      <div class="hd"><span>Operation Manual</span><span>Rev. 1.3 (2026-11)</span></div>
+                      <h2>Contents</h2>
+                      
+                        
+                        
+                        
+                        <div class="toc"><span>1. Overview</span><span>3</span></div>
+                        
+                      
+                        
+                        
+                        
+                        <div class="toc"><span>2. Screen Layout</span><span>4</span></div>
+                        
+                      
+                        
+                        
+                        
+                        <div class="toc"><span>3. ECA Management</span><span>5</span></div>
+                        
+                      
+                        
+                        
+                        
+                        <div class="toc"><span>4. History</span><span>6</span></div>
+                        
+                      
+                        
+                        
+                        
+                        <div class="toc"><span>5. Alarm Handling</span><span>7</span></div>
+                        
+                      
+                        
+                        
+                        
+                        <div class="toc"><span>6. Maintenance</span><span>8</span></div>
+                        
+                      
+                      <div class="ft"><span>Hanwha Engine CEMS</span><span>2 / 8</span></div>
+                    
+                  </div>
+                </div>
+              
+                <div class="pw" style="width: 714px; height: 1010px;">
+                  <div class="sheet" style="transform: scale(1.2);">
+                    
+                    
+                      <div class="hd"><span>Operation Manual</span><span>Rev. 1.3 (2026-11)</span></div>
+                      <h2>1. Overview</h2>
+                      
+                        
+                        <p>The Hanwha Engine CEMS continuously measures exhaust gas from main and auxiliary engines and records NOx, SOx and CO₂ against the limits of the ECA the ship is in.</p>
+                        
+                        
+                        
+                      
+                        
+                        
+                        <div class="fig">System overview diagram</div><div class="cap">Fig. 1-1  CEMS system configuration</div>
+                        
+                        
+                      
+                        <h3>1.1 Panel PC</h3>
+                        
+                        
+                        
+                        
+                      
+                        
+                        <p>The remote app runs on a 1280 × 1024 touch panel. All functions are operated by touch; no keyboard or mouse is required.</p>
+                        
+                        
+                        
+                      
+                      <div class="ft"><span>Hanwha Engine CEMS</span><span>3 / 8</span></div>
+                    
+                  </div>
+                </div>
+              
+                <div class="pw" style="width: 714px; height: 1010px;">
+                  <div class="sheet" style="transform: scale(1.2);">
+                    
+                    
+                      <div class="hd"><span>Operation Manual</span><span>Rev. 1.3 (2026-11)</span></div>
+                      <h2>2. Screen Layout</h2>
+                      
+                        
+                        <p>Every screen shares the same header, side menu and footer.</p>
+                        
+                        
+                        
+                      
+                        
+                        
+                        
+                        
+                        
+                          <table><thead><tr><th>Area</th><th>Contents</th></tr></thead><tbody>
+                            <tr><td>Header</td><td>Ship position (ECA), system status, alarms, user</td></tr><tr><td>Side menu</td><td>Overview, History, Alarm, System Status, …</td></tr><tr><td>Footer</td><td>Ship name, ship type, IMO No., gas flow, mode</td></tr>
+                          </tbody></table>
+                        
+                      
+                        
+                        
+                        <div class="fig">Overview screen</div><div class="cap">Fig. 2-1  Overview</div>
+                        
+                        
+                      
+                      <div class="ft"><span>Hanwha Engine CEMS</span><span>4 / 8</span></div>
+                    
+                  </div>
+                </div>
+              
+                <div class="pw" style="width: 714px; height: 1010px;">
+                  <div class="sheet" style="transform: scale(1.2);">
+                    
+                    
+                      <div class="hd"><span>Operation Manual</span><span>Rev. 1.3 (2026-11)</span></div>
+                      <h2>3. ECA Management</h2>
+                      
+                        
+                        <p>ECA areas define where emission limits apply. When the ship enters an active ECA, its name is shown in the header.</p>
+                        
+                        
+                        
+                      
+                        <h3>3.1 Add an area</h3>
+                        
+                        
+                        
+                        
+                      
+                        
+                        <p>Tap + Add ECA, enter the name and control type, then draw the boundary by tapping the map (Pick on Map). At least 3 points are required.</p>
+                        
+                        
+                        
+                      
+                        <h3>3.2 Edit or delete</h3>
+                        
+                        
+                        
+                        
+                      
+                        
+                        <p>Select a row in the list to show Edit and Delete. Changes are recorded in History as User Action.</p>
+                        
+                        
+                        
+                      
+                      <div class="ft"><span>Hanwha Engine CEMS</span><span>5 / 8</span></div>
+                    
+                  </div>
+                </div>
+              
+                <div class="pw" style="width: 714px; height: 1010px;">
+                  <div class="sheet" style="transform: scale(1.2);">
+                    
+                    
+                      <div class="hd"><span>Operation Manual</span><span>Rev. 1.3 (2026-11)</span></div>
+                      <h2>4. History</h2>
+                      
+                        
+                        <p>History keeps every operating record for 2 years: Alarm, ECA, User Action, System and Information.</p>
+                        
+                        
+                        
+                      
+                        
+                        
+                        
+                        
+                        
+                          <table><thead><tr><th>Type</th><th>Recorded when</th></tr></thead><tbody>
+                            <tr><td>Alarm</td><td>An equipment alarm occurs or clears</td></tr><tr><td>ECA</td><td>The ship enters or leaves an ECA</td></tr><tr><td>User Action</td><td>A user changes a setting</td></tr><tr><td>System</td><td>Automatic operation or cleanup</td></tr>
+                          </tbody></table>
+                        
+                      
+                        
+                        <p>Tap a type chip to show only that type. Tap Time or Type to sort.</p>
+                        
+                        
+                        
+                      
+                      <div class="ft"><span>Hanwha Engine CEMS</span><span>6 / 8</span></div>
+                    
+                  </div>
+                </div>
+              
+                <div class="pw" style="width: 714px; height: 1010px;">
+                  <div class="sheet" style="transform: scale(1.2);">
+                    
+                    
+                      <div class="hd"><span>Operation Manual</span><span>Rev. 1.3 (2026-11)</span></div>
+                      <h2>5. Alarm Handling</h2>
+                      
+                        
+                        <p>Alarms are shown in red in the Alarm screen. Tap Acknowledge after checking the cause.</p>
+                        
+                        
+                        
+                      
+                        
+                        
+                        <div class="fig">Alarm screen</div><div class="cap">Fig. 5-1  Alarm list</div>
+                        
+                        
+                      
+                        <h3>5.1 Common alarms</h3>
+                        
+                        
+                        
+                        
+                      
+                        
+                        
+                        
+                        
+                        
+                          <table><thead><tr><th>Alarm</th><th>Action</th></tr></thead><tbody>
+                            <tr><td>Sample Gas Limit Exceeds</td><td>Check fuel and scrubber</td></tr><tr><td>DC Power Fail</td><td>Check the power supply</td></tr><tr><td>Cell pressure deviation</td><td>Check the sample line</td></tr>
+                          </tbody></table>
+                        
+                      
+                      <div class="ft"><span>Hanwha Engine CEMS</span><span>7 / 8</span></div>
+                    
+                  </div>
+                </div>
+              
+                <div class="pw" style="width: 714px; height: 1010px;">
+                  <div class="sheet" style="transform: scale(1.2);">
+                    
+                    
+                      <div class="hd"><span>Operation Manual</span><span>Rev. 1.3 (2026-11)</span></div>
+                      <h2>6. Maintenance</h2>
+                      
+                        
+                        <p>Run Zero / Span calibration from Manual Operation when the schedule requires it. A confirmation screen is shown before each run.</p>
+                        
+                        
+                        
+                      
+                        <h3>6.1 Daily checks</h3>
+                        
+                        
+                        
+                        
+                      
+                        
+                        <p>Check the system status, sample flow and analyzer temperature once a day.</p>
+                        
+                        
+                        
+                      
+                        
+                        
+                        <div class="fig">Manual operation screen</div><div class="cap">Fig. 6-1  Manual Operation</div>
+                        
+                        
+                      
+                      <div class="ft"><span>Hanwha Engine CEMS</span><span>8 / 8</span></div>
+                    
+                  </div>
+                </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 184px; height: 864px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Overview</a>
+  
+    <a href="V2History.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Alarm</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">System Status</a>
+  
+    <a href="V2SysConfig.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Setting</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Trend View</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Report &amp; Export</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Manual Operation</a>
+  
+    <a href="V2Information.html" aria-current="page" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321; font-weight: 700;">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1280px; height: 64px; box-sizing: border-box; padding: 0 20px; background: #2E2E2E; display: flex; align-items: center; gap: 28px; font-family: 'HanwhaGothic', sans-serif; font-size: 15px; line-height: 20px; color: #FFFFFF; white-space: nowrap;">
+  <span>Ship Name <span style="color: #F37321;">: HO VICTORY</span></span>
+  <span>Ship Type <span style="color: #F37321;">: LNG Carrier</span></span>
+  <span>IMO No. <span style="color: #F37321;">: 9876543</span></span>
+  <span>Gas Flowrate <span style="color: #F37321;">: Carbon Balance</span></span>
+  <span>Mode <span style="color: #F37321;">: Auto</span></span>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="margin-left: auto; width: 128px; height: 38px;">
+</footer>
+
+</div>
+
+</div>
+<script src="dc-components.js"></script>
+<script src="dc-runtime.js"></script>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.addEventListener('submit',function(e){e.preventDefault();});
+try{window.__dcStart("V2ManualViewer",s);}catch(e){console.error(e);}})();
+</script>
+</body>
+</html>

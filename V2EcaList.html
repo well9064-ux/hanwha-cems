@@ -12,16 +12,13 @@ body{margin:0}
 .el th{border-bottom:1px solid #667085}
 .el th:first-child{border-top-left-radius:6px}
 .el th.last{border-top-right-radius:6px}
-.el td{white-space:nowrap;background:#1F242D;cursor:pointer}
+.el td{white-space:nowrap;background:#1F242D;cursor:pointer;overflow:hidden}
+.el td.nm{white-space:normal;line-height:20px;word-break:keep-all}
+.el td.rg{white-space:normal;text-align:center;padding:6px 12px}
+.el .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px}
 .el td.nm{text-align:left}
-.el th.act,.el td.act{background:transparent;border-bottom:none;padding:0 0 0 8px;cursor:default}
-.el tr.sel td:not(.act){background:#17324F}
-.el tr.sel td:first-child{box-shadow:inset 4px 0 0 #0A72F2}
+.el td.selc{background:#3A404C;box-shadow:inset 0 2px 0 #0A72F2,inset 0 -2px 0 #0A72F2,inset 2px 0 0 #0A72F2,inset -2px 0 0 #0A72F2;padding:0 6px 0 0;text-align:left;white-space:normal}
 .rowbtn{background:none;border:none;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;height:100%}
-.apill{position:relative;display:flex;gap:6px;padding:4px;background:#050618;border:1px solid #0A72F2;border-radius:8px;width:max-content}
-.apill::before{content:'';position:absolute;left:-7px;top:50%;margin-top:-6px;border:6px solid transparent;border-right-color:#0A72F2;border-left:0}
-.abtn{width:56px;height:44px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#1F242D}
-.abtn.del{background:#2A1418}
 
 
 @font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
@@ -73,7 +70,7 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
             <a class="tab" href="V2SysConfig.html">System Configuration</a>
             <a class="tab" href="#">Measure Configuration</a>
             <a class="tab" href="#">Account Management</a>
-            <a class="tab on" href="V2EcaList.html" aria-current="page">ECA Management</a>
+            <a class="tab on" href="V2EcaList.html" aria-current="page">ECA Management <span class="new">NEW</span></a>
           </nav>
         </div>
         <div class="divider"></div>
@@ -85,91 +82,93 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
             </div>
             <a href="V2EcaAdd.html" class="btn btn-f btn-lg"><img src="assets/plus.svg" alt="" style="width: 22px; height: 22px; filter: brightness(10);">Add ECA</a>
           </div>
+          <div style="position: relative;">
           <table class="tbl el">
-            <colgroup><col style="width: 52px;"><col style="width: 236px;"><col style="width: 244px;"><col style="width: 72px;"><col style="width: 140px;"><col style="width: 156px;"><col style="width: 136px;"></colgroup>
-            <thead><tr><th scope="col">No</th><th scope="col" style="text-align: left;">ECA Name</th><th scope="col">Regulation</th><th scope="col">Points</th><th scope="col">Effective Date</th><th scope="col" class="last">Status</th><th class="act"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden;">Actions</span></th></tr></thead>
+            <colgroup><col style="width: 40px;"><col style="width: 308px;"><col style="width: 284px;"><col style="width: 52px;"><col style="width: 160px;"><col style="width: 192px;"></colgroup>
+            <thead><tr><th scope="col" style="width: 40px; padding: 0 4px;">No</th><th scope="col" style="width: 308px; text-align: left;">ECA Name</th><th scope="col" style="width: 284px;">Regulation</th><th scope="col" style="width: 52px; padding: 0 2px; font-size: 14px; letter-spacing: -0.3px;">Points</th><th scope="col" style="width: 160px;">Effective Date</th><th scope="col" class="last" style="width: 192px;">Status</th></tr></thead>
             <tbody>
               
                 <tr class="" aria-selected="false" onClick="() =&gt; this.setState({ sel: i === sel ? -1 : i })">
-                  <td>1</td>
-                  <td class="nm"><button type="button" class="rowbtn" aria-pressed="false">North American ECA</button></td>
-                  <td><div style="display: flex; justify-content: center; gap: 6px;"><span class="chip chip-nox">NOx Tier III</span><span class="chip chip-sox">SOx ≤ 0.10%</span></div></td>
-                  <td>6</td>
+                  
+                  
+                  <td style="padding: 0 4px;">1</td>
+                  <td class="nm"><button type="button" class="rowbtn" aria-pressed="false" style="display: block; line-height: 20px;">North American ECA</button></td>
+                  <td class="rg"><div class="chips"><span class="chip chip-nox">NOx Tier III</span><span class="chip chip-sox">SOx ≤ 0.10%</span></div></td>
+                  <td style="padding: 0 4px;">6</td>
                   <td>2012-08-01</td>
-                  <td><label class="sw"><input type="checkbox" checked aria-label="North American ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label></td>
-                  <td class="act">
-                    
+                  
+                  <td><label class="sw" onClick="(e) =&gt; e.stopPropagation()"><input type="checkbox" checked onChange="() =&gt; flip(i)" onClick="(e) =&gt; e.stopPropagation()" aria-label="North American ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label>
                   </td>
                 </tr>
               
                 <tr class="" aria-selected="false" onClick="() =&gt; this.setState({ sel: i === sel ? -1 : i })">
-                  <td>2</td>
-                  <td class="nm"><button type="button" class="rowbtn" aria-pressed="false">US Caribbean Sea ECA</button></td>
-                  <td><div style="display: flex; justify-content: center; gap: 6px;"><span class="chip chip-nox">NOx Tier III</span><span class="chip chip-sox">SOx ≤ 0.10%</span></div></td>
-                  <td>4</td>
+                  
+                  
+                  <td style="padding: 0 4px;">2</td>
+                  <td class="nm"><button type="button" class="rowbtn" aria-pressed="false" style="display: block; line-height: 20px;">US Caribbean Sea ECA</button></td>
+                  <td class="rg"><div class="chips"><span class="chip chip-nox">NOx Tier III</span><span class="chip chip-sox">SOx ≤ 0.10%</span></div></td>
+                  <td style="padding: 0 4px;">4</td>
                   <td>2014-01-01</td>
-                  <td><label class="sw"><input type="checkbox" checked aria-label="US Caribbean Sea ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label></td>
-                  <td class="act">
-                    
-                  </td>
-                </tr>
-              
-                <tr class="sel" aria-selected="true" onClick="() =&gt; this.setState({ sel: i === sel ? -1 : i })">
-                  <td>3</td>
-                  <td class="nm"><button type="button" class="rowbtn" aria-pressed="true">Baltic Sea ECA</button></td>
-                  <td><div style="display: flex; justify-content: center; gap: 6px;"><span class="chip chip-nox">NOx Tier III</span><span class="chip chip-sox">SOx ≤ 0.10%</span></div></td>
-                  <td>4</td>
-                  <td>2015-01-01</td>
-                  <td><label class="sw"><input type="checkbox" checked aria-label="Baltic Sea ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label></td>
-                  <td class="act">
-                    
-                      <div class="apill">
-                        <a href="V2EcaEdit.html" class="abtn" aria-label="Baltic Sea ECA 수정"><img src="assets/edit.svg" alt="" style="width: 26px; height: 26px;"></a>
-                        <a href="V2EcaDelete.html" class="abtn del" aria-label="Baltic Sea ECA 삭제"><img src="assets/trash.svg" alt="" style="width: 26px; height: 26px;"></a>
-                      </div>
-                    
+                  
+                  <td><label class="sw" onClick="(e) =&gt; e.stopPropagation()"><input type="checkbox" checked onChange="() =&gt; flip(i)" onClick="(e) =&gt; e.stopPropagation()" aria-label="US Caribbean Sea ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label>
                   </td>
                 </tr>
               
                 <tr class="" aria-selected="false" onClick="() =&gt; this.setState({ sel: i === sel ? -1 : i })">
-                  <td>4</td>
-                  <td class="nm"><button type="button" class="rowbtn" aria-pressed="false">North Sea ECA</button></td>
-                  <td><div style="display: flex; justify-content: center; gap: 6px;"><span class="chip chip-nox">NOx Tier III</span><span class="chip chip-sox">SOx ≤ 0.10%</span></div></td>
-                  <td>6</td>
+                  
+                  
+                  <td style="padding: 0 4px;">3</td>
+                  <td class="nm"><button type="button" class="rowbtn" aria-pressed="false" style="display: block; line-height: 20px;">Baltic Sea ECA</button></td>
+                  <td class="rg"><div class="chips"><span class="chip chip-nox">NOx Tier III</span><span class="chip chip-sox">SOx ≤ 0.10%</span></div></td>
+                  <td style="padding: 0 4px;">4</td>
                   <td>2015-01-01</td>
-                  <td><label class="sw"><input type="checkbox" checked aria-label="North Sea ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label></td>
-                  <td class="act">
-                    
+                  
+                  <td><label class="sw" onClick="(e) =&gt; e.stopPropagation()"><input type="checkbox" checked onChange="() =&gt; flip(i)" onClick="(e) =&gt; e.stopPropagation()" aria-label="Baltic Sea ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label>
                   </td>
                 </tr>
               
                 <tr class="" aria-selected="false" onClick="() =&gt; this.setState({ sel: i === sel ? -1 : i })">
-                  <td>5</td>
-                  <td class="nm"><button type="button" class="rowbtn" aria-pressed="false">Mediterranean Sea ECA</button></td>
-                  <td><div style="display: flex; justify-content: center; gap: 6px;"><span class="chip chip-sox">SOx ≤ 0.10%</span></div></td>
-                  <td>6</td>
+                  
+                  
+                  <td style="padding: 0 4px;">4</td>
+                  <td class="nm"><button type="button" class="rowbtn" aria-pressed="false" style="display: block; line-height: 20px;">North Sea ECA</button></td>
+                  <td class="rg"><div class="chips"><span class="chip chip-nox">NOx Tier III</span><span class="chip chip-sox">SOx ≤ 0.10%</span></div></td>
+                  <td style="padding: 0 4px;">6</td>
+                  <td>2015-01-01</td>
+                  
+                  <td><label class="sw" onClick="(e) =&gt; e.stopPropagation()"><input type="checkbox" checked onChange="() =&gt; flip(i)" onClick="(e) =&gt; e.stopPropagation()" aria-label="North Sea ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label>
+                  </td>
+                </tr>
+              
+                <tr class="" aria-selected="false" onClick="() =&gt; this.setState({ sel: i === sel ? -1 : i })">
+                  
+                  
+                  <td style="padding: 0 4px;">5</td>
+                  <td class="nm"><button type="button" class="rowbtn" aria-pressed="false" style="display: block; line-height: 20px;">Mediterranean Sea ECA</button></td>
+                  <td class="rg"><div class="chips"><span class="chip chip-sox">SOx ≤ 0.10%</span></div></td>
+                  <td style="padding: 0 4px;">6</td>
                   <td>2025-05-01</td>
-                  <td><label class="sw"><input type="checkbox" checked aria-label="Mediterranean Sea ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label></td>
-                  <td class="act">
-                    
+                  
+                  <td><label class="sw" onClick="(e) =&gt; e.stopPropagation()"><input type="checkbox" checked onChange="() =&gt; flip(i)" onClick="(e) =&gt; e.stopPropagation()" aria-label="Mediterranean Sea ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label>
                   </td>
                 </tr>
               
                 <tr class="" aria-selected="false" onClick="() =&gt; this.setState({ sel: i === sel ? -1 : i })">
-                  <td>6</td>
-                  <td class="nm"><button type="button" class="rowbtn" aria-pressed="false">Test Area (Korea)</button></td>
-                  <td><div style="display: flex; justify-content: center; gap: 6px;"><span class="chip chip-sox">SOx ≤ 0.10%</span></div></td>
-                  <td>4</td>
+                  
+                  
+                  <td style="padding: 0 4px;">6</td>
+                  <td class="nm"><button type="button" class="rowbtn" aria-pressed="false" style="display: block; line-height: 20px;">Test Area (Korea)</button></td>
+                  <td class="rg"><div class="chips"><span class="chip chip-sox">SOx ≤ 0.10%</span></div></td>
+                  <td style="padding: 0 4px;">4</td>
                   <td>2026-01-01</td>
-                  <td><label class="sw"><input type="checkbox" aria-label="Test Area (Korea) 사용 여부"><span class="tr"></span><span style="color: #98A2B3;">Inactive</span></label></td>
-                  <td class="act">
-                    
+                  
+                  <td><label class="sw" onClick="(e) =&gt; e.stopPropagation()"><input type="checkbox" onChange="() =&gt; flip(i)" onClick="(e) =&gt; e.stopPropagation()" aria-label="Test Area (Korea) 사용 여부"><span class="tr"></span><span style="color: #98A2B3;">Inactive</span></label>
                   </td>
                 </tr>
               
             </tbody>
           </table>
-          <p class="t-sm" style="margin: 0;">행을 누르면 오른쪽에 수정 · 삭제 버튼이 나타납니다. Inactive 영역은 선박 위치 판정에서 제외되며, 상태 스위치는 바로 적용되고 History에 기록됩니다.</p>
+          </div>
         </div>
       </div>
     </main>
@@ -213,10 +212,12 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
 </div>
 
 </div>
+<script src="dc-components.js"></script>
+<script src="dc-runtime.js"></script>
 <script>
 (function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
-document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});
-document.querySelectorAll('table.el').forEach(function(t){var pill=t.querySelector('.apill');t.querySelectorAll('tbody tr').forEach(function(tr){tr.addEventListener('click',function(e){if(e.target.closest('.apill,label'))return;var on=tr.classList.contains('sel');t.querySelectorAll('tbody tr').forEach(function(r){r.classList.remove('sel');r.setAttribute('aria-selected','false');});if(!pill)return;if(on){pill.remove();return;}tr.classList.add('sel');tr.setAttribute('aria-selected','true');tr.querySelector('td.act').appendChild(pill);var n=tr.querySelector('.rowbtn').textContent;pill.querySelectorAll('a')[0].setAttribute('aria-label',n+' 수정');pill.querySelectorAll('a')[1].setAttribute('aria-label',n+' 삭제');});});});})();
+document.addEventListener('submit',function(e){e.preventDefault();});
+try{window.__dcStart("V2EcaList",s);}catch(e){console.error(e);}})();
 </script>
 </body>
 </html>

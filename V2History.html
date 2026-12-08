@@ -14,7 +14,15 @@ body{margin:0}
 .dpk{height:48px;width:190px;border:1px solid #BAC7D5;border-radius:6px;background:#050618;display:flex;align-items:center;gap:8px;padding:0 14px}
 .dpk input{background:transparent;border:none;color:#F4F6F9;font:inherit;font-size:16px;flex:1;min-width:0;outline:none;color-scheme:dark}
 .ht td.a{text-align:left;font-size:15px;line-height:20px}
-.fab{width:56px;height:52px;border-radius:6px;background:#243043;border:1px solid #0A72F2;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.hscroll{flex:1;min-width:0;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.vbar{position:relative;width:20px;flex:none;background:#14171D;border-left:1px solid #3A4250;touch-action:none;cursor:pointer}
+.vbar .th{position:absolute;left:3px;right:3px;border-radius:7px;background:#8A94A6}
+.vbar.on .th,.vbar .th:hover{background:#21A3E6}
+.ht thead th{position:sticky;top:0;z-index:1}
+.sbtn{width:100%;height:52px;background:none;border:0;color:#F4F6F9;font:inherit;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0}
+.sbtn .sa{color:#98A2B3;font-size:14px}
+.sbtn.on,.sbtn.on .sa{color:#21A3E6}
 
 
 @font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
@@ -62,27 +70,28 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
     <main class="v2-main">
       <div class="cb" style="padding: 16px; gap: 12px;">
         <div style="display: flex; align-items: center; gap: 10px;">
-          <button type="button" class="btn btn-f"><img src="assets/download.svg" alt="" style="width: 22px; height: 22px;">Export</button>
-          <div class="dpk" style="margin-left: auto;"><input type="date" aria-label="시작일" value="2026-12-01" min="2024-12-08"></div>
+          <div class="dpk"><input type="date" aria-label="시작일" value="2026-12-01" min="2024-12-08"></div>
           <span class="t-body">~</span>
           <div class="dpk"><input type="date" aria-label="종료일" value="2026-12-08" min="2024-12-08"></div>
           <button type="button" class="btn btn-o"><img src="assets/search.svg" alt="" style="width: 20px; height: 20px;">Search</button>
           <button type="button" class="btn btn-ghost">Reset</button>
+          <button type="button" class="btn btn-f" style="margin-left: auto;"><img src="assets/download.svg" alt="" style="width: 22px; height: 22px;">Export</button>
         </div>
         <div style="display: flex; align-items: center; gap: 8px;" role="group" aria-label="기록 종류 필터">
           
-            <button type="button" class="fchip on" aria-pressed="true">All<span class="c">29</span></button>
+            <button type="button" class="fchip on" aria-pressed="true" onClick="(e) =&gt; { const cb = e.currentTarget.closest('.cb'), el = cb &amp;&amp; cb.querySelector('.hscroll'); if (el) el.scrollTop = 0; this.setState({ filter: k, sc: null }); }">All<span class="c">22</span></button>
           
-            <button type="button" class="fchip" aria-pressed="false">Alarm<span class="c">11</span></button>
+            <button type="button" class="fchip" aria-pressed="false" onClick="(e) =&gt; { const cb = e.currentTarget.closest('.cb'), el = cb &amp;&amp; cb.querySelector('.hscroll'); if (el) el.scrollTop = 0; this.setState({ filter: k, sc: null }); }">Alarm<span class="c">6</span></button>
           
-            <button type="button" class="fchip" aria-pressed="false">ECA<span class="c">3</span></button>
+            <button type="button" class="fchip" aria-pressed="false" onClick="(e) =&gt; { const cb = e.currentTarget.closest('.cb'), el = cb &amp;&amp; cb.querySelector('.hscroll'); if (el) el.scrollTop = 0; this.setState({ filter: k, sc: null }); }">ECA<span class="c">3</span></button>
           
-            <button type="button" class="fchip" aria-pressed="false">User Action<span class="c">6</span></button>
+            <button type="button" class="fchip" aria-pressed="false" onClick="(e) =&gt; { const cb = e.currentTarget.closest('.cb'), el = cb &amp;&amp; cb.querySelector('.hscroll'); if (el) el.scrollTop = 0; this.setState({ filter: k, sc: null }); }">User Action<span class="c">6</span></button>
           
-            <button type="button" class="fchip" aria-pressed="false">System<span class="c">4</span></button>
+            <button type="button" class="fchip" aria-pressed="false" onClick="(e) =&gt; { const cb = e.currentTarget.closest('.cb'), el = cb &amp;&amp; cb.querySelector('.hscroll'); if (el) el.scrollTop = 0; this.setState({ filter: k, sc: null }); }">System<span class="c">4</span></button>
           
-            <button type="button" class="fchip" aria-pressed="false">Information<span class="c">5</span></button>
+            <button type="button" class="fchip" aria-pressed="false" onClick="(e) =&gt; { const cb = e.currentTarget.closest('.cb'), el = cb &amp;&amp; cb.querySelector('.hscroll'); if (el) el.scrollTop = 0; this.setState({ filter: k, sc: null }); }">Information<span class="c">3</span></button>
           
+          <span class="new" style="margin-left: 4px;">NEW</span>
         </div>
         <div class="t-sm" style="display: flex; align-items: center; gap: 8px;">
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#BAC7D5" stroke-width="2"></circle><path d="M12 7v5l3 2" fill="none" stroke="#BAC7D5" stroke-width="2" stroke-linecap="round"></path></svg>
@@ -90,9 +99,11 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
         </div>
         <div style="flex: 1; min-height: 0; display: flex; gap: 12px;">
           <div style="flex: 1; min-width: 0; border: 1px solid #667085; border-radius: 6px; overflow: hidden; background: #1F242D;">
+            <div style="display: flex; height: 100%;">
+            <div class="hscroll" onScroll="(e) =&gt; { const el = e.currentTarget; this.setState({ sc: { top: el.scrollTop, h: el.scrollHeight, ch: el.clientHeight } }); }">
             <table class="tbl ht">
               <colgroup><col style="width: 124px;"><col style="width: 104px;"><col style="width: 150px;"><col></colgroup>
-              <thead><tr><th scope="col">Date</th><th scope="col">Time ⇅</th><th scope="col">Type ⇅</th><th scope="col" style="text-align: left;">Active</th></tr></thead>
+              <thead><tr><th scope="col" style="width: 124px;">Date</th><th scope="col" style="width: 104px;" aria-sort="none"><button type="button" class="sbtn" onClick="() =&gt; tog('t')">Time <span class="sa">⇅</span></button></th><th scope="col" style="width: 150px;" aria-sort="none"><button type="button" class="sbtn" onClick="() =&gt; tog('y')">Type <span class="sa">⇅</span></button></th><th scope="col" style="text-align: left;">Active</th></tr></thead>
               <tbody>
                 
                   <tr><td>2026-12-08</td><td>05:26:48</td><td><span class="badge" style="background: #0F766E;">System</span></td><td class="a">[System] Retention cleanup · 2 History / 1 Alarm records before 2024-12-08 deleted</td></tr>
@@ -115,14 +126,48 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
                 
                   <tr><td>2026-12-07</td><td>22:14:37</td><td><span class="badge" style="background: #C2410C;">ECA</span></td><td class="a">ECA Exit · Ship Position: North Sea ECA → Non-ECA (51.20, 1.80)</td></tr>
                 
+                  <tr><td>2026-12-07</td><td>21:02:16</td><td><span class="badge" style="background: #B71818;">Alarm</span></td><td class="a">[Alarm] Warning · Cell pressure deviation · State: Cleared</td></tr>
+                
+                  <tr><td>2026-12-07</td><td>20:48:05</td><td><span class="badge" style="background: #B71818;">Alarm</span></td><td class="a">[Alarm] Warning · Cell pressure deviation · State: Occurred</td></tr>
+                
+                  <tr><td>2026-12-07</td><td>18:30:00</td><td><span class="badge" style="background: #0F766E;">System</span></td><td class="a">[System] Scheduled calibration · Zero / Span · Completed</td></tr>
+                
+                  <tr><td>2026-12-07</td><td>16:12:44</td><td><span class="badge" style="background: #3322F2;">User Action</span></td><td class="a">[Manual Operation] Purge (G/E #1) · Run · by admin</td></tr>
+                
+                  <tr><td>2026-12-07</td><td>14:05:31</td><td><span class="badge" style="background: #1C7FB6;">Information</span></td><td class="a">Report export · Daily Summary (PDF)</td></tr>
+                
+                  <tr><td>2026-12-07</td><td>11:42:18</td><td><span class="badge" style="background: #B71818;">Alarm</span></td><td class="a">[Alarm] High · No.1 Sample Gas SOx Limit Exceeds · State: Cleared</td></tr>
+                
+                  <tr><td>2026-12-07</td><td>11:20:03</td><td><span class="badge" style="background: #B71818;">Alarm</span></td><td class="a">[Alarm] High · No.1 Sample Gas SOx Limit Exceeds · State: Occurred</td></tr>
+                
+                  <tr><td>2026-12-07</td><td>09:58:47</td><td><span class="badge" style="background: #C2410C;">ECA</span></td><td class="a">ECA Entry · Ship Position: Non-ECA → North Sea ECA (52.10, 3.40)</td></tr>
+                
+                  <tr><td>2026-12-07</td><td>08:31:12</td><td><span class="badge" style="background: #3322F2;">User Action</span></td><td class="a">[Alarm] Acknowledge · Cell pressure deviation · by admin</td></tr>
+                
+                  <tr><td>2026-12-07</td><td>07:15:00</td><td><span class="badge" style="background: #0F766E;">System</span></td><td class="a">[System] CEMS started · Mode: Auto</td></tr>
+                
+                  <tr><td>2026-12-06</td><td>23:40:29</td><td><span class="badge" style="background: #1C7FB6;">Information</span></td><td class="a">Trend View · Live View opened</td></tr>
+                
+                  <tr><td>2026-12-06</td><td>21:12:54</td><td><span class="badge" style="background: #B71818;">Alarm</span></td><td class="a">[Alarm] Fail · Analyzer communication lost · State: Cleared</td></tr>
+                
               </tbody>
             </table>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 8px; justify-content: flex-end;">
-            <button type="button" class="fab" aria-label="맨 위로"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17.6L7.4 19l4.6-4.6 4.6 4.6 1.4-1.4-6-6zm0-6L7.4 13 12 8.4l4.6 4.6 1.4-1.4-6-6z" fill="#21A3E6"></path></svg></button>
-            <button type="button" class="fab" aria-label="위로"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 15.4L12 10.8l4.6 4.6L18 14l-6-6-6 6z" fill="#21A3E6"></path></svg></button>
-            <button type="button" class="fab" aria-label="아래로"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6L12 13.2l4.6-4.6L18 10l-6 6-6-6z" fill="#21A3E6"></path></svg></button>
-            <button type="button" class="fab" aria-label="맨 아래로"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6.4L16.6 5 12 9.6 7.4 5 6 6.4l6 6zm0 6L16.6 11 12 15.6 7.4 11 6 12.4l6 6z" fill="#21A3E6"></path></svg></button>
+            </div>
+            <div class="vbar" role="scrollbar" aria-orientation="vertical" aria-label="History 목록 스크롤" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" onPointerDown="(e) =&gt; {
+      const bar = e.currentTarget, el = bar.previousElementSibling, r = bar.getBoundingClientRect();
+      try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+      const onThumb = e.target !== bar;
+      this._bar = { el, r, y0: e.clientY, s0: el.scrollTop, onThumb };
+      if (!onThumb) scrollTo(el, e.clientY, r);
+      this.setState({ barOn: true });
+    }" onPointerMove="(e) =&gt; {
+      const d = this._bar; if (!d) return;
+      if (d.onThumb) { const k = (d.el.scrollHeight - d.el.clientHeight) / Math.max(1, d.r.height - thumbH); d.el.scrollTop = d.s0 + (e.clientY - d.y0) * k; }
+      else scrollTo(d.el, e.clientY, d.r);
+    }" onPointerUp="() =&gt; { this._bar = null; this.setState({ barOn: false }); }">
+              <div class="th" style="top: 0px; height: 331px;"></div>
+            </div>
+            </div>
           </div>
         </div>
       </div>
@@ -166,10 +211,12 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
 </div>
 
 </div>
+<script src="dc-components.js"></script>
+<script src="dc-runtime.js"></script>
 <script>
 (function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
-document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});
-document.querySelectorAll('table.el').forEach(function(t){var pill=t.querySelector('.apill');t.querySelectorAll('tbody tr').forEach(function(tr){tr.addEventListener('click',function(e){if(e.target.closest('.apill,label'))return;var on=tr.classList.contains('sel');t.querySelectorAll('tbody tr').forEach(function(r){r.classList.remove('sel');r.setAttribute('aria-selected','false');});if(!pill)return;if(on){pill.remove();return;}tr.classList.add('sel');tr.setAttribute('aria-selected','true');tr.querySelector('td.act').appendChild(pill);var n=tr.querySelector('.rowbtn').textContent;pill.querySelectorAll('a')[0].setAttribute('aria-label',n+' 수정');pill.querySelectorAll('a')[1].setAttribute('aria-label',n+' 삭제');});});});})();
+document.addEventListener('submit',function(e){e.preventDefault();});
+try{window.__dcStart("V2History",s);}catch(e){console.error(e);}})();
 </script>
 </body>
 </html>
