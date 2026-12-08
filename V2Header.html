@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 · Header · Hanwha CEMS</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:96px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<header style="width: 1280px; height: 96px; box-sizing: border-box; padding: 12px 16px; background: #2E2E2E; display: flex; align-items: center; gap: 12px; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF;">
+  <div style="width: 340px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: baseline; gap: 6px; font-size: 17px; line-height: 24px; white-space: nowrap; overflow: hidden;">
+      <span style="flex: none;">Ship Position :</span>
+      <span style="color: #F37321; overflow: hidden; text-overflow: ellipsis; font-weight: 700;" title="North American ECA">North American ECA</span>
+    </div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">Lat 40° 30′ N · Lon 70° 12′ W</div>
+  </div>
+  <div style="width: 360px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px;">System Status : <span style="height: 24px; padding: 0 12px; border-radius: 12px; background: #0A6935; font-size: 15px; display: inline-flex; align-items: center;">NORMAL</span></div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">UTC 12-08 05:26 · H<sub style="font-size: 10px;">a</sub> 12.4 g/kg · T<sub style="font-size: 10px;">a</sub> 24.6 ℃</div>
+  </div>
+  <a href="#" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
+    <img src="assets/bell.svg" alt="" style="width: 64px; height: 64px; display: block;">
+    <span style="position: absolute; top: -2px; right: -2px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 13px; line-height: 24px; text-align: center;">3</span>
+  </a>
+  <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+    <img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 150px; height: 38px; display: block;">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px;">
+      <span><span style="color: #FFFFFF;">admin</span> · <span style="color: #FF6B6B;">Super Administrator</span></span>
+      <a href="#" style="height: 36px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; text-decoration: none; font-size: 15px;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</a>
+    </div>
+  </div>
+</header>
+
+</div>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/96);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});})();
+</script>
+</body>
+</html>

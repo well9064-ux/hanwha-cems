@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 · ECA 추가 · 입력 검증 · Hanwha CEMS</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+body{margin:0}
+
+body{margin:0}
+.fld{display:flex;flex-direction:column;gap:6px}
+.crow{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 48px;gap:10px;align-items:center;height:60px;padding:0 10px;border-bottom:1px solid #3A4250}
+.crow.sel{background:rgba(243,115,33,0.12)}
+.mapbtn{width:48px;height:48px;border-radius:6px;background:#050618;border:1px solid #667085;color:#F4F6F9;font-family:inherit;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:1024px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div style="width: 1280px; height: 1024px; overflow: hidden; font-family: 'HanwhaGothic', sans-serif;">
+  
+
+<div class="v2">
+  
+
+<header style="width: 1280px; height: 96px; box-sizing: border-box; padding: 12px 16px; background: #2E2E2E; display: flex; align-items: center; gap: 12px; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF;">
+  <div style="width: 340px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: baseline; gap: 6px; font-size: 17px; line-height: 24px; white-space: nowrap; overflow: hidden;">
+      <span style="flex: none;">Ship Position :</span>
+      <span style="color: #F37321; overflow: hidden; text-overflow: ellipsis; font-weight: 700;" title="North American ECA">North American ECA</span>
+    </div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">Lat 40° 30′ N · Lon 70° 12′ W</div>
+  </div>
+  <div style="width: 360px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px;">System Status : <span style="height: 24px; padding: 0 12px; border-radius: 12px; background: #0A6935; font-size: 15px; display: inline-flex; align-items: center;">NORMAL</span></div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">UTC 12-08 05:26 · H<sub style="font-size: 10px;">a</sub> 12.4 g/kg · T<sub style="font-size: 10px;">a</sub> 24.6 ℃</div>
+  </div>
+  <a href="#" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
+    <img src="assets/bell.svg" alt="" style="width: 64px; height: 64px; display: block;">
+    <span style="position: absolute; top: -2px; right: -2px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 13px; line-height: 24px; text-align: center;">3</span>
+  </a>
+  <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+    <img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 150px; height: 38px; display: block;">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px;">
+      <span><span style="color: #FFFFFF;">admin</span> · <span style="color: #FF6B6B;">Super Administrator</span></span>
+      <a href="#" style="height: 36px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; text-decoration: none; font-size: 15px;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</a>
+    </div>
+  </div>
+</header>
+
+  <div class="v2-body">
+    <main class="v2-main">
+      <div class="cb">
+        
+        <div style="height: 76px; flex: none; padding: 0 20px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #667085;">
+          <a href="V2EcaList.html" class="btn btn-ghost" style="min-width: 128px;"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#F4F6F9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Back</a>
+          <div style="display: flex; flex-direction: column;">
+            <span class="t-sm">System Setting › ECA Management</span>
+            <h1 class="t-page" style="margin: 0;">Add ECA</h1>
+          </div>
+          <span class="new" style="margin-left: 4px;">NEW</span>
+          <span class="t-sm" style="margin-left: auto;">New area</span>
+        </div>
+
+        <div style="flex: 1; min-height: 0; padding: 18px 20px; display: flex; gap: 24px;">
+          
+          <div style="width: 340px; flex: none; display: flex; flex-direction: column; gap: 14px;">
+            <div class="fld">
+              <label class="lbl" for="e-name">ECA Name <span style="color: #FF6B6B;">*</span></label>
+              <input id="e-name" class="inp err" value="" placeholder="Enter ECA name (max 60)">
+            </div>
+            <fieldset class="fld" style="border: none; margin: 0; padding: 0;">
+              <legend class="lbl" style="padding: 0; margin-bottom: 6px;">Control Type <span style="color: #FF6B6B;">*</span></legend>
+              <div style="display: flex; gap: 28px;">
+                <label class="ck"><input type="checkbox"><span class="o"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="3"></path></svg></span>NOx</label>
+                <label class="ck"><input type="checkbox" checked><span class="o"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="3"></path></svg></span>SOx</label>
+              </div>
+            </fieldset>
+            <div class="fld">
+              <label class="lbl" for="e-tier">NOx Standard</label>
+              <div class="dd off"><select id="e-tier" disabled><option>Tier III</option><option>Tier II</option></select><svg width="14" height="9" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#F4F6F9" stroke-width="1.6"></path></svg></div>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="e-sox">SOx Limit <span class="t-sm">(% m/m sulphur, 0 ~ 3.5)</span></label>
+              <input id="e-sox" class="inp" value="0.1" inputmode="decimal">
+            </div>
+            <div class="fld">
+              <label class="lbl" for="e-date">Effective Date</label>
+              <input id="e-date" class="inp" type="date" value="2026-12-08" style="color-scheme: dark;">
+            </div>
+            <fieldset class="fld" style="border: none; margin: 0; padding: 0;">
+              <legend class="lbl" style="padding: 0; margin-bottom: 6px;">Status</legend>
+              <div style="display: flex; gap: 32px;">
+                <label class="rd"><input type="radio" name="e-st" checked><span class="o"></span>Active</label>
+                <label class="rd"><input type="radio" name="e-st"><span class="o"></span>Inactive</label>
+              </div>
+            </fieldset>
+          </div>
+
+          
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
+            <h2 class="t-sec" style="margin: 0;">Boundary Coordinates <span class="t-sm" style="color: #D0D5DD;">(decimal °, at least 3 points)</span></h2>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-o" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M12 16v6M2 12h6M16 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="12" cy="12" r="2.5" fill="currentColor"></circle></svg>Pick on Map</button>
+              <button type="button" class="btn btn-o">+ Add Point</button>
+              <button type="button" class="btn btn-o"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Import JSON</button>
+              <button type="button" class="btn btn-ghost" style="padding: 0 14px;">Sample</button>
+            </div>
+
+            
+            <div style="position: relative; height: 262px; border: 1px solid #667085; border-radius: 6px; overflow: hidden; background: #14202E;">
+              <svg width="100%" height="262" viewBox="0 0 666 262" preserveAspectRatio="none" role="img" aria-label="ECA 경계 지도 (비어 있음)" style="display: block;">
+                
+                  <line x1="47.57142857142857" y1="0" x2="47.57142857142857" y2="262" stroke="#2A3A4E" stroke-width="1"></line>
+                
+                  <line x1="142.7142857142857" y1="0" x2="142.7142857142857" y2="262" stroke="#2A3A4E" stroke-width="1"></line>
+                
+                  <line x1="237.85714285714286" y1="0" x2="237.85714285714286" y2="262" stroke="#2A3A4E" stroke-width="1"></line>
+                
+                  <line x1="333" y1="0" x2="333" y2="262" stroke="#2A3A4E" stroke-width="1"></line>
+                
+                  <line x1="428.14285714285717" y1="0" x2="428.14285714285717" y2="262" stroke="#2A3A4E" stroke-width="1"></line>
+                
+                  <line x1="523.2857142857142" y1="0" x2="523.2857142857142" y2="262" stroke="#2A3A4E" stroke-width="1"></line>
+                
+                  <line x1="618.4285714285714" y1="0" x2="618.4285714285714" y2="262" stroke="#2A3A4E" stroke-width="1"></line>
+                
+                  <line x1="0" y1="222.97872340425516" x2="666" y2="222.97872340425516" stroke="#2A3A4E" stroke-width="1"></line>
+                
+                  <line x1="0" y1="167.2340425531914" x2="666" y2="167.2340425531914" stroke="#2A3A4E" stroke-width="1"></line>
+                
+                  <line x1="0" y1="111.48936170212758" x2="666" y2="111.48936170212758" stroke="#2A3A4E" stroke-width="1"></line>
+                
+                  <line x1="0" y1="55.74468085106379" x2="666" y2="55.74468085106379" stroke="#2A3A4E" stroke-width="1"></line>
+                
+                
+                  <polygon points="0.0,0.0 114.2,0.0 104.7,44.6 85.6,100.3 76.1,133.8 171.3,139.4 228.3,122.6 294.9,117.1 361.5,94.8 380.6,55.7 371.1,0.0" fill="#2F3D4F" stroke="#3E5068" stroke-width="1"></polygon>
+                
+                  <polygon points="66.6,200.7 104.7,192.3 138.0,197.9 128.4,211.8 76.1,211.8" fill="#2F3D4F" stroke="#3E5068" stroke-width="1"></polygon>
+                
+                  <polygon points="352.0,161.7 375.8,128.2 371.1,153.3" fill="#2F3D4F" stroke="#3E5068" stroke-width="1"></polygon>
+                
+                  <polygon points="390.1,189.5 456.7,170.0 523.3,170.0 608.9,217.4 580.4,262.0 447.2,262.0 409.1,234.1" fill="#2F3D4F" stroke="#3E5068" stroke-width="1"></polygon>
+                
+                  <polygon points="513.8,167.2 561.3,139.4 666.0,94.8 666.0,167.2 599.4,170.0" fill="#2F3D4F" stroke="#3E5068" stroke-width="1"></polygon>
+                
+                
+                
+                
+                
+                  <text x="51.57142857142857" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">126°E</text>
+                
+                  <text x="146.7142857142857" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">127°E</text>
+                
+                  <text x="241.85714285714286" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">128°E</text>
+                
+                  <text x="337" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">129°E</text>
+                
+                  <text x="432.14285714285717" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">130°E</text>
+                
+                  <text x="527.2857142857142" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">131°E</text>
+                
+                  <text x="622.4285714285714" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">132°E</text>
+                
+                  <text x="6" y="218.97872340425516" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">33°N</text>
+                
+                  <text x="6" y="163.2340425531914" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">34°N</text>
+                
+                  <text x="6" y="107.48936170212758" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">35°N</text>
+                
+                  <text x="6" y="51.74468085106379" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">36°N</text>
+                
+              </svg>
+              
+                <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;"><span style="background: rgba(5,6,24,0.85); border-radius: 6px; padding: 10px 16px; color: #D0D5DD; font-size: 16px;">No boundary yet — use Pick on Map, + Add Point or Import JSON</span></div>
+              
+              <div style="position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px;">
+                <button type="button" class="mapbtn" aria-label="확대">+</button>
+                <button type="button" class="mapbtn" aria-label="축소">−</button>
+                <button type="button" class="mapbtn" aria-label="영역에 맞춤" style="font-size: 18px;">⤢</button>
+              </div>
+              <div style="position: absolute; left: 10px; bottom: 8px; background: rgba(5,6,24,0.8); border-radius: 4px; padding: 4px 8px; font-size: 13px; color: #D0D5DD;">34.65°N  128.70°E</div>
+              <div style="position: absolute; right: 70px; bottom: 8px; background: rgba(5,6,24,0.8); border-radius: 4px; padding: 4px 8px; font-size: 13px; color: #D0D5DD; display: flex; gap: 12px;">
+                <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 10px; background: rgba(243,115,33,0.5); border: 2px solid #F37321;"></span>This ECA</span>
+                <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 10px; border: 2px dashed #9B84E8;"></span>Other active ECAs</span>
+              </div>
+            </div>
+
+            
+            <div style="flex: 1; min-height: 0; border: 1px solid #667085; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+              <div class="crow" style="height: 40px; background: #050618; font-size: 15px; color: #D0D5DD;"><span>#</span><span>Latitude (−90 ~ 90)</span><span>Longitude (−180 ~ 180)</span><span></span></div>
+              <div style="flex: 1; min-height: 0; overflow-y: auto;">
+                
+                
+                  <div style="height: 60px; display: flex; align-items: center; justify-content: center; color: #98A2B3; font-size: 15px;">At least 3 points are required.</div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div style="height: 80px; flex: none; padding: 0 20px; border-top: 1px solid #667085; background: #181D25; display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 16px; color: #FF6B6B; display: flex; align-items: center; gap: 8px;">⚠ Please enter the ECA name.</span>
+          <a href="V2EcaList.html" class="btn btn-ghost btn-lg" style="margin-left: auto; min-width: 140px;">Cancel</a>
+          <a href="V2EcaAddError.html" class="btn btn-f btn-lg" style="min-width: 160px;">Create</a>
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 184px; height: 864px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Overview</a>
+  
+    <a href="V2History.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Alarm</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">System Status</a>
+  
+    <a href="V2SysConfig.html" aria-current="page" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321; font-weight: 700;">System Setting</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Trend View</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Report &amp; Export</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Manual Operation</a>
+  
+    <a href="V2Information.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1280px; height: 64px; box-sizing: border-box; padding: 0 20px; background: #2E2E2E; display: flex; align-items: center; gap: 28px; font-family: 'HanwhaGothic', sans-serif; font-size: 15px; line-height: 20px; color: #FFFFFF; white-space: nowrap;">
+  <span>Ship Name <span style="color: #F37321;">: HO VICTORY</span></span>
+  <span>Ship Type <span style="color: #F37321;">: LNG Carrier</span></span>
+  <span>IMO No. <span style="color: #F37321;">: 9876543</span></span>
+  <span>Gas Flowrate <span style="color: #F37321;">: Carbon Balance</span></span>
+  <span>Mode <span style="color: #F37321;">: Auto</span></span>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="margin-left: auto; width: 128px; height: 38px;">
+</footer>
+
+</div>
+
+</div>
+
+</div>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});})();
+</script>
+</body>
+</html>

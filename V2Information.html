@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 · Information (시스템 연동) · Hanwha CEMS</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+
+body{margin:0}
+.seg{display:flex;border:1px solid #06A63D;border-radius:8px;overflow:hidden;width:520px}
+.seg a{flex:1;height:48px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#06A63D;text-decoration:none}
+.seg a.on{background:#06A63D;color:#FFFFFF;font-weight:700}
+.ir{display:grid;grid-template-columns:200px minmax(0,1fr) 210px;align-items:center;min-height:48px;padding:0 14px;border-bottom:1px solid #3A4250;gap:12px}
+.ir dt{font-size:16px;color:#D9E1E5}
+.ir dd{margin:0;font-size:16px;line-height:22px;font-weight:300;color:#F4F6F9}
+.src{justify-self:end;height:36px;padding:0 12px;border-radius:18px;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.src.link{background:rgba(10,114,242,0.16);border:1px solid #0A72F2;color:#6CC4FF}
+.src.sys{background:#29303B;border:1px solid #3A4250;color:#BAC7D5}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:1024px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div class="v2">
+  
+
+<header style="width: 1280px; height: 96px; box-sizing: border-box; padding: 12px 16px; background: #2E2E2E; display: flex; align-items: center; gap: 12px; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF;">
+  <div style="width: 340px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: baseline; gap: 6px; font-size: 17px; line-height: 24px; white-space: nowrap; overflow: hidden;">
+      <span style="flex: none;">Ship Position :</span>
+      <span style="color: #F37321; overflow: hidden; text-overflow: ellipsis; font-weight: 700;" title="North American ECA">North American ECA</span>
+    </div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">Lat 40° 30′ N · Lon 70° 12′ W</div>
+  </div>
+  <div style="width: 360px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px;">System Status : <span style="height: 24px; padding: 0 12px; border-radius: 12px; background: #0A6935; font-size: 15px; display: inline-flex; align-items: center;">NORMAL</span></div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">UTC 12-08 05:26 · H<sub style="font-size: 10px;">a</sub> 12.4 g/kg · T<sub style="font-size: 10px;">a</sub> 24.6 ℃</div>
+  </div>
+  <a href="#" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
+    <img src="assets/bell.svg" alt="" style="width: 64px; height: 64px; display: block;">
+    <span style="position: absolute; top: -2px; right: -2px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 13px; line-height: 24px; text-align: center;">3</span>
+  </a>
+  <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+    <img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 150px; height: 38px; display: block;">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px;">
+      <span><span style="color: #FFFFFF;">admin</span> · <span style="color: #FF6B6B;">Super Administrator</span></span>
+      <a href="#" style="height: 36px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; text-decoration: none; font-size: 15px;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</a>
+    </div>
+  </div>
+</header>
+
+  <div class="v2-body">
+    <main class="v2-main">
+      <div class="cb" style="padding: 16px 20px; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <h1 class="tt">Information</h1>
+          <span class="t-sm" style="display: flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #15D557;"></span>Synced 05:26:59 · 화면에 들어올 때 자동 조회</span>
+          <button type="button" class="btn btn-o" style="margin-left: auto;">Manual Viewer</button>
+        </div>
+        <nav class="seg" aria-label="Information 구분">
+          <a href="V2Information.html" class="on" aria-current="page">CEMS Information</a>
+          <a href="V2InformationSw.html" class="" aria-current="false">Software Information</a>
+        </nav>
+        <div style="border: 1px solid #667085; border-radius: 6px; overflow: hidden; background: #1F242D;">
+          <div class="ir" style="min-height: 40px; background: #050618; font-size: 15px; color: #BAC7D5;"><span>Item</span><span>Value</span><span style="justify-self: end; display: flex; align-items: center; gap: 6px;">Source <span class="new">NEW</span></span></div>
+          <dl style="margin: 0;">
+            
+              <div class="ir">
+                <dt>System Name</dt>
+                <dd>CEMS for Marine SCR Monitoring</dd>
+                
+                <span class="src sys">Server · System info</span>
+              </div>
+            
+              <div class="ir">
+                <dt>Ship</dt>
+                <dd>HO VICTORY · IMO 9876543 · LNG Carrier</dd>
+                <a href="V2SysConfig.html" class="src link">System Configuration →</a>
+                
+              </div>
+            
+              <div class="ir">
+                <dt>Measuring Points</dt>
+                <dd>6 points (M/E #1, M/E #2, G/E #1, G/E #2, G/E #3, G/E #4)</dd>
+                <a href="V2SysConfig.html" class="src link">System Configuration →</a>
+                
+              </div>
+            
+              <div class="ir">
+                <dt>Model</dt>
+                <dd>Hanwha AirGuard 2500</dd>
+                
+                <span class="src sys">Server · Equipment info</span>
+              </div>
+            
+              <div class="ir">
+                <dt>Start Date</dt>
+                <dd>2025-03-01</dd>
+                
+                <span class="src sys">Server · First configured</span>
+              </div>
+            
+              <div class="ir">
+                <dt>Operating Mode</dt>
+                <dd>Continuous Emission Monitoring Mode</dd>
+                <a href="#" class="src link">Measure Configuration →</a>
+                
+              </div>
+            
+              <div class="ir">
+                <dt>Analyzing Gas</dt>
+                <dd>NO, NO₂, SO₂, CO, CO₂, CH₄, N₂O, O₂</dd>
+                <a href="#" class="src link">Measure Configuration →</a>
+                
+              </div>
+            
+              <div class="ir">
+                <dt>Exhaust Gas Flow</dt>
+                <dd>Carbon Balance</dd>
+                <a href="#" class="src link">Measure Configuration →</a>
+                
+              </div>
+            
+              <div class="ir">
+                <dt>Compliance</dt>
+                <dd>In ECA: North American ECA — NOx Tier III, SOx ≤ 0.10% · 5 active ECA areas</dd>
+                <a href="V2EcaList.html" class="src link">ECA Management →</a>
+                
+              </div>
+            
+              <div class="ir">
+                <dt>Manufacturer</dt>
+                <dd>Hanwha Engine</dd>
+                
+                <span class="src sys">Fixed</span>
+              </div>
+            
+              <div class="ir">
+                <dt>System Summary</dt>
+                <dd>Continuously monitors NO, NO₂, SO₂, CO, CO₂, CH₄, N₂O and O₂ to ensure regulatory compliance.</dd>
+                
+                <span class="src sys">Auto (Analyzing Gas)</span>
+              </div>
+            
+          </dl>
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 184px; height: 864px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Overview</a>
+  
+    <a href="V2History.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Alarm</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">System Status</a>
+  
+    <a href="V2SysConfig.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Setting</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Trend View</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Report &amp; Export</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Manual Operation</a>
+  
+    <a href="V2Information.html" aria-current="page" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321; font-weight: 700;">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1280px; height: 64px; box-sizing: border-box; padding: 0 20px; background: #2E2E2E; display: flex; align-items: center; gap: 28px; font-family: 'HanwhaGothic', sans-serif; font-size: 15px; line-height: 20px; color: #FFFFFF; white-space: nowrap;">
+  <span>Ship Name <span style="color: #F37321;">: HO VICTORY</span></span>
+  <span>Ship Type <span style="color: #F37321;">: LNG Carrier</span></span>
+  <span>IMO No. <span style="color: #F37321;">: 9876543</span></span>
+  <span>Gas Flowrate <span style="color: #F37321;">: Carbon Balance</span></span>
+  <span>Mode <span style="color: #F37321;">: Auto</span></span>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="margin-left: auto; width: 128px; height: 38px;">
+</footer>
+
+</div>
+
+</div>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});})();
+</script>
+</body>
+</html>

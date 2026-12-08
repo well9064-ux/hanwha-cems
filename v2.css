@@ -1,0 +1,89 @@
+/* CEMS 2차 고도화 — 패널 PC 1280×1024 · 터치 기준 공통 스타일
+   터치 대상 최소 48px, 본문 16px 이상. 색은 1차(app.css)와 동일 */
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+/* 앱 프레임: Header 96 / Body 864 (본문 1096 + Sidebar 184) / Footer 64 */
+.v2{width:1280px;height:1024px;display:flex;flex-direction:column;background:#494949;font-family:'HanwhaGothic',sans-serif;color:#F4F6F9;overflow:hidden;position:relative}
+.v2 *{box-sizing:border-box}
+.v2-body{display:flex;height:864px}
+.v2-main{width:1096px;height:864px;padding:12px}
+.cb{height:840px;background:#1F242D;border:1px solid #667085;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+
+/* Typography */
+.t-page{font-size:22px;line-height:30px;font-weight:400;letter-spacing:-0.4px}
+.t-sec{font-size:18px;line-height:26px;font-weight:400;letter-spacing:-0.2px}
+.t-body{font-size:16px;line-height:24px;font-weight:300}
+.t-sm{font-size:14px;line-height:20px;font-weight:300;color:#D0D5DD}
+.tt{border-left:4px solid #21A3E6;padding-left:14px;font-size:22px;line-height:30px;letter-spacing:-0.4px;font-weight:400;margin:0}
+
+/* Buttons — 최소 높이 48 (터치) */
+.btn{min-height:48px;padding:0 20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:17px;line-height:24px;font-weight:400;cursor:pointer;white-space:nowrap;text-decoration:none;border:1px solid transparent}
+.btn-f{background:#21A3E6;color:#FFFFFF}
+.btn-o{background:#243043;color:#45BEFC;border-color:#0A72F2}
+.btn-r{background:#3A1F24;color:#FF6B6B;border-color:#B71818}
+.btn-ghost{background:transparent;color:#F4F6F9;border-color:#667085}
+.btn-on{background:#0A72F2;color:#FFFFFF;border-color:#0A72F2}
+.btn-lg{min-height:56px;padding:0 28px;font-size:18px}
+.ibtn{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;background:transparent;border:1px solid transparent;cursor:pointer;padding:0}
+.ibtn:hover{background:#2B3442}
+
+/* Tabs */
+.tabs{display:flex}
+.tab{flex:1;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;color:#06A63D;border-top:1px solid #667085;border-left:1px solid #667085;text-decoration:none}
+.tab:first-child{border-top-left-radius:4px}
+.tab:last-child{border-top-right-radius:4px;border-right:1px solid #667085}
+.tab.on{background:#06A63D;border-color:#06A63D;color:#FFFFFF;font-weight:700}
+.divider{height:1px;background:#667085;flex:none}
+
+/* Inputs */
+.inp{height:48px;background:#050618;border:1px solid #9E9E9E;border-radius:6px;color:#F4F6F9;font-family:inherit;font-size:17px;font-weight:300;padding:0 14px;outline:none;width:100%}
+.inp::placeholder{color:#667085}
+.inp.err{border-color:#FF5656;box-shadow:0 0 0 1px #FF5656}
+.inp:disabled{background:#29303B;color:#98A2B3;border-color:#585A64}
+.dd{position:relative;height:48px;background:#050618;border:1px solid #BAC7D5;border-radius:6px;display:flex;align-items:center;padding:0 14px;font-size:17px;font-weight:300;color:#F4F6F9}
+.dd select{appearance:none;-webkit-appearance:none;background:transparent;border:none;color:inherit;font:inherit;flex:1;outline:none;padding:0;height:100%}
+.dd.off{opacity:.45}
+.lbl{font-size:16px;line-height:22px;color:#D9E1E5;font-weight:400}
+
+/* Radio / Checkbox — 행 전체가 터치 영역 */
+.rd,.ck{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-size:17px;font-weight:300;color:#F4F6F9;cursor:pointer;position:relative;white-space:nowrap}
+.rd input,.ck input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.rd .o{width:24px;height:24px;border:2px solid #FFFFFF;border-radius:50%;flex:none}
+.rd input:checked + .o{border-color:#21A3E6;background:radial-gradient(circle,#21A3E6 0 5.5px,transparent 6px)}
+.ck .o{width:24px;height:24px;border:2px solid #FFFFFF;border-radius:4px;flex:none;display:flex;align-items:center;justify-content:center}
+.ck .o svg{visibility:hidden}
+.ck input:checked + .o{background:#21A3E6;border-color:#21A3E6}
+.ck input:checked + .o svg{visibility:visible}
+
+/* Switch */
+.sw{display:inline-flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-size:16px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .tr{width:52px;height:30px;border-radius:15px;background:#585A64;position:relative;flex:none}
+.sw .tr::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF}
+.sw input:checked + .tr{background:#06A63D}
+.sw input:checked + .tr::after{left:25px}
+
+/* Chips · badges */
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;font-size:14px;font-weight:400;color:#FFFFFF}
+.chip-nox{background:#2B5C9E}
+.chip-sox{background:#6E45B5}
+.new{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;background:#E5484D;color:#FFFFFF;font-size:11px;font-weight:700;letter-spacing:.04em}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:112px;height:28px;padding:0 12px;border-radius:14px;font-size:14px;color:#FFFFFF}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th{height:52px;background:#050618;font-size:16px;font-weight:700;color:#F4F6F9;padding:0 10px;border-bottom:1px solid #667085}
+.tbl td{height:56px;border-bottom:1px solid #3A4250;font-size:16px;font-weight:300;padding:0 10px;text-align:center}
+
+/* Panels */
+.panel{background:#29303B;border-radius:6px;padding:16px 20px}
+
+/* Dialog (확인용) */
+.scrim{position:absolute;inset:0;background:rgba(20,22,28,0.72);display:flex;align-items:center;justify-content:center;z-index:10}
+.dlg{background:#050618;border:1px solid #585A64;border-radius:8px;padding:24px;display:flex;flex-direction:column}
+
+/* Toast */
+.toast{position:absolute;left:50%;top:108px;transform:translateX(-50%);background:#0A6935;color:#FFFFFF;border-radius:6px;padding:12px 20px;font-size:16px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:20}

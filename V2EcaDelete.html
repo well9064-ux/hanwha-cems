@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 · ECA 삭제 확인 · Hanwha CEMS</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+body{margin:0}
+
+body{margin:0}
+.el td.nm{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.el td.rg{font-size:15px;line-height:20px}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:1024px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div style="position: relative; width: 1280px; height: 1024px; overflow: hidden; font-family: 'HanwhaGothic', sans-serif; color: #F4F6F9;">
+  
+
+<div class="v2">
+  
+
+<header style="width: 1280px; height: 96px; box-sizing: border-box; padding: 12px 16px; background: #2E2E2E; display: flex; align-items: center; gap: 12px; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF;">
+  <div style="width: 340px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: baseline; gap: 6px; font-size: 17px; line-height: 24px; white-space: nowrap; overflow: hidden;">
+      <span style="flex: none;">Ship Position :</span>
+      <span style="color: #F37321; overflow: hidden; text-overflow: ellipsis; font-weight: 700;" title="North American ECA">North American ECA</span>
+    </div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">Lat 40° 30′ N · Lon 70° 12′ W</div>
+  </div>
+  <div style="width: 360px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px;">System Status : <span style="height: 24px; padding: 0 12px; border-radius: 12px; background: #0A6935; font-size: 15px; display: inline-flex; align-items: center;">NORMAL</span></div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">UTC 12-08 05:26 · H<sub style="font-size: 10px;">a</sub> 12.4 g/kg · T<sub style="font-size: 10px;">a</sub> 24.6 ℃</div>
+  </div>
+  <a href="#" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
+    <img src="assets/bell.svg" alt="" style="width: 64px; height: 64px; display: block;">
+    <span style="position: absolute; top: -2px; right: -2px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 13px; line-height: 24px; text-align: center;">3</span>
+  </a>
+  <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+    <img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 150px; height: 38px; display: block;">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px;">
+      <span><span style="color: #FFFFFF;">admin</span> · <span style="color: #FF6B6B;">Super Administrator</span></span>
+      <a href="#" style="height: 36px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; text-decoration: none; font-size: 15px;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</a>
+    </div>
+  </div>
+</header>
+
+  <div class="v2-body">
+    <main class="v2-main">
+      <div class="cb">
+        <div style="padding: 16px 16px 0;">
+          <nav class="tabs" aria-label="System Setting 탭">
+            <a class="tab" href="V2SysConfig.html">System Configuration</a>
+            <a class="tab" href="#">Measure Configuration</a>
+            <a class="tab" href="#">Account Management</a>
+            <a class="tab on" href="V2EcaList.html" aria-current="page">ECA Management <span class="new">NEW</span></a>
+          </nav>
+        </div>
+        <div class="divider"></div>
+        <div style="flex: 1; min-height: 0; padding: 20px 16px 16px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: baseline; gap: 14px;">
+              <h1 class="tt">ECA Management</h1>
+              <span class="t-sm">6 areas · 5 active · Ship is in <span style="color: #F37321;">North American ECA</span></span>
+            </div>
+            <a href="V2EcaAdd.html" class="btn btn-f btn-lg"><img src="assets/plus.svg" alt="" style="width: 22px; height: 22px; filter: brightness(10);">Add ECA</a>
+          </div>
+          <div style="border: 1px solid #667085; border-radius: 6px; overflow: hidden;">
+            <table class="tbl el">
+              <colgroup><col style="width: 52px;"><col style="width: 216px;"><col style="width: 136px;"><col style="width: 196px;"><col style="width: 68px;"><col style="width: 128px;"><col style="width: 136px;"><col style="width: 104px;"></colgroup>
+              <thead><tr><th scope="col">No</th><th scope="col" style="text-align: left;">ECA Name</th><th scope="col">Control</th><th scope="col">Regulation</th><th scope="col">Points</th><th scope="col">Effective</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+              <tbody>
+                
+                  <tr style="background: rgba(243,115,33,0.08);">
+                    <td>1</td>
+                    <td class="nm" title="North American ECA">North American ECA</td>
+                    <td><div style="display: flex; justify-content: center; gap: 6px;"><span class="chip chip-nox">NOx</span><span class="chip chip-sox">SOx</span></div></td>
+                    <td class="rg">NOx Tier III / S ≤ 0.10%</td>
+                    <td>6</td>
+                    <td>2012-08-01</td>
+                    <td><label class="sw"><input type="checkbox" checked aria-label="North American ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label></td>
+                    <td><div style="display: flex; justify-content: center; gap: 4px;">
+                      <a href="V2EcaEdit.html" class="ibtn" aria-label="North American ECA 수정"><img src="assets/edit.svg" alt="" style="width: 26px; height: 26px;"></a>
+                      <a href="V2EcaDelete.html" class="ibtn" aria-label="North American ECA 삭제"><img src="assets/trash.svg" alt="" style="width: 26px; height: 26px;"></a>
+                    </div></td>
+                  </tr>
+                
+                  <tr style="">
+                    <td>2</td>
+                    <td class="nm" title="US Caribbean Sea ECA">US Caribbean Sea ECA</td>
+                    <td><div style="display: flex; justify-content: center; gap: 6px;"><span class="chip chip-nox">NOx</span><span class="chip chip-sox">SOx</span></div></td>
+                    <td class="rg">NOx Tier III / S ≤ 0.10%</td>
+                    <td>4</td>
+                    <td>2014-01-01</td>
+                    <td><label class="sw"><input type="checkbox" checked aria-label="US Caribbean Sea ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label></td>
+                    <td><div style="display: flex; justify-content: center; gap: 4px;">
+                      <a href="V2EcaEdit.html" class="ibtn" aria-label="US Caribbean Sea ECA 수정"><img src="assets/edit.svg" alt="" style="width: 26px; height: 26px;"></a>
+                      <a href="V2EcaDelete.html" class="ibtn" aria-label="US Caribbean Sea ECA 삭제"><img src="assets/trash.svg" alt="" style="width: 26px; height: 26px;"></a>
+                    </div></td>
+                  </tr>
+                
+                  <tr style="">
+                    <td>3</td>
+                    <td class="nm" title="Baltic Sea ECA">Baltic Sea ECA</td>
+                    <td><div style="display: flex; justify-content: center; gap: 6px;"><span class="chip chip-nox">NOx</span><span class="chip chip-sox">SOx</span></div></td>
+                    <td class="rg">NOx Tier III / S ≤ 0.10%</td>
+                    <td>4</td>
+                    <td>2015-01-01</td>
+                    <td><label class="sw"><input type="checkbox" checked aria-label="Baltic Sea ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label></td>
+                    <td><div style="display: flex; justify-content: center; gap: 4px;">
+                      <a href="V2EcaEdit.html" class="ibtn" aria-label="Baltic Sea ECA 수정"><img src="assets/edit.svg" alt="" style="width: 26px; height: 26px;"></a>
+                      <a href="V2EcaDelete.html" class="ibtn" aria-label="Baltic Sea ECA 삭제"><img src="assets/trash.svg" alt="" style="width: 26px; height: 26px;"></a>
+                    </div></td>
+                  </tr>
+                
+                  <tr style="">
+                    <td>4</td>
+                    <td class="nm" title="North Sea ECA">North Sea ECA</td>
+                    <td><div style="display: flex; justify-content: center; gap: 6px;"><span class="chip chip-nox">NOx</span><span class="chip chip-sox">SOx</span></div></td>
+                    <td class="rg">NOx Tier III / S ≤ 0.10%</td>
+                    <td>6</td>
+                    <td>2015-01-01</td>
+                    <td><label class="sw"><input type="checkbox" checked aria-label="North Sea ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label></td>
+                    <td><div style="display: flex; justify-content: center; gap: 4px;">
+                      <a href="V2EcaEdit.html" class="ibtn" aria-label="North Sea ECA 수정"><img src="assets/edit.svg" alt="" style="width: 26px; height: 26px;"></a>
+                      <a href="V2EcaDelete.html" class="ibtn" aria-label="North Sea ECA 삭제"><img src="assets/trash.svg" alt="" style="width: 26px; height: 26px;"></a>
+                    </div></td>
+                  </tr>
+                
+                  <tr style="">
+                    <td>5</td>
+                    <td class="nm" title="Mediterranean Sea ECA">Mediterranean Sea ECA</td>
+                    <td><div style="display: flex; justify-content: center; gap: 6px;"><span class="chip chip-sox">SOx</span></div></td>
+                    <td class="rg">S ≤ 0.10%</td>
+                    <td>6</td>
+                    <td>2025-05-01</td>
+                    <td><label class="sw"><input type="checkbox" checked aria-label="Mediterranean Sea ECA 사용 여부"><span class="tr"></span><span style="color: #15D557;">Active</span></label></td>
+                    <td><div style="display: flex; justify-content: center; gap: 4px;">
+                      <a href="V2EcaEdit.html" class="ibtn" aria-label="Mediterranean Sea ECA 수정"><img src="assets/edit.svg" alt="" style="width: 26px; height: 26px;"></a>
+                      <a href="V2EcaDelete.html" class="ibtn" aria-label="Mediterranean Sea ECA 삭제"><img src="assets/trash.svg" alt="" style="width: 26px; height: 26px;"></a>
+                    </div></td>
+                  </tr>
+                
+                  <tr style="">
+                    <td>6</td>
+                    <td class="nm" title="Test Area (Korea)">Test Area (Korea)</td>
+                    <td><div style="display: flex; justify-content: center; gap: 6px;"><span class="chip chip-sox">SOx</span></div></td>
+                    <td class="rg">S ≤ 0.10%</td>
+                    <td>4</td>
+                    <td>2026-01-01</td>
+                    <td><label class="sw"><input type="checkbox" aria-label="Test Area (Korea) 사용 여부"><span class="tr"></span><span style="color: #98A2B3;">Inactive</span></label></td>
+                    <td><div style="display: flex; justify-content: center; gap: 4px;">
+                      <a href="V2EcaEdit.html" class="ibtn" aria-label="Test Area (Korea) 수정"><img src="assets/edit.svg" alt="" style="width: 26px; height: 26px;"></a>
+                      <a href="V2EcaDelete.html" class="ibtn" aria-label="Test Area (Korea) 삭제"><img src="assets/trash.svg" alt="" style="width: 26px; height: 26px;"></a>
+                    </div></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+          <p class="t-sm" style="margin: 0;">Inactive 영역은 선박 위치 판정에서 제외됩니다. 상태 스위치를 누르면 바로 적용되고 History에 기록됩니다.</p>
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 184px; height: 864px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Overview</a>
+  
+    <a href="V2History.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Alarm</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">System Status</a>
+  
+    <a href="V2SysConfig.html" aria-current="page" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321; font-weight: 700;">System Setting</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Trend View</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Report &amp; Export</a>
+  
+    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Manual Operation</a>
+  
+    <a href="V2Information.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1280px; height: 64px; box-sizing: border-box; padding: 0 20px; background: #2E2E2E; display: flex; align-items: center; gap: 28px; font-family: 'HanwhaGothic', sans-serif; font-size: 15px; line-height: 20px; color: #FFFFFF; white-space: nowrap;">
+  <span>Ship Name <span style="color: #F37321;">: HO VICTORY</span></span>
+  <span>Ship Type <span style="color: #F37321;">: LNG Carrier</span></span>
+  <span>IMO No. <span style="color: #F37321;">: 9876543</span></span>
+  <span>Gas Flowrate <span style="color: #F37321;">: Carbon Balance</span></span>
+  <span>Mode <span style="color: #F37321;">: Auto</span></span>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="margin-left: auto; width: 128px; height: 38px;">
+</footer>
+
+  
+</div>
+
+  <div class="scrim">
+    <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="del-t" aria-describedby="del-d" style="width: 560px; gap: 20px;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="width: 48px; height: 48px; border-radius: 50%; background: rgba(229,72,77,0.18); display: flex; align-items: center; justify-content: center; flex: none;"><img src="assets/trash.svg" alt="" style="width: 28px; height: 28px;"></span>
+        <h2 id="del-t" class="t-page" style="margin: 0;">Delete ECA?</h2>
+      </div>
+      <p id="del-d" style="margin: 0; font-size: 17px; line-height: 26px; font-weight: 300;"><span style="color: #F37321; font-weight: 400;">Test Area (Korea)</span> will no longer be used to check the ship position. This cannot be undone.</p>
+      <div style="background: #1F242D; border-radius: 6px; padding: 12px 16px; font-size: 15px; line-height: 22px; color: #D0D5DD;">Status: Inactive → Deleted · recorded in History</div>
+      <div style="display: flex; gap: 12px;">
+        <a href="V2EcaList.html" class="btn btn-ghost btn-lg" style="flex: 1;">Cancel</a>
+        <a href="V2EcaList.html" class="btn btn-lg" style="flex: 1; background: #B71818; color: #FFFFFF;">Delete</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});})();
+</script>
+</body>
+</html>
