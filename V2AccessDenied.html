@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 · Access Denied (권한 없는 화면 직접 접근) · Hanwha CEMS</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+body{margin:0}
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:1024px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div class="v2">
+  
+
+<header style="width: 1280px; height: 96px; box-sizing: border-box; padding: 12px 16px; background: #2E2E2E; display: flex; align-items: center; gap: 12px; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF;">
+  <div style="width: 340px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: baseline; gap: 6px; font-size: 17px; line-height: 24px; white-space: nowrap; overflow: hidden;">
+      <span style="flex: none;">Ship Position :</span>
+      <span style="color: #F37321; overflow: hidden; text-overflow: ellipsis; font-weight: 700;" title="North American ECA">North American ECA</span>
+    </div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">Lat 40° 30′ N · Lon 70° 12′ W</div>
+  </div>
+  <div style="width: 360px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px;">System Status : <span style="height: 24px; padding: 0 12px; border-radius: 12px; background: #0A6935; font-size: 15px; display: inline-flex; align-items: center;">NORMAL</span></div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">UTC 12-08 05:26 · H<sub style="font-size: 10px;">a</sub> 12.4 g/kg · T<sub style="font-size: 10px;">a</sub> 24.6 ℃</div>
+  </div>
+  <a href="V2AlarmViewer.html" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
+    <img src="assets/bell.svg" alt="" style="width: 64px; height: 64px; display: block;">
+    <span style="position: absolute; top: -2px; right: -2px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 13px; line-height: 24px; text-align: center;">3</span>
+  </a>
+  <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+    <img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 150px; height: 38px; display: block;">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px;">
+      <span><span style="color: #FFFFFF;">guest</span> · <span style="color: #98A2B3;">Viewer</span></span>
+      <button type="button" onClick="() =&gt; this.setState({ out: true })" style="height: 40px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; background: transparent; font-family: inherit; font-size: 15px; cursor: pointer;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</button>
+    </div>
+  </div>
+</header>
+
+
+
+  <div class="v2-body">
+    <main class="v2-main">
+      <div class="cb" style="align-items: center; justify-content: center; gap: 20px; text-align: center;">
+        <div style="width: 96px; height: 96px; border-radius: 50%; background: #29303B; border: 2px solid #585A64; display: flex; align-items: center; justify-content: center;">
+          <img src="assets/lock.svg" alt="" style="width: 44px; height: 44px;">
+        </div>
+        <h1 style="margin: 0; font-size: 30px; line-height: 38px; font-weight: 700;">Access Denied</h1>
+        <p class="t-body" style="margin: 0; color: #D0D5DD;">You don't have permission to open <b style="color: #FFFFFF; font-weight: 700;">Manual Operation</b>.</p>
+        <div class="panel" style="display: grid; grid-template-columns: 120px auto; row-gap: 8px; column-gap: 16px; text-align: left; font-size: 17px;">
+          <span style="color: #98A2B3;">Required</span><span>Engineer or higher</span>
+          <span style="color: #98A2B3;">Current</span><span style="color: #98A2B3;">Viewer</span>
+        </div>
+        <p class="t-sm" style="margin: 0; color: #98A2B3;">Ask an Administrator to change your permission, or choose another menu.</p>
+        <a href="V2History.html" class="btn btn-o btn-lg" style="min-width: 200px;">Go to History</a>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 184px; height: 864px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="V2Overview.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Overview</a>
+  
+    <a href="V2History.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="V2AlarmViewer.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Alarm</a>
+  
+    <a href="V2StatusViewer.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Status</a>
+  
+    <a href="V2Trend.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Trend View</a>
+  
+    <a href="V2Report.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Report &amp; Export</a>
+  
+    <a href="V2Information.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1280px; height: 64px; box-sizing: border-box; padding: 0 20px; background: #2E2E2E; display: flex; align-items: center; gap: 28px; font-family: 'HanwhaGothic', sans-serif; font-size: 15px; line-height: 20px; color: #FFFFFF; white-space: nowrap;">
+  <span>Ship Name <span style="color: #F37321;">: HO VICTORY</span></span>
+  <span>Ship Type <span style="color: #F37321;">: LNG Carrier</span></span>
+  <span>IMO No. <span style="color: #F37321;">: 9876543</span></span>
+  <span>Gas Flowrate <span style="color: #F37321;">: Carbon Balance</span></span>
+  <span>Mode <span style="color: #F37321;">: Auto</span></span>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="margin-left: auto; width: 128px; height: 38px;">
+</footer>
+
+</div>
+
+</div>
+<script src="dc-components.js"></script>
+<script src="dc-runtime.js"></script>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.addEventListener('submit',function(e){e.preventDefault();});
+try{window.__dcStart("V2AccessDenied",s);}catch(e){console.error(e);}})();
+</script>
+</body>
+</html>

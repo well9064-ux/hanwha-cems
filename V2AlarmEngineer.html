@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 · Alarm (Engineer 로그인) · Hanwha CEMS</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+body{margin:0}
+
+body{margin:0}
+.al td{font-size:16px;font-weight:400}
+.al td.d{text-align:left}
+.cnt{display:grid;grid-template-columns:auto auto;column-gap:10px;row-gap:2px;font-size:14px;line-height:20px;color:#D9E1E5}
+.cnt b{font-weight:700;color:#FFFFFF}
+.lockb{background:#29303B;color:#98A2B3;border-color:#3A4250}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:1024px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div style="width: 1280px; height: 1024px; overflow: hidden; font-family: 'HanwhaGothic', sans-serif;">
+  
+
+<div class="v2">
+  
+
+<header style="width: 1280px; height: 96px; box-sizing: border-box; padding: 12px 16px; background: #2E2E2E; display: flex; align-items: center; gap: 12px; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF;">
+  <div style="width: 340px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: baseline; gap: 6px; font-size: 17px; line-height: 24px; white-space: nowrap; overflow: hidden;">
+      <span style="flex: none;">Ship Position :</span>
+      <span style="color: #F37321; overflow: hidden; text-overflow: ellipsis; font-weight: 700;" title="North American ECA">North American ECA</span>
+    </div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">Lat 40° 30′ N · Lon 70° 12′ W</div>
+  </div>
+  <div style="width: 360px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px;">System Status : <span style="height: 24px; padding: 0 12px; border-radius: 12px; background: #0A6935; font-size: 15px; display: inline-flex; align-items: center;">NORMAL</span></div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">UTC 12-08 05:26 · H<sub style="font-size: 10px;">a</sub> 12.4 g/kg · T<sub style="font-size: 10px;">a</sub> 24.6 ℃</div>
+  </div>
+  <a href="V2Alarm.html" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
+    <img src="assets/bell.svg" alt="" style="width: 64px; height: 64px; display: block;">
+    <span style="position: absolute; top: -2px; right: -2px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 13px; line-height: 24px; text-align: center;">3</span>
+  </a>
+  <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+    <img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 150px; height: 38px; display: block;">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px;">
+      <span><span style="color: #FFFFFF;">java1</span> · <span style="color: #45BEFC;">Engineer</span></span>
+      <button type="button" onClick="() =&gt; this.setState({ out: true })" style="height: 40px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; background: transparent; font-family: inherit; font-size: 15px; cursor: pointer;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</button>
+    </div>
+  </div>
+</header>
+
+
+
+  <div class="v2-body">
+    <main class="v2-main">
+      <div class="cb">
+        <div style="padding: 16px 20px; display: flex; align-items: center; gap: 16px;">
+          <div style="height: 60px; border: 1px solid #21A2E6; border-radius: 6px; overflow: hidden; padding-right: 16px; display: flex; align-items: center; gap: 18px;">
+            <div style="width: 8px; height: 100%; background: #21A2E6;"></div>
+            <span style="font-size: 17px; padding-right: 18px; border-right: 1px solid #21A3E6;">Total 10</span>
+            <div class="cnt"><span>Information</span><b>2</b><span>Error</span><b>2</b></div>
+            <div class="cnt"><span>Alarm</span><b>2</b><span>Fault</span><b>1</b></div>
+            <div class="cnt"><span>Warning</span><b>1</b><span>Fail</span><b>2</b></div>
+          </div>
+          <span class="t-sm" style="margin-left: auto;">3 not acknowledged</span>
+          <button type="button" class="btn btn-o" style="min-width: 190px;" aria-disabled="false" onClick="() =&gt; {
+        if (locked) return say('🔒 Viewer permission can’t use this (Engineer or higher)', true);
+        if (!occ) return say('No alarms to acknowledge.');
+        this.setState({ acked: true });
+        say('[Alarm] Acknowledge · ' + occ + ' alarms — recorded in History');
+      }">
+            
+            <img src="assets/check.svg" alt="" style="width: 19px; height: 19px;">
+            Acknowledge
+          </button>
+        </div>
+        <div style="flex: 1; min-height: 0; margin: 0 20px 20px; border: 1px solid #667085; border-radius: 6px; overflow-y: auto; background: #1F242D;">
+          <table class="tbl al">
+            <thead><tr><th scope="col" style="width: 124px;">Date</th><th scope="col" style="width: 104px;">Time</th><th scope="col" style="width: 140px;">State</th><th scope="col" style="width: 150px;">Type</th><th scope="col" style="text-align: left;">Description</th></tr></thead>
+            <tbody>
+              
+                <tr style="color: #FF5656; background: rgba(183,24,24,0.12);"><td>2026-12-08</td><td>04:40:22</td><td>Occurred</td><td><span class="badge" style="background: #640D0D;">Fail</span></td><td class="d">DC Power Fail</td></tr>
+              
+                <tr style="color: #FFFFFF; background: #B71818;"><td>2026-12-08</td><td>03:12:55</td><td>Occurred</td><td><span class="badge" style="background: #F37321;">Error</span></td><td class="d">Gas analyzer communication error</td></tr>
+              
+                <tr style="color: #FF5656; background: rgba(183,24,24,0.12);"><td>2026-12-08</td><td>02:47:31</td><td>Occurred</td><td><span class="badge" style="background: #0A6935;">Alarm</span></td><td class="d">No.1 Sample Gas SOx Limit Exceeds (M/E #1)</td></tr>
+              
+                <tr style="color: #F4F6F9; background: transparent;"><td>2026-12-07</td><td>21:02:16</td><td>Acknowledged</td><td><span class="badge" style="background: #B6B00B; box-shadow: inset 0 0 0 1px #EAEAEA;">Warning</span></td><td class="d">Cell pressure deviation</td></tr>
+              
+                <tr style="color: #F4F6F9; background: transparent;"><td>2026-12-07</td><td>11:42:18</td><td>Acknowledged</td><td><span class="badge" style="background: #0A6935; box-shadow: inset 0 0 0 1px #EAEAEA;">Alarm</span></td><td class="d">No.1 Sample Gas SOx Limit Exceeds</td></tr>
+              
+                <tr style="color: #F4F6F9; background: transparent;"><td>2026-12-07</td><td>08:30:02</td><td>Acknowledged</td><td><span class="badge" style="background: #21A3E6; box-shadow: inset 0 0 0 1px #EAEAEA;">Information</span></td><td class="d">Measurement cycle started</td></tr>
+              
+                <tr style="color: #F4F6F9; background: transparent;"><td>2026-12-06</td><td>21:12:54</td><td>Acknowledged</td><td><span class="badge" style="background: #640D0D; box-shadow: inset 0 0 0 1px #EAEAEA;">Fail</span></td><td class="d">Analyzer communication lost</td></tr>
+              
+                <tr style="color: #F4F6F9; background: transparent;"><td>2026-12-06</td><td>04:55:18</td><td>Acknowledged</td><td><span class="badge" style="background: #B71818; box-shadow: inset 0 0 0 1px #EAEAEA;">Fault</span></td><td class="d">Sampling pump fault</td></tr>
+              
+                <tr style="color: #F4F6F9; background: transparent;"><td>2026-12-05</td><td>10:22:47</td><td>Acknowledged</td><td><span class="badge" style="background: #21A3E6; box-shadow: inset 0 0 0 1px #EAEAEA;">Information</span></td><td class="d">Calibration completed</td></tr>
+              
+                <tr style="color: #F4F6F9; background: transparent;"><td>2026-12-05</td><td>07:58:40</td><td>Acknowledged</td><td><span class="badge" style="background: #F37321; box-shadow: inset 0 0 0 1px #EAEAEA;">Error</span></td><td class="d">Modbus RTU timeout</td></tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 184px; height: 864px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="V2Overview.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Overview</a>
+  
+    <a href="V2History.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="V2Alarm.html" aria-current="page" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321; font-weight: 700;">Alarm</a>
+  
+    <a href="V2Status.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Status</a>
+  
+    <a href="V2Trend.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Trend View</a>
+  
+    <a href="V2Report.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Report &amp; Export</a>
+  
+    <a href="V2Manual.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Manual Operation</a>
+  
+    <a href="V2Information.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1280px; height: 64px; box-sizing: border-box; padding: 0 20px; background: #2E2E2E; display: flex; align-items: center; gap: 28px; font-family: 'HanwhaGothic', sans-serif; font-size: 15px; line-height: 20px; color: #FFFFFF; white-space: nowrap;">
+  <span>Ship Name <span style="color: #F37321;">: HO VICTORY</span></span>
+  <span>Ship Type <span style="color: #F37321;">: LNG Carrier</span></span>
+  <span>IMO No. <span style="color: #F37321;">: 9876543</span></span>
+  <span>Gas Flowrate <span style="color: #F37321;">: Carbon Balance</span></span>
+  <span>Mode <span style="color: #F37321;">: Auto</span></span>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="margin-left: auto; width: 128px; height: 38px;">
+</footer>
+
+  
+</div>
+
+</div>
+
+</div>
+<script src="dc-components.js"></script>
+<script src="dc-runtime.js"></script>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.addEventListener('submit',function(e){e.preventDefault();});
+try{window.__dcStart("V2AlarmEngineer",s);}catch(e){console.error(e);}})();
+</script>
+</body>
+</html>

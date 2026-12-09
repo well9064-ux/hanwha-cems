@@ -48,7 +48,7 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
     <div style="display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px;">System Status : <span style="height: 24px; padding: 0 12px; border-radius: 12px; background: #0A6935; font-size: 15px; display: inline-flex; align-items: center;">NORMAL</span></div>
     <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">UTC 12-08 05:26 · H<sub style="font-size: 10px;">a</sub> 12.4 g/kg · T<sub style="font-size: 10px;">a</sub> 24.6 ℃</div>
   </div>
-  <a href="#" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
+  <a href="V2Alarm.html" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
     <img src="assets/bell.svg" alt="" style="width: 64px; height: 64px; display: block;">
     <span style="position: absolute; top: -2px; right: -2px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 13px; line-height: 24px; text-align: center;">3</span>
   </a>
@@ -56,10 +56,12 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
     <img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 150px; height: 38px; display: block;">
     <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px;">
       <span><span style="color: #FFFFFF;">admin</span> · <span style="color: #FF6B6B;">Super Administrator</span></span>
-      <a href="#" style="height: 36px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; text-decoration: none; font-size: 15px;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</a>
+      <button type="button" onClick="() =&gt; this.setState({ out: true })" style="height: 40px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; background: transparent; font-family: inherit; font-size: 15px; cursor: pointer;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</button>
     </div>
   </div>
 </header>
+
+
 
   <div class="v2-body">
     <main class="v2-main">
@@ -148,7 +150,7 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
 
             
             <div style="position: relative; height: 262px; border: 1px solid #667085; border-radius: 6px; overflow: hidden; background: #14202E;">
-              <svg width="100%" height="262" viewBox="0 0 666 262" preserveAspectRatio="none" role="img" aria-label="ECA 경계 지도 (비어 있음)" style="display: block; touch-action: none; cursor: crosshair;" onPointerDown="(e) =&gt; {
+              <div class="svw" style="position: relative; width: 100%; height: 262px;"><svg width="100%" height="100%" viewBox="0 0 666 262" preserveAspectRatio="none" role="img" aria-label="ECA 경계 지도 (비어 있음)" style="display: block; touch-action: none; cursor: crosshair;" onPointerDown="(e) =&gt; {
       if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId);
       const vi = hitVert(e);
       this._drag = { x: e.clientX, y: e.clientY, v: V, moved: false, r: e.currentTarget.getBoundingClientRect(), vi };
@@ -217,29 +219,31 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
                 
                 
                 
-                  <text x="51.57142857142857" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">126°E</text>
+                  
                 
-                  <text x="146.7142857142857" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">127°E</text>
+                  
                 
-                  <text x="241.85714285714286" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">128°E</text>
+                  
                 
-                  <text x="337" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">129°E</text>
+                  
                 
-                  <text x="432.14285714285717" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">130°E</text>
+                  
                 
-                  <text x="527.2857142857142" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">131°E</text>
+                  
                 
-                  <text x="622.4285714285714" y="16" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">132°E</text>
+                  
                 
-                  <text x="6" y="218.97872340425516" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">33°N</text>
+                  
                 
-                  <text x="6" y="163.2340425531914" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">34°N</text>
+                  
                 
-                  <text x="6" y="107.48936170212758" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">35°N</text>
+                  
                 
-                  <text x="6" y="51.74468085106379" font-size="11" fill="#7D8DA3" font-family="HanwhaGothic, sans-serif">36°N</text>
+                  
                 
-              </svg>
+              </svg><div class="svo" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; font-family: HanwhaGothic, sans-serif;">
+
+<span style="position: absolute; left: calc(51.57142857142857 / 666 * 100%); top: calc(16 / 262 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #7D8DA3;">126°E</span><span style="position: absolute; left: calc(146.7142857142857 / 666 * 100%); top: calc(16 / 262 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #7D8DA3;">127°E</span><span style="position: absolute; left: calc(241.85714285714286 / 666 * 100%); top: calc(16 / 262 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #7D8DA3;">128°E</span><span style="position: absolute; left: calc(337 / 666 * 100%); top: calc(16 / 262 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #7D8DA3;">129°E</span><span style="position: absolute; left: calc(432.14285714285717 / 666 * 100%); top: calc(16 / 262 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #7D8DA3;">130°E</span><span style="position: absolute; left: calc(527.2857142857142 / 666 * 100%); top: calc(16 / 262 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #7D8DA3;">131°E</span><span style="position: absolute; left: calc(622.4285714285714 / 666 * 100%); top: calc(16 / 262 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #7D8DA3;">132°E</span><span style="position: absolute; left: calc(6 / 666 * 100%); top: calc(218.97872340425516 / 262 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #7D8DA3;">33°N</span><span style="position: absolute; left: calc(6 / 666 * 100%); top: calc(163.2340425531914 / 262 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #7D8DA3;">34°N</span><span style="position: absolute; left: calc(6 / 666 * 100%); top: calc(107.48936170212758 / 262 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #7D8DA3;">35°N</span><span style="position: absolute; left: calc(6 / 666 * 100%); top: calc(51.74468085106379 / 262 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #7D8DA3;">36°N</span></div></div>
               
                 <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none;"><span style="background: rgba(5,6,24,0.85); border-radius: 6px; padding: 10px 16px; color: #D0D5DD; font-size: 16px;">No boundary yet — tap the map to add points, or use + Add Point / Import JSON</span></div>
               
@@ -290,21 +294,21 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
 
 <nav aria-label="메인 메뉴" style="width: 184px; height: 864px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
   
-    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Overview</a>
+    <a href="V2Overview.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Overview</a>
   
     <a href="V2History.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
   
-    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Alarm</a>
+    <a href="V2Alarm.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Alarm</a>
   
-    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">System Status</a>
+    <a href="V2Status.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Status</a>
   
     <a href="V2SysConfig.html" aria-current="page" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321; font-weight: 700;">System Setting</a>
   
-    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Trend View</a>
+    <a href="V2Trend.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Trend View</a>
   
-    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Report &amp; Export</a>
+    <a href="V2Report.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Report &amp; Export</a>
   
-    <a href="#" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537); color: #98A2B3;">Manual Operation</a>
+    <a href="V2Manual.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Manual Operation</a>
   
     <a href="V2Information.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
   

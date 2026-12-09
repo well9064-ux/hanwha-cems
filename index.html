@@ -12,8 +12,8 @@
 @font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
 body{margin:0}
 a{color:#F37321;text-decoration:none}a:hover{color:#F89B6C}
-.card{background:#1F242D;border:1px solid #667085;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.lk{min-height:44px;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:300}
+.card{background:#1F242D;border:1px solid #667085;border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;min-height:0}
+.lk{min-height:40px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:300}
 
 html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:1024px;transform-origin:center center}
@@ -23,54 +23,79 @@ html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
 <div id="stage">
 
 
-<div style="width: 1280px; height: 1024px; box-sizing: border-box; padding: 48px 56px; background: #2E2E2E; color: #FFFFFF; font-family: 'HanwhaGothic', sans-serif; display: flex; flex-direction: column; gap: 28px;">
+<div style="width: 1280px; height: 1024px; box-sizing: border-box; padding: 36px 44px; background: #2E2E2E; color: #FFFFFF; font-family: 'HanwhaGothic', sans-serif; display: flex; flex-direction: column; gap: 20px;">
   <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;">
-    <div style="display: flex; flex-direction: column; gap: 10px;">
-      <div style="font-size: 15px; color: #BAC7D5; letter-spacing: 0.06em;">CEMS Remote Application · 2차 사업 고도화 · 1단계</div>
-      <h1 style="margin: 0; font-size: 34px; line-height: 44px; font-weight: 400;">2차 고도화 — 화면 목록</h1>
-      <div style="font-size: 16px; line-height: 24px; font-weight: 300; color: #D0D5DD;">기준: CEMS 변경 Description v1.3 · 패널 PC 1280 × 1024 (5:4) · 터치 조작</div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="font-size: 15px; color: #BAC7D5; letter-spacing: 0.06em;">CEMS Remote Application · 2차 사업 고도화</div>
+      <h1 style="margin: 0; font-size: 32px; line-height: 42px; font-weight: 400;">2차 고도화 — 화면 목록</h1>
+      <div style="font-size: 15px; line-height: 22px; font-weight: 300; color: #D0D5DD;">기준: CEMS 변경 Description v1.3 · 패널 PC 1280 × 1024 (5:4) · 터치 조작 · 버튼 48px 이상 · 추가/수정은 화면 전환 + Back</div>
     </div>
-    <img src="assets/logo-cems.png" alt="CEMS 로고" style="width: 220px; height: 56px;">
+    <img src="assets/logo-cems.png" alt="CEMS 로고" style="width: 200px; height: 51px;">
   </div>
-
-  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; flex: 1; min-height: 0;">
     <div class="card">
-      <div style="display: flex; align-items: baseline; gap: 10px;"><span style="color: #F37321; font-weight: 700;">01</span><span style="font-size: 22px;">ECA Management</span><span class="new">NEW</span></div>
+      <div style="display: flex; align-items: baseline; gap: 10px;"><span style="color: #F37321; font-weight: 700;">01</span><span style="font-size: 19px;">ECA Management</span><span class="new">NEW</span></div>
       <div style="height: 1px; background: #585A64;"></div>
       <a class="lk" href="V2EcaList.html">→ ECA 목록 (System Setting 4번째 탭)</a>
-      <a class="lk" href="V2EcaListSelected.html">→ ECA 목록 — 행 선택 시 수정 · 삭제</a>
-      <a class="lk" href="V2EcaAdd.html">→ ECA 추가 — 전체 화면 + Back (JSON 불러온 상태)</a>
-      <a class="lk" href="V2EcaEdit.html">→ ECA 수정 — Pick on Map 켠 상태</a>
-      <a class="lk" href="V2EcaAddError.html">→ ECA 추가 — 입력 검증 오류</a>
-      <a class="lk" href="V2EcaDelete.html">→ ECA 삭제 확인</a>
+      <a class="lk" href="V2EcaListSelected.html">→ 행 선택 시 수정 · 삭제</a>
+      <a class="lk" href="V2EcaAdd.html">→ ECA 추가 — 화면 전환 + Back</a>
+      <a class="lk" href="V2EcaEdit.html">→ ECA 수정 — 지도 · 꼭짓점 편집</a>
+      <a class="lk" href="V2EcaAddError.html">→ 입력 검증 오류</a>
+      <a class="lk" href="V2EcaDelete.html">→ 삭제 확인</a>
     </div>
     <div class="card">
-      <div style="display: flex; align-items: baseline; gap: 10px;"><span style="color: #F37321; font-weight: 700;">02</span><span style="font-size: 22px;">History · Setting · Information</span></div>
+      <div style="display: flex; align-items: baseline; gap: 10px;"><span style="color: #F37321; font-weight: 700;">02</span><span style="font-size: 19px;">History · Setting · Information</span></div>
       <div style="height: 1px; background: #585A64;"></div>
-      <a class="lk" href="V2History.html">→ History — 운영 기록 전체 · 종류 필터 · 보관 2년</a>
-      <a class="lk" href="V2SysConfig.html">→ System Configuration — 측정 지점 6개</a>
-      <a class="lk" href="V2SysConfig12.html">→ System Configuration — 측정 지점 12개</a>
-      <a class="lk" href="V2Information.html">→ Information — CEMS (Source 연동)</a>
+      <a class="lk" href="V2History.html">→ History — 종류 필터 · 정렬 · 2년</a>
+      <a class="lk" href="V2SysConfig.html">→ System Configuration — 6개</a>
+      <a class="lk" href="V2SysConfig12.html">→ System Configuration — 12개</a>
+      <a class="lk" href="V2Information.html">→ Information — CEMS</a>
       <a class="lk" href="V2InformationSw.html">→ Information — Software</a>
-      <a class="lk" href="V2ManualViewer.html">→ Manual Viewer — PDF 미리보기 (화면 전환)</a>
+      <a class="lk" href="V2ManualViewer.html">→ Manual Viewer — PDF 미리보기</a>
+    </div>
+    <div class="card">
+      <div style="display: flex; align-items: baseline; gap: 10px;"><span style="color: #F37321; font-weight: 700;">03</span><span style="font-size: 19px;">로그인 · 권한 4레벨 · 계정</span><span class="new">NEW</span></div>
+      <div style="height: 1px; background: #585A64;"></div>
+      <a class="lk" href="V2Login.html">→ 로그인 (샘플 계정 전환)</a>
+      <a class="lk" href="V2AccountList.html">→ Account Management — Super Admin</a>
+      <a class="lk" href="V2AccountListAdmin.html">→ Account Management — Administrator</a>
+      <a class="lk" href="V2AccountAdd.html">→ 계정 추가 — 화면 전환</a>
+      <a class="lk" href="V2AccountEdit.html">→ 계정 수정</a>
+      <a class="lk" href="V2AccountAddError.html">→ 계정 추가 — 입력 오류</a>
+      <a class="lk" href="V2AlarmViewer.html">→ Alarm — Viewer (버튼 잠금)</a>
+      <a class="lk" href="V2AccessDenied.html">→ Access Denied</a>
+    </div>
+    <div class="card">
+      <div style="display: flex; align-items: baseline; gap: 10px;"><span style="color: #F37321; font-weight: 700;">04</span><span style="font-size: 19px;">측정 지점 수 연동</span></div>
+      <div style="height: 1px; background: #585A64;"></div>
+      <a class="lk" href="V2Overview.html">→ Overview — 6개 · Y축 span 고정</a>
+      <a class="lk" href="V2Overview12.html">→ Overview — 12개 (표 2개)</a>
+      <a class="lk" href="V2Trend.html">→ Trend View — 6개 (2 + 4)</a>
+      <a class="lk" href="V2Trend10.html">→ Trend View — 10개 (2 + 4 + 4)</a>
+      <a class="lk" href="V2Status.html">→ System Status — 6개</a>
+      <a class="lk" href="V2Status12.html">→ System Status — 12개 · PM · Gas Flow</a>
+      <a class="lk" href="V2StatusViewer.html">→ System Status — Viewer</a>
+    </div>
+    <div class="card">
+      <div style="display: flex; align-items: baseline; gap: 10px;"><span style="color: #F37321; font-weight: 700;">05</span><span style="font-size: 19px;">안내(확인) 팝업</span><span class="new">NEW</span></div>
+      <div style="height: 1px; background: #585A64;"></div>
+      <a class="lk" href="V2StatusConfirmMode.html">→ 운전 모드 변경 (Auto → Manual)</a>
+      <a class="lk" href="V2StatusConfirmSpan.html">→ 교정 시작 (Background)</a>
+      <a class="lk" href="V2LogoutConfirm.html">→ 로그아웃</a>
+      <a class="lk" href="V2ExitConfirm.html">→ 프로그램 종료</a>
+    </div>
+    <div class="card">
+      <div style="display: flex; align-items: baseline; gap: 10px;"><span style="color: #F37321; font-weight: 700;">06</span><span style="font-size: 19px;">Report &amp; Export</span><span class="new">NEW</span></div>
+      <div style="height: 1px; background: #585A64;"></div>
+      <a class="lk" href="V2Report.html">→ Report 탭 — 기간 · 파일 형식</a>
+      <a class="lk" href="V2ReportPreview.html">→ Report Preview — Summary 3장</a>
+      <a class="lk" href="V2ReportCsv.html">→ CSV 원시 데이터</a>
+      <a class="lk" href="V2ReportExcel.html">→ Excel 원시 데이터</a>
     </div>
   </div>
-
-  <div class="card" style="gap: 12px;">
-    <div style="font-size: 20px;">패널 PC · 터치 기준</div>
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; font-size: 16px; line-height: 24px; font-weight: 300; color: #D9E1E5;">
-      <span>· 화면 1280 × 1024 — Header 96 · Sidebar 184(우측) · Footer 64</span>
-      <span>· 버튼 · 입력칸 · 체크박스 높이 48px 이상, 본문 16px 이상</span>
-      <span>· ECA 추가 · 수정은 팝업 대신 화면 전환, 좌상단 Back으로 목록 복귀</span>
-      <span>· 하단 실행 바에 Cancel · Create/Save 고정 (손이 닿는 위치)</span>
-      <span>· 마우스 오버 대신 탭 — 긴 이름은 말줄임 + 상세 화면에서 전체 표시</span>
-      <span>· 회색 메뉴 = 2단계 이후 반영 예정 화면</span>
-    </div>
-  </div>
-
-  <div style="margin-top: auto; display: flex; gap: 24px; font-size: 15px; color: #98A2B3; font-weight: 300;">
+  <div style="display: flex; gap: 24px; font-size: 15px; color: #98A2B3; font-weight: 300; align-items: center;">
     <a href="Main.html" style="min-height: 44px; display: inline-flex; align-items: center; color: #F37321;">1차 화면 목록 (1920 × 1080) →</a>
-    <span>다음 단계: 로그인 · 권한 · 계정 / Overview · Trend · Status · Report</span>
+    <a href="V2Manual.html" style="min-height: 44px; display: inline-flex; align-items: center; color: #F37321;">Manual Operation — 1차 화면 그대로 (Calibration · Measuring · Leakage Test) →</a>
   </div>
 </div>
 

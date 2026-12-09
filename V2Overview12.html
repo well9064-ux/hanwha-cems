@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 · Overview (12 points) · Hanwha CEMS</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+body{margin:0}
+
+body{margin:0}
+.seg2{display:flex;height:48px;border:1px solid #06A63D;border-radius:24px;overflow:hidden;background:#050618}
+.seg2 button{flex:1;border:0;background:transparent;color:#98A2B3;font-family:inherit;font-size:16px;cursor:pointer}
+.seg2 button.on{background:#06A63D;color:#FFFFFF;font-weight:700;border-radius:24px}
+.mc{background:#050618;border:1px solid #585A64;border-radius:6px;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.mc .k{font-size:15px;color:#D9E1E5}
+.mc .v{font-size:19px;font-weight:700;color:#FFFFFF}
+.mc .u{font-size:12px;font-weight:300;color:#BAC7D5;margin-left:3px}
+.ot{width:100%;border-collapse:collapse;table-layout:fixed}
+.ot th{background:#050618;color:#F4F6F9;font-weight:700;border-bottom:1px solid #667085;padding:0 6px}
+.ot th small{font-size:11px;font-weight:300;color:#BAC7D5;margin-left:2px}
+.ot td{border-bottom:1px solid #3A4250;text-align:center;font-weight:300;padding:0 6px;cursor:pointer}
+.ot td:first-child{font-weight:400}
+.ot tr.sel td{background:rgba(33,163,230,0.18);color:#FFFFFF}
+.svo span{text-shadow:0 0 3px #050618,0 0 3px #050618,0 1px 2px #050618}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#D9E1E5}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:1024px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div style="width: 1280px; height: 1024px; overflow: hidden; font-family: 'HanwhaGothic', sans-serif;">
+  
+
+<div class="v2">
+  
+
+<header style="width: 1280px; height: 96px; box-sizing: border-box; padding: 12px 16px; background: #2E2E2E; display: flex; align-items: center; gap: 12px; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF;">
+  <div style="width: 340px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: baseline; gap: 6px; font-size: 17px; line-height: 24px; white-space: nowrap; overflow: hidden;">
+      <span style="flex: none;">Ship Position :</span>
+      <span style="color: #F37321; overflow: hidden; text-overflow: ellipsis; font-weight: 700;" title="North American ECA">North American ECA</span>
+    </div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">Lat 40° 30′ N · Lon 70° 12′ W</div>
+  </div>
+  <div style="width: 360px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px;">System Status : <span style="height: 24px; padding: 0 12px; border-radius: 12px; background: #0A6935; font-size: 15px; display: inline-flex; align-items: center;">NORMAL</span></div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">UTC 12-08 05:26 · H<sub style="font-size: 10px;">a</sub> 12.4 g/kg · T<sub style="font-size: 10px;">a</sub> 24.6 ℃</div>
+  </div>
+  <a href="V2Alarm.html" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
+    <img src="assets/bell.svg" alt="" style="width: 64px; height: 64px; display: block;">
+    <span style="position: absolute; top: -2px; right: -2px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 13px; line-height: 24px; text-align: center;">3</span>
+  </a>
+  <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+    <img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 150px; height: 38px; display: block;">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px;">
+      <span><span style="color: #FFFFFF;">admin</span> · <span style="color: #FF6B6B;">Super Administrator</span></span>
+      <button type="button" onClick="() =&gt; this.setState({ out: true })" style="height: 40px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; background: transparent; font-family: inherit; font-size: 15px; cursor: pointer;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</button>
+    </div>
+  </div>
+</header>
+
+
+
+  <div class="v2-body">
+    <main class="v2-main">
+      <div class="cb" style="padding: 14px 16px; gap: 10px;">
+        
+        <div style="display: flex; gap: 14px; height: 432px; flex: none;">
+          <div style="flex: 1; min-width: 0; background: #1F242D; border: 1px solid #3A4250; border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;">
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #BAC7D5;">
+              <span>(ppm)</span>
+              <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px;" title="Span: NO 2,000 · NO₂ 500 · CO 1,000 · CO₂ 20 % · N₂O 500 · CH₄ 2,000 · SO₂ 500 ppm"><span class="new">NEW</span>Y-axis fixed to span range · 0–2,000 ppm / CO₂ 0–20 %</span>
+              <span style="margin-left: auto;">CO₂ (%)</span>
+            </div>
+            <div class="svw" style="position: relative; width: 100%; height: 340px;"><svg width="100%" height="100%" viewBox="0 0 744 340" preserveAspectRatio="none" role="img" aria-label="12 measuring points, stacked gases with CO₂ line" style="display: block;">
+              
+                <line x1="52" y1="298.0" x2="696" y2="298.0" stroke="#667085" stroke-width="1" stroke-dasharray=""></line>
+                
+                
+              
+                <line x1="52" y1="244.0" x2="696" y2="244.0" stroke="#3A4250" stroke-width="1" stroke-dasharray="4 4"></line>
+                
+                
+              
+                <line x1="52" y1="190.0" x2="696" y2="190.0" stroke="#3A4250" stroke-width="1" stroke-dasharray="4 4"></line>
+                
+                
+              
+                <line x1="52" y1="136.0" x2="696" y2="136.0" stroke="#3A4250" stroke-width="1" stroke-dasharray="4 4"></line>
+                
+                
+              
+                <line x1="52" y1="82.0" x2="696" y2="82.0" stroke="#3A4250" stroke-width="1" stroke-dasharray="4 4"></line>
+                
+                
+              
+                <line x1="52" y1="28.0" x2="696" y2="28.0" stroke="#F37321" stroke-width="2" stroke-dasharray=""></line>
+                
+                
+              
+              
+              
+                <rect x="52.0" y="22" width="53.7" height="276" fill="transparent"></rect>
+                
+                  <rect x="66.5" y="217.3" width="24.7" height="80.7" fill="#A9C46C"></rect>
+                
+                  <rect x="66.5" y="213.1" width="24.7" height="4.2" fill="#6E7F3A"></rect>
+                
+                  <rect x="66.5" y="202.2" width="24.7" height="10.9" fill="#F7A86B"></rect>
+                
+                  <rect x="66.5" y="202.0" width="24.7" height="0.2" fill="#C7B3E5"></rect>
+                
+                  <rect x="66.5" y="200.5" width="24.7" height="1.5" fill="#7B5EA7"></rect>
+                
+                  <rect x="66.5" y="197.9" width="24.7" height="2.6" fill="#4E7FD6"></rect>
+                
+                
+                
+                
+                <rect x="52.0" y="22" width="53.7" height="306" fill="transparent" style="cursor: pointer;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"></rect>
+              
+                <rect x="105.7" y="22" width="53.7" height="276" fill="transparent"></rect>
+                
+                  <rect x="120.2" y="198.7" width="24.7" height="99.3" fill="#A9C46C"></rect>
+                
+                  <rect x="120.2" y="192.2" width="24.7" height="6.6" fill="#6E7F3A"></rect>
+                
+                  <rect x="120.2" y="177.3" width="24.7" height="14.8" fill="#F7A86B"></rect>
+                
+                  <rect x="120.2" y="177.1" width="24.7" height="0.3" fill="#C7B3E5"></rect>
+                
+                  <rect x="120.2" y="175.3" width="24.7" height="1.7" fill="#7B5EA7"></rect>
+                
+                  <rect x="120.2" y="172.3" width="24.7" height="3.0" fill="#4E7FD6"></rect>
+                
+                
+                
+                
+                <rect x="105.7" y="22" width="53.7" height="306" fill="transparent" style="cursor: pointer;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"></rect>
+              
+                <rect x="159.3" y="22" width="53.7" height="276" fill="transparent"></rect>
+                
+                  <rect x="173.8" y="180.2" width="24.7" height="117.8" fill="#A9C46C"></rect>
+                
+                  <rect x="173.8" y="174.6" width="24.7" height="5.5" fill="#6E7F3A"></rect>
+                
+                  <rect x="173.8" y="162.1" width="24.7" height="12.6" fill="#F7A86B"></rect>
+                
+                  <rect x="173.8" y="161.8" width="24.7" height="0.3" fill="#C7B3E5"></rect>
+                
+                  <rect x="173.8" y="159.8" width="24.7" height="2.0" fill="#7B5EA7"></rect>
+                
+                  <rect x="173.8" y="156.4" width="24.7" height="3.4" fill="#4E7FD6"></rect>
+                
+                
+                
+                
+                <rect x="159.3" y="22" width="53.7" height="306" fill="transparent" style="cursor: pointer;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"></rect>
+              
+                <rect x="213.0" y="22" width="53.7" height="276" fill="transparent"></rect>
+                
+                  <rect x="227.5" y="205.0" width="24.7" height="93.0" fill="#A9C46C"></rect>
+                
+                  <rect x="227.5" y="200.6" width="24.7" height="4.4" fill="#6E7F3A"></rect>
+                
+                  <rect x="227.5" y="184.1" width="24.7" height="16.5" fill="#F7A86B"></rect>
+                
+                  <rect x="227.5" y="183.7" width="24.7" height="0.3" fill="#C7B3E5"></rect>
+                
+                  <rect x="227.5" y="181.5" width="24.7" height="2.3" fill="#7B5EA7"></rect>
+                
+                  <rect x="227.5" y="178.9" width="24.7" height="2.6" fill="#4E7FD6"></rect>
+                
+                
+                
+                
+                <rect x="213.0" y="22" width="53.7" height="306" fill="transparent" style="cursor: pointer;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"></rect>
+              
+                <rect x="266.7" y="22" width="53.7" height="276" fill="transparent"></rect>
+                
+                  <rect x="281.2" y="186.4" width="24.7" height="111.6" fill="#A9C46C"></rect>
+                
+                  <rect x="281.2" y="179.7" width="24.7" height="6.7" fill="#6E7F3A"></rect>
+                
+                  <rect x="281.2" y="165.3" width="24.7" height="14.4" fill="#F7A86B"></rect>
+                
+                  <rect x="281.2" y="164.9" width="24.7" height="0.4" fill="#C7B3E5"></rect>
+                
+                  <rect x="281.2" y="162.4" width="24.7" height="2.5" fill="#7B5EA7"></rect>
+                
+                  <rect x="281.2" y="159.4" width="24.7" height="3.0" fill="#4E7FD6"></rect>
+                
+                
+                
+                
+                <rect x="266.7" y="22" width="53.7" height="306" fill="transparent" style="cursor: pointer;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"></rect>
+              
+                <rect x="320.3" y="22" width="53.7" height="276" fill="transparent"></rect>
+                
+                  <rect x="334.8" y="211.1" width="24.7" height="86.9" fill="#A9C46C"></rect>
+                
+                  <rect x="334.8" y="205.5" width="24.7" height="5.5" fill="#6E7F3A"></rect>
+                
+                  <rect x="334.8" y="193.3" width="24.7" height="12.2" fill="#F7A86B"></rect>
+                
+                  <rect x="334.8" y="193.1" width="24.7" height="0.2" fill="#C7B3E5"></rect>
+                
+                  <rect x="334.8" y="191.4" width="24.7" height="1.7" fill="#7B5EA7"></rect>
+                
+                  <rect x="334.8" y="188.0" width="24.7" height="3.4" fill="#4E7FD6"></rect>
+                
+                
+                
+                
+                <rect x="320.3" y="22" width="53.7" height="306" fill="transparent" style="cursor: pointer;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"></rect>
+              
+                <rect x="374.0" y="22" width="53.7" height="276" fill="transparent"></rect>
+                
+                  <rect x="388.5" y="192.7" width="24.7" height="105.3" fill="#A9C46C"></rect>
+                
+                  <rect x="388.5" y="188.2" width="24.7" height="4.5" fill="#6E7F3A"></rect>
+                
+                  <rect x="388.5" y="172.0" width="24.7" height="16.2" fill="#F7A86B"></rect>
+                
+                  <rect x="388.5" y="171.7" width="24.7" height="0.3" fill="#C7B3E5"></rect>
+                
+                  <rect x="388.5" y="169.8" width="24.7" height="1.9" fill="#7B5EA7"></rect>
+                
+                  <rect x="388.5" y="167.1" width="24.7" height="2.7" fill="#4E7FD6"></rect>
+                
+                
+                
+                
+                <rect x="374.0" y="22" width="53.7" height="306" fill="transparent" style="cursor: pointer;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"></rect>
+              
+                <rect x="427.7" y="22" width="53.7" height="276" fill="transparent"></rect>
+                
+                  <rect x="442.2" y="28.0" width="24.7" height="270.0" fill="#A9C46C"></rect>
+                
+                
+                  <line x1="439.2" y1="28" x2="469.8" y2="28" stroke="#FF3B3B" stroke-width="3"></line>
+                  
+                
+                
+                
+                <rect x="427.7" y="22" width="53.7" height="306" fill="transparent" style="cursor: pointer;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"></rect>
+              
+                <rect x="481.3" y="22" width="53.7" height="276" fill="transparent"></rect>
+                
+                  <rect x="495.8" y="198.8" width="24.7" height="99.2" fill="#A9C46C"></rect>
+                
+                  <rect x="495.8" y="193.1" width="24.7" height="5.7" fill="#6E7F3A"></rect>
+                
+                  <rect x="495.8" y="181.3" width="24.7" height="11.8" fill="#F7A86B"></rect>
+                
+                  <rect x="495.8" y="180.9" width="24.7" height="0.3" fill="#C7B3E5"></rect>
+                
+                  <rect x="495.8" y="178.5" width="24.7" height="2.5" fill="#7B5EA7"></rect>
+                
+                  <rect x="495.8" y="175.0" width="24.7" height="3.5" fill="#4E7FD6"></rect>
+                
+                
+                
+                
+                <rect x="481.3" y="22" width="53.7" height="306" fill="transparent" style="cursor: pointer;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"></rect>
+              
+                <rect x="535.0" y="22" width="53.7" height="276" fill="transparent"></rect>
+                
+                  <rect x="549.5" y="180.4" width="24.7" height="117.6" fill="#A9C46C"></rect>
+                
+                  <rect x="549.5" y="175.7" width="24.7" height="4.7" fill="#6E7F3A"></rect>
+                
+                  <rect x="549.5" y="159.9" width="24.7" height="15.8" fill="#F7A86B"></rect>
+                
+                  <rect x="549.5" y="159.6" width="24.7" height="0.4" fill="#C7B3E5"></rect>
+                
+                  <rect x="549.5" y="157.9" width="24.7" height="1.6" fill="#7B5EA7"></rect>
+                
+                  <rect x="549.5" y="155.2" width="24.7" height="2.7" fill="#4E7FD6"></rect>
+                
+                
+                
+                
+                <rect x="535.0" y="22" width="53.7" height="306" fill="transparent" style="cursor: pointer;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"></rect>
+              
+                <rect x="588.7" y="22" width="53.7" height="276" fill="transparent"></rect>
+                
+                  <rect x="603.2" y="205.0" width="24.7" height="93.0" fill="#A9C46C"></rect>
+                
+                  <rect x="603.2" y="198.0" width="24.7" height="7.0" fill="#6E7F3A"></rect>
+                
+                  <rect x="603.2" y="184.5" width="24.7" height="13.5" fill="#F7A86B"></rect>
+                
+                  <rect x="603.2" y="184.2" width="24.7" height="0.3" fill="#C7B3E5"></rect>
+                
+                  <rect x="603.2" y="182.3" width="24.7" height="1.9" fill="#7B5EA7"></rect>
+                
+                  <rect x="603.2" y="179.2" width="24.7" height="3.1" fill="#4E7FD6"></rect>
+                
+                
+                
+                
+                <rect x="588.7" y="22" width="53.7" height="306" fill="transparent" style="cursor: pointer;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"></rect>
+              
+                <rect x="642.3" y="22" width="53.7" height="276" fill="transparent"></rect>
+                
+                  <rect x="656.8" y="186.6" width="24.7" height="111.4" fill="#A9C46C"></rect>
+                
+                  <rect x="656.8" y="180.8" width="24.7" height="5.8" fill="#6E7F3A"></rect>
+                
+                  <rect x="656.8" y="169.4" width="24.7" height="11.4" fill="#F7A86B"></rect>
+                
+                  <rect x="656.8" y="169.1" width="24.7" height="0.3" fill="#C7B3E5"></rect>
+                
+                  <rect x="656.8" y="166.9" width="24.7" height="2.1" fill="#7B5EA7"></rect>
+                
+                  <rect x="656.8" y="163.4" width="24.7" height="3.5" fill="#4E7FD6"></rect>
+                
+                
+                
+                
+                <rect x="642.3" y="22" width="53.7" height="306" fill="transparent" style="cursor: pointer;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"></rect>
+              
+              <polyline points="78.8,240.4 132.5,236.2 186.2,230.8 239.8,225.2 293.5,221.1 347.2,215.7 400.8,235.8 454.5,231.6 508.2,226.0 561.8,222.0 615.5,216.5 669.2,236.6" fill="none" stroke="#E0A458" stroke-width="2"></polyline>
+              <circle cx="78.8" cy="240.4" r="3.5" fill="#E0A458"></circle><circle cx="132.5" cy="236.2" r="3.5" fill="#E0A458"></circle><circle cx="186.2" cy="230.8" r="3.5" fill="#E0A458"></circle><circle cx="239.8" cy="225.2" r="3.5" fill="#E0A458"></circle><circle cx="293.5" cy="221.1" r="3.5" fill="#E0A458"></circle><circle cx="347.2" cy="215.7" r="3.5" fill="#E0A458"></circle><circle cx="400.8" cy="235.8" r="3.5" fill="#E0A458"></circle><circle cx="454.5" cy="231.6" r="3.5" fill="#E0A458"></circle><circle cx="508.2" cy="226.0" r="3.5" fill="#E0A458"></circle><circle cx="561.8" cy="222.0" r="3.5" fill="#E0A458"></circle><circle cx="615.5" cy="216.5" r="3.5" fill="#E0A458"></circle><circle cx="669.2" cy="236.6" r="3.5" fill="#E0A458"></circle>
+              
+              
+              
+            </svg><div class="svo" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; font-family: HanwhaGothic, sans-serif;"><span style="position: absolute; left: calc(46 / 744 * 100%); top: calc(302.0 / 340 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 13px; color: #FFFFFF;">0</span><span style="position: absolute; left: calc(702 / 744 * 100%); top: calc(302.0 / 340 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 13px; color: #FFFFFF;">0</span><span style="position: absolute; left: calc(46 / 744 * 100%); top: calc(248.0 / 340 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 13px; color: #FFFFFF;">400</span><span style="position: absolute; left: calc(702 / 744 * 100%); top: calc(248.0 / 340 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 13px; color: #FFFFFF;">4</span><span style="position: absolute; left: calc(46 / 744 * 100%); top: calc(194.0 / 340 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 13px; color: #FFFFFF;">800</span><span style="position: absolute; left: calc(702 / 744 * 100%); top: calc(194.0 / 340 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 13px; color: #FFFFFF;">8</span><span style="position: absolute; left: calc(46 / 744 * 100%); top: calc(140.0 / 340 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 13px; color: #FFFFFF;">1,200</span><span style="position: absolute; left: calc(702 / 744 * 100%); top: calc(140.0 / 340 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 13px; color: #FFFFFF;">12</span><span style="position: absolute; left: calc(46 / 744 * 100%); top: calc(86.0 / 340 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 13px; color: #FFFFFF;">1,600</span><span style="position: absolute; left: calc(702 / 744 * 100%); top: calc(86.0 / 340 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 13px; color: #FFFFFF;">16</span><span style="position: absolute; left: calc(46 / 744 * 100%); top: calc(32.0 / 340 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 13px; color: #FFFFFF;">2,000</span><span style="position: absolute; left: calc(702 / 744 * 100%); top: calc(32.0 / 340 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 13px; color: #FFFFFF;">20</span>
+<span style="position: absolute; left: calc(58 / 744 * 100%); top: calc(18 / 340 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 12px; color: #F37321;">Span 2,000 ppm</span>
+<span style="position: absolute; left: calc(78.8 / 744 * 100%); top: calc(191.9 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #F4F6F9; font-weight: 700;">742</span><span style="position: absolute; left: calc(78.8 / 744 * 100%); top: calc(318 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #FFFFFF; font-weight: 400;">ME1</span><span style="position: absolute; left: calc(132.5 / 744 * 100%); top: calc(166.3 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #F4F6F9; font-weight: 700;">931</span><span style="position: absolute; left: calc(132.5 / 744 * 100%); top: calc(318 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #FFFFFF; font-weight: 400;">ME2</span><span style="position: absolute; left: calc(186.2 / 744 * 100%); top: calc(150.4 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #F4F6F9; font-weight: 700;">1,049</span><span style="position: absolute; left: calc(186.2 / 744 * 100%); top: calc(318 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #FFFFFF; font-weight: 400;">ME3</span><span style="position: absolute; left: calc(239.8 / 744 * 100%); top: calc(172.9 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #F4F6F9; font-weight: 700;">882</span><span style="position: absolute; left: calc(239.8 / 744 * 100%); top: calc(318 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #FFFFFF; font-weight: 400;">ME4</span><span style="position: absolute; left: calc(293.5 / 744 * 100%); top: calc(153.4 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #F4F6F9; font-weight: 700;">1,027</span><span style="position: absolute; left: calc(293.5 / 744 * 100%); top: calc(318 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #FFFFFF; font-weight: 400;">ME5</span><span style="position: absolute; left: calc(347.2 / 744 * 100%); top: calc(182.0 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #F4F6F9; font-weight: 700;">815</span><span style="position: absolute; left: calc(347.2 / 744 * 100%); top: calc(318 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #FFFFFF; font-weight: 400;">ME6</span><span style="position: absolute; left: calc(400.8 / 744 * 100%); top: calc(161.1 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #F4F6F9; font-weight: 700;">969</span><span style="position: absolute; left: calc(400.8 / 744 * 100%); top: calc(318 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #FFFFFF; font-weight: 400;">GE1</span><span style="position: absolute; left: calc(454.5 / 744 * 100%); top: calc(22 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #FF5656; font-weight: 700;">▲ Over span</span><span style="position: absolute; left: calc(454.5 / 744 * 100%); top: calc(318 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #FFFFFF; font-weight: 400;">GE2</span><span style="position: absolute; left: calc(508.2 / 744 * 100%); top: calc(169.0 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #F4F6F9; font-weight: 700;">911</span><span style="position: absolute; left: calc(508.2 / 744 * 100%); top: calc(318 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #FFFFFF; font-weight: 400;">GE3</span><span style="position: absolute; left: calc(561.8 / 744 * 100%); top: calc(149.2 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #F4F6F9; font-weight: 700;">1,058</span><span style="position: absolute; left: calc(561.8 / 744 * 100%); top: calc(318 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #FFFFFF; font-weight: 400;">GE4</span><span style="position: absolute; left: calc(615.5 / 744 * 100%); top: calc(173.2 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #F4F6F9; font-weight: 700;">880</span><span style="position: absolute; left: calc(615.5 / 744 * 100%); top: calc(318 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #FFFFFF; font-weight: 400;">GE5</span><span style="position: absolute; left: calc(669.2 / 744 * 100%); top: calc(157.4 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #F4F6F9; font-weight: 700;">997</span><span style="position: absolute; left: calc(669.2 / 744 * 100%); top: calc(318 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 11px; color: #FFFFFF; font-weight: 400;">GE6</span>
+
+<span style="position: absolute; left: calc(374 / 744 * 100%); top: calc(336 / 340 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 12px; color: #D0D5DD;">Measuring point (x) · stacked gases (ppm) (y, left) · CO₂ (%) (y, right)</span>
+</div></div>
+            <div class="lg">
+              <span><i style="background: #A9C46C; border-radius: 2px;"></i>NO [ppm]</span><span><i style="background: #6E7F3A; border-radius: 2px;"></i>NO₂ [ppm]</span><span><i style="background: #F7A86B; border-radius: 2px;"></i>CO [ppm]</span><span><i style="background: #E0A458; border-radius: 50%;"></i>CO₂ [%]</span><span><i style="background: #C7B3E5; border-radius: 2px;"></i>N₂O [ppm]</span><span><i style="background: #7B5EA7; border-radius: 2px;"></i>CH₄ [ppm]</span><span><i style="background: #4E7FD6; border-radius: 2px;"></i>SO₂ [ppm]</span>
+            </div>
+          </div>
+          <div style="width: 262px; flex: none; display: flex; flex-direction: column; gap: 8px;">
+            <div class="seg2" role="group" aria-label="단위">
+              <button type="button" class="" aria-pressed="false" onClick="() =&gt; this.setState({ unit: 'g' })">g/kWh</button>
+              <button type="button" class="on" aria-pressed="true" onClick="() =&gt; this.setState({ unit: 'p' })">ppm/%</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; min-height: 40px;">
+              <span style="font-size: 15px; color: #F4F6F9; font-weight: 700;">All points · average</span>
+              
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              
+                <div class="mc"><span class="k">NO</span><span class="v">868.02<span class="u">ppm</span></span></div>
+              
+                <div class="mc"><span class="k">NO₂</span><span class="v">41.68<span class="u">ppm</span></span></div>
+              
+                <div class="mc"><span class="k">CO₂</span><span class="v">5.17<span class="u">%</span></span></div>
+              
+                <div class="mc"><span class="k">SO₂</span><span class="v">22.60<span class="u">ppm</span></span></div>
+              
+                <div class="mc"><span class="k">N₂O</span><span class="v">2.19<span class="u">ppm</span></span></div>
+              
+                <div class="mc"><span class="k">CO</span><span class="v">101.25<span class="u">ppm</span></span></div>
+              
+                <div class="mc"><span class="k">CH₄</span><span class="v">14.83<span class="u">ppm</span></span></div>
+              
+            </div>
+            <div class="t-sm" style="color: #98A2B3; margin-top: auto; line-height: 18px;">Tap a bar or a table row to show that point only. Tap again for the average.</div>
+          </div>
+        </div>
+
+        
+        <div style="flex: 1; min-height: 0; display: flex; gap: 12px;">
+          
+            <div style="flex: 1; min-width: 0; border: 1px solid #667085; border-radius: 6px; overflow: hidden; background: #1F242D;">
+              <table class="ot" style="font-size: 13px;">
+                <thead><tr style="height: 34px;"><th style="width: 62px;">M/E</th><th>NO<small></small></th><th>NO₂<small></small></th><th>CO<small></small></th><th>CO₂<small></small></th><th>N₂O<small></small></th><th>CH₄<small></small></th><th>SO₂<small></small></th></tr></thead>
+                <tbody>
+                  
+                    <tr class="" style="height: 36px;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"><td>ME1</td><td style="color: inherit;">598.00</td><td style="color: inherit;">31.23</td><td style="color: inherit;">80.46</td><td style="color: inherit;">4.27</td><td style="color: inherit;">1.79</td><td style="color: inherit;">11.02</td><td style="color: inherit;">19.04</td></tr>
+                  
+                    <tr class="" style="height: 36px;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"><td>ME2</td><td style="color: inherit;">735.37</td><td style="color: inherit;">48.60</td><td style="color: inherit;">109.83</td><td style="color: inherit;">4.58</td><td style="color: inherit;">1.96</td><td style="color: inherit;">12.95</td><td style="color: inherit;">22.18</td></tr>
+                  
+                    <tr class="" style="height: 36px;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"><td>ME3</td><td style="color: inherit;">872.74</td><td style="color: inherit;">40.97</td><td style="color: inherit;">93.20</td><td style="color: inherit;">4.98</td><td style="color: inherit;">2.23</td><td style="color: inherit;">14.89</td><td style="color: inherit;">25.21</td></tr>
+                  
+                    <tr class="" style="height: 36px;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"><td>ME4</td><td style="color: inherit;">689.11</td><td style="color: inherit;">32.34</td><td style="color: inherit;">122.57</td><td style="color: inherit;">5.39</td><td style="color: inherit;">2.39</td><td style="color: inherit;">16.73</td><td style="color: inherit;">19.35</td></tr>
+                  
+                    <tr class="" style="height: 36px;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"><td>ME5</td><td style="color: inherit;">826.48</td><td style="color: inherit;">49.71</td><td style="color: inherit;">106.94</td><td style="color: inherit;">5.70</td><td style="color: inherit;">2.66</td><td style="color: inherit;">18.66</td><td style="color: inherit;">22.49</td></tr>
+                  
+                    <tr class="" style="height: 36px;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"><td>ME6</td><td style="color: inherit;">643.85</td><td style="color: inherit;">41.08</td><td style="color: inherit;">90.31</td><td style="color: inherit;">6.10</td><td style="color: inherit;">1.83</td><td style="color: inherit;">12.50</td><td style="color: inherit;">25.52</td></tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          
+            <div style="flex: 1; min-width: 0; border: 1px solid #667085; border-radius: 6px; overflow: hidden; background: #1F242D;">
+              <table class="ot" style="font-size: 13px;">
+                <thead><tr style="height: 34px;"><th style="width: 62px;">G/E</th><th>NO<small></small></th><th>NO₂<small></small></th><th>CO<small></small></th><th>CO₂<small></small></th><th>N₂O<small></small></th><th>CH₄<small></small></th><th>SO₂<small></small></th></tr></thead>
+                <tbody>
+                  
+                    <tr class="" style="height: 36px;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"><td>GE1</td><td style="color: inherit;">780.22</td><td style="color: inherit;">33.45</td><td style="color: inherit;">119.68</td><td style="color: inherit;">4.61</td><td style="color: inherit;">1.99</td><td style="color: inherit;">14.44</td><td style="color: inherit;">19.66</td></tr>
+                  
+                    <tr class="" style="height: 36px;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"><td>GE2</td><td style="color: #FF5656;">2150.37</td><td style="color: inherit;">50.82</td><td style="color: inherit;">103.05</td><td style="color: inherit;">4.92</td><td style="color: inherit;">2.26</td><td style="color: inherit;">16.37</td><td style="color: inherit;">22.80</td></tr>
+                  
+                    <tr class="" style="height: 36px;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"><td>GE3</td><td style="color: inherit;">734.96</td><td style="color: inherit;">42.19</td><td style="color: inherit;">87.42</td><td style="color: inherit;">5.33</td><td style="color: inherit;">2.53</td><td style="color: inherit;">18.21</td><td style="color: inherit;">25.83</td></tr>
+                  
+                    <tr class="" style="height: 36px;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"><td>GE4</td><td style="color: inherit;">871.33</td><td style="color: inherit;">34.56</td><td style="color: inherit;">116.79</td><td style="color: inherit;">5.63</td><td style="color: inherit;">2.70</td><td style="color: inherit;">12.15</td><td style="color: inherit;">19.97</td></tr>
+                  
+                    <tr class="" style="height: 36px;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"><td>GE5</td><td style="color: inherit;">688.70</td><td style="color: inherit;">51.93</td><td style="color: inherit;">100.16</td><td style="color: inherit;">6.04</td><td style="color: inherit;">1.86</td><td style="color: inherit;">14.09</td><td style="color: inherit;">23.01</td></tr>
+                  
+                    <tr class="" style="height: 36px;" onClick="() =&gt; this.setState({ sel: sel === i ? -1 : i })"><td>GE6</td><td style="color: inherit;">825.07</td><td style="color: inherit;">43.30</td><td style="color: inherit;">84.53</td><td style="color: inherit;">4.55</td><td style="color: inherit;">2.13</td><td style="color: inherit;">15.92</td><td style="color: inherit;">26.15</td></tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          
+        </div>
+
+        
+        <div style="height: 40px; flex: none; display: flex; align-items: center; gap: 40px; font-size: 16px; padding: 0 6px;">
+          <span>NOx <b style="color: #F37321;">12.21</b> g/kWh</span>
+          <span>SO₂/CO₂ Ratio <b style="color: #F37321;">4.37</b> ppm/%</span>
+          <span style="margin-left: auto;">Total CO₂e <b style="color: #F37321;">655.37</b> tCO₂e</span>
+          <span class="t-sm" style="color: #98A2B3;">12 measuring points</span>
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 184px; height: 864px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="V2Overview.html" aria-current="page" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321; font-weight: 700;">Overview</a>
+  
+    <a href="V2History.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="V2Alarm.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Alarm</a>
+  
+    <a href="V2Status.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Status</a>
+  
+    <a href="V2SysConfig.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Setting</a>
+  
+    <a href="V2Trend.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Trend View</a>
+  
+    <a href="V2Report.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Report &amp; Export</a>
+  
+    <a href="V2Manual.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Manual Operation</a>
+  
+    <a href="V2Information.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1280px; height: 64px; box-sizing: border-box; padding: 0 20px; background: #2E2E2E; display: flex; align-items: center; gap: 28px; font-family: 'HanwhaGothic', sans-serif; font-size: 15px; line-height: 20px; color: #FFFFFF; white-space: nowrap;">
+  <span>Ship Name <span style="color: #F37321;">: HO VICTORY</span></span>
+  <span>Ship Type <span style="color: #F37321;">: LNG Carrier</span></span>
+  <span>IMO No. <span style="color: #F37321;">: 9876543</span></span>
+  <span>Gas Flowrate <span style="color: #F37321;">: Carbon Balance</span></span>
+  <span>Mode <span style="color: #F37321;">: Auto</span></span>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="margin-left: auto; width: 128px; height: 38px;">
+</footer>
+
+</div>
+
+</div>
+
+</div>
+<script src="dc-components.js"></script>
+<script src="dc-runtime.js"></script>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.addEventListener('submit',function(e){e.preventDefault();});
+try{window.__dcStart("V2Overview12",s);}catch(e){console.error(e);}})();
+</script>
+</body>
+</html>

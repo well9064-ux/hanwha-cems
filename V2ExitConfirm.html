@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 · 안내 팝업 · 프로그램 종료 · Hanwha CEMS</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+body{margin:0}
+
+body{margin:0}
+.opb{min-height:48px;padding:0 18px;border-radius:6px;border:1px solid #0A72F2;background:#243043;color:#45BEFC;font-family:inherit;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.opb.run{background:#06A63D;border-color:#06A63D;color:#FFFFFF;font-weight:700}
+.opb.lock{background:#29303B;border-color:#3A4250;color:#98A2B3}
+.opb .dot{width:8px;height:8px;border-radius:50%;background:#FFFFFF}
+.seg2{display:inline-flex;height:48px;border:1px solid #06A63D;border-radius:24px;overflow:hidden;background:#050618}
+.seg2 button{min-width:96px;padding:0 16px;border:0;background:transparent;color:#98A2B3;font-family:inherit;font-size:16px;cursor:pointer}
+.seg2 button.on{background:#06A63D;color:#FFFFFF;font-weight:700;border-radius:24px}
+.seg2.lock{opacity:.5}
+.ga{position:absolute;background:#050618;border:1px solid #585A64;border-radius:6px;overflow:hidden}
+.ga h3{margin:0;height:34px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;border-bottom:1px solid #585A64}
+.ga table{width:100%;border-collapse:collapse;font-size:14px}
+.ga td{height:27px;border-bottom:1px solid #2A2F38;padding:0 10px}
+.ga td.v{text-align:right;font-weight:300}
+.dg div,.dg span,.dg button{position:absolute}
+.dg .p{background:#C4D2E0}
+.dg .st{background:#EAEAEA}
+.dg .gs{background:#667085}
+.dg .clbl{height:40px;width:150px;background:#050618;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:24px;letter-spacing:-0.2px;position:absolute}
+.cdb{width:112px;height:39px;border:1px solid #667085;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.cdb b{position:static;height:18px;background:#050618;font-size:12px;line-height:18px;font-weight:400;color:#D9E1E5;text-align:center;border-bottom:1px solid #667085}
+.cdb i{position:static;height:18px;background:#1F242D;font-size:10px;line-height:18px;font-style:normal;font-weight:300;color:#D9E1E5;text-align:center}
+.pillu{width:68px;height:28px;box-sizing:border-box;background:#050618;border:1px solid #EAEAEA;border-radius:20px;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:2px;font-size:12px;line-height:18px;color:#FFFFFF;cursor:pointer;font-family:inherit}
+.vbox{width:34px;height:36px;box-sizing:border-box;padding:4px;background:#050618;border:1px solid #EAEAEA;border-radius:2px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ind{position:relative !important;display:inline-block;width:20px;height:20px;border-radius:50%;flex:none;background:radial-gradient(circle,rgba(255,255,255,.6) 0,rgba(255,255,255,.2) 60%,transparent 100%)}
+.ind::after{content:'';position:absolute;left:8px;top:8px;width:4px;height:4px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 6px 1px rgba(255,255,255,.8)}
+.ind.on{background:radial-gradient(circle,rgba(126,242,126,.6) 0,rgba(126,242,126,.2) 60%,transparent 100%)}
+.ind.on::after{background:#7EF27E;box-shadow:0 0 6px 1px rgba(126,242,126,.8)}
+.cga{position:absolute;left:116px;top:518.5px;width:702px;border:1px solid #667085;border-radius:6px;overflow:hidden;background:#1F242D}
+.cga table{border-collapse:collapse;width:100%;table-layout:fixed}
+.cga td{height:26px;border-top:1px solid #667085;border-right:1px solid #667085;text-align:center;color:#FFFFFF;padding:0}
+.cga td:last-child{border-right:none}
+.cga .k{font-size:16px;letter-spacing:-0.2px}
+.cga .v{font-size:14px}
+.dg .shift button,.dg .shift a{pointer-events:auto}
+.ic{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#FFFFFF;flex:none}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:1024px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div style="width: 1280px; height: 1024px; overflow: hidden; font-family: 'HanwhaGothic', sans-serif;">
+  
+
+<div class="v2">
+  
+
+<header style="width: 1280px; height: 96px; box-sizing: border-box; padding: 12px 16px; background: #2E2E2E; display: flex; align-items: center; gap: 12px; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF;">
+  <div style="width: 340px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: baseline; gap: 6px; font-size: 17px; line-height: 24px; white-space: nowrap; overflow: hidden;">
+      <span style="flex: none;">Ship Position :</span>
+      <span style="color: #F37321; overflow: hidden; text-overflow: ellipsis; font-weight: 700;" title="North American ECA">North American ECA</span>
+    </div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">Lat 40° 30′ N · Lon 70° 12′ W</div>
+  </div>
+  <div style="width: 360px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px;">System Status : <span style="height: 24px; padding: 0 12px; border-radius: 12px; background: #0A6935; font-size: 15px; display: inline-flex; align-items: center;">NORMAL</span></div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">UTC 12-08 05:26 · H<sub style="font-size: 10px;">a</sub> 12.4 g/kg · T<sub style="font-size: 10px;">a</sub> 24.6 ℃</div>
+  </div>
+  <a href="V2Alarm.html" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
+    <img src="assets/bell.svg" alt="" style="width: 64px; height: 64px; display: block;">
+    <span style="position: absolute; top: -2px; right: -2px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 13px; line-height: 24px; text-align: center;">3</span>
+  </a>
+  <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+    <img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 150px; height: 38px; display: block;">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px;">
+      <span><span style="color: #FFFFFF;">admin</span> · <span style="color: #FF6B6B;">Super Administrator</span></span>
+      <button type="button" onClick="() =&gt; this.setState({ out: true })" style="height: 40px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; background: transparent; font-family: inherit; font-size: 15px; cursor: pointer;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</button>
+    </div>
+  </div>
+</header>
+
+
+
+  <div class="v2-body">
+    <main class="v2-main">
+      <div class="cb" style="padding: 14px 16px; gap: 10px;">
+        
+        <div style="display: flex; align-items: center; gap: 10px; flex: none;">
+          
+            <button type="button" class="opb run" aria-pressed="true" onClick="() =&gt; locked ? lockMsg() : askOp(o)">
+              
+              <span class="dot"></span>
+              AutoMode Running
+            </button>
+          
+            <button type="button" class="opb" aria-pressed="false" onClick="() =&gt; locked ? lockMsg() : askOp(o)">
+              
+              
+              Leakage Test
+            </button>
+          
+            <button type="button" class="opb" aria-pressed="false" onClick="() =&gt; locked ? lockMsg() : askOp(o)">
+              
+              
+              Preheating
+            </button>
+          
+            <button type="button" class="opb" aria-pressed="false" onClick="() =&gt; locked ? lockMsg() : askOp(o)">
+              
+              
+              Background
+            </button>
+          
+          <span class="new">NEW</span>
+          <div class="seg2" role="group" aria-label="운전 모드" style="margin-left: auto;">
+            <button type="button" class="on" onClick="() =&gt; locked ? lockMsg() : askMode('Auto')">Auto</button>
+            <button type="button" class="" onClick="() =&gt; locked ? lockMsg() : askMode('Manual')">Manual</button>
+          </div>
+        </div>
+        <div class="t-sm" style="color: #D0D5DD; flex: none;">Auto · points switch in order (now M/E #1). Switch to Manual to choose a sampling line.</div>
+
+        
+        <div style="flex: 1; min-height: 0; position: relative; background: #1B2029; border: 1px solid #3A4250; border-radius: 6px; overflow: hidden;">
+          
+            <div style="padding: 10px 0 0 8px;">
+<div style="position: relative; width: 1020px; height: 702.5px; overflow: hidden;">
+<div class="dg" role="img" aria-label="6 measuring points, now sampling M/E #1" style="position: absolute; left: 0; top: 0; width: 1020px; height: 698.5px; transform: scale(1.0000); transform-origin: 0 0;">
+            <div style="left: 0; top: 320px; width: 1020px; height: 188px; background: #29303B; border-radius: 4px;"></div>
+
+            
+              <div style="left: 0px; top: 0; width: 150px; height: 470px;">
+                <button type="button" class="clbl" style="left: 0; top: 0; border: 2px solid #15D557; color: #FFFFFF; font-family: inherit; cursor: pointer; box-sizing: border-box;" aria-label="M/E #1 (measuring) — tap to change sampling line" onClick="() =&gt; askLine(i)">M/E #1</button>
+                <img src="assets/probe.svg" alt="" style="position: absolute; left: 0px; top: 48px; width: 36px; height: 130px;">
+                <div class="cdb" style="left: 38px; top: 48px;"><b>PM</b><i>0.4 mg/m³</i></div>
+                <div class="cdb" style="left: 38px; top: 91px;"><b>Gas Flow</b><i>3.2 sm³/s</i></div>
+                
+                <div style="left: 80px; top: 134px; width: 70px; height: 108px; background: #29303B; border-radius: 4px;"></div>
+                <div class="p" style="left: 16px; top: 164px; width: 70px; height: 2px;"></div>
+                <div style="left: 82px; top: 155px; width: 4px; height: 20px; background: #BAC7D5; border-radius: 1px 0 0 1px;"></div>
+                <div style="left: 86px; top: 147px; width: 4px; height: 36px; background: #BAC7D5; border-radius: 1px 0 0 1px;"></div>
+                <button type="button" aria-label="Probe Heater" style="left: 90px; top: 140px; width: 50px; height: 50px; box-sizing: border-box; background: #050618; border: 2px solid #BAC7D5; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; font-family: inherit; font-size: 12px; line-height: 14px; padding: 0; cursor: pointer;">180°C<span></span></button>
+                <div class="p" style="left: 114px; top: 190px; width: 2px; height: 8px;"></div>
+                <button type="button" class="vbox" aria-label="Gas Probe Solenoid" style="left: 98px; top: 198px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#15D557"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#15D557" stroke-width="0.77"></path></svg></button>
+                <div class="p" style="left: 114px; top: 234px; width: 2px; height: 30px;"></div>
+                <div class="st" style="left: 110px; top: 264px; width: 10px; height: 3px; border-radius: 1px 1px 0 0;"></div>
+                <button type="button" class="pillu" aria-label="HSL Heater" style="left: 82px; top: 267px;"><span class="ind on"></span>165°C</button>
+                <div class="st" style="left: 110px; top: 295px; width: 10px; height: 3px; border-radius: 0 0 1px 1px;"></div>
+                <div class="p" style="left: 114px; top: 298px; width: 2px; height: 34px;"></div>
+                <button type="button" class="vbox" aria-label="Gas Sample Solenoid" style="left: 98px; top: 332px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#15D557"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#15D557" stroke-width="0.77"></path></svg></button>
+                <div class="p" style="left: 114px; top: 368px; width: 2px; height: 18px;"></div>
+                
+                  <div class="p" style="left: 114px; top: 386px; width: 2px; height: 27px;"></div>
+                  <div class="p" style="left: 114px; top: 411px; width: 100px; height: 2px;"></div>
+                
+                
+                
+                
+                
+                
+                
+              </div>
+            
+              <div style="left: 174px; top: 0; width: 150px; height: 470px;">
+                <button type="button" class="clbl" style="left: 0; top: 0; border: 1px solid transparent; color: #FFFFFF; font-family: inherit; cursor: pointer; box-sizing: border-box;" aria-label="M/E #2 — tap to change sampling line" onClick="() =&gt; askLine(i)">M/E #2</button>
+                <img src="assets/probe.svg" alt="" style="position: absolute; left: 0px; top: 48px; width: 36px; height: 130px;">
+                <div class="cdb" style="left: 38px; top: 48px;"><b>PM</b><i>0.5 mg/m³</i></div>
+                <div class="cdb" style="left: 38px; top: 91px;"><b>Gas Flow</b><i>3.5 sm³/s</i></div>
+                
+                <div style="left: 80px; top: 134px; width: 70px; height: 108px; background: #29303B; border-radius: 4px;"></div>
+                <div class="p" style="left: 16px; top: 164px; width: 70px; height: 2px;"></div>
+                <div style="left: 82px; top: 155px; width: 4px; height: 20px; background: #BAC7D5; border-radius: 1px 0 0 1px;"></div>
+                <div style="left: 86px; top: 147px; width: 4px; height: 36px; background: #BAC7D5; border-radius: 1px 0 0 1px;"></div>
+                <button type="button" aria-label="Probe Heater" style="left: 90px; top: 140px; width: 50px; height: 50px; box-sizing: border-box; background: #050618; border: 2px solid #BAC7D5; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; font-family: inherit; font-size: 12px; line-height: 14px; padding: 0; cursor: pointer;">180°C<span></span></button>
+                <div class="p" style="left: 114px; top: 190px; width: 2px; height: 8px;"></div>
+                <button type="button" class="vbox" aria-label="Gas Probe Solenoid" style="left: 98px; top: 198px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#EAEAEA"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#EAEAEA" stroke-width="0.77"></path></svg></button>
+                <div class="p" style="left: 114px; top: 234px; width: 2px; height: 30px;"></div>
+                <div class="st" style="left: 110px; top: 264px; width: 10px; height: 3px; border-radius: 1px 1px 0 0;"></div>
+                <button type="button" class="pillu" aria-label="HSL Heater" style="left: 82px; top: 267px;"><span class="ind on"></span>165°C</button>
+                <div class="st" style="left: 110px; top: 295px; width: 10px; height: 3px; border-radius: 0 0 1px 1px;"></div>
+                <div class="p" style="left: 114px; top: 298px; width: 2px; height: 34px;"></div>
+                <button type="button" class="vbox" aria-label="Gas Sample Solenoid" style="left: 98px; top: 332px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#EAEAEA"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#EAEAEA" stroke-width="0.77"></path></svg></button>
+                <div class="p" style="left: 114px; top: 368px; width: 2px; height: 18px;"></div>
+                
+                
+                
+                  <div class="gs" style="left: 101px; top: 386px; width: 28px; height: 7px;"></div>
+                  <div class="gs" style="left: 26px; top: 392px; width: 184px; height: 40px; border-radius: 2px 0 0 2px;"></div>
+                
+                
+                  <div class="gs" style="left: 19px; top: 398px; width: 7px; height: 28px;"></div>
+                
+                
+                  <div class="gs" style="left: 102px; top: 432px; width: 28px; height: 7px;"></div>
+                  <div class="p" style="left: 114px; top: 439px; width: 2px; height: 30px;"></div>
+                  <div class="p" style="left: 116px; top: 467px; width: 30px; height: 2px;"></div>
+                
+                
+                
+              </div>
+            
+              <div style="left: 348px; top: 0; width: 150px; height: 470px;">
+                <button type="button" class="clbl" style="left: 0; top: 0; border: 1px solid transparent; color: #FFFFFF; font-family: inherit; cursor: pointer; box-sizing: border-box;" aria-label="G/E #1 — tap to change sampling line" onClick="() =&gt; askLine(i)">G/E #1</button>
+                <img src="assets/probe.svg" alt="" style="position: absolute; left: 0px; top: 48px; width: 36px; height: 130px;">
+                <div class="cdb" style="left: 38px; top: 48px;"><b>PM</b><i>0.6 mg/m³</i></div>
+                <div class="cdb" style="left: 38px; top: 91px;"><b>Gas Flow</b><i>3.8 sm³/s</i></div>
+                
+                <div style="left: 80px; top: 134px; width: 70px; height: 108px; background: #29303B; border-radius: 4px;"></div>
+                <div class="p" style="left: 16px; top: 164px; width: 70px; height: 2px;"></div>
+                <div style="left: 82px; top: 155px; width: 4px; height: 20px; background: #BAC7D5; border-radius: 1px 0 0 1px;"></div>
+                <div style="left: 86px; top: 147px; width: 4px; height: 36px; background: #BAC7D5; border-radius: 1px 0 0 1px;"></div>
+                <button type="button" aria-label="Probe Heater" style="left: 90px; top: 140px; width: 50px; height: 50px; box-sizing: border-box; background: #050618; border: 2px solid #BAC7D5; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; font-family: inherit; font-size: 12px; line-height: 14px; padding: 0; cursor: pointer;">180°C<span></span></button>
+                <div class="p" style="left: 114px; top: 190px; width: 2px; height: 8px;"></div>
+                <button type="button" class="vbox" aria-label="Gas Probe Solenoid" style="left: 98px; top: 198px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#EAEAEA"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#EAEAEA" stroke-width="0.77"></path></svg></button>
+                <div class="p" style="left: 114px; top: 234px; width: 2px; height: 30px;"></div>
+                <div class="st" style="left: 110px; top: 264px; width: 10px; height: 3px; border-radius: 1px 1px 0 0;"></div>
+                <button type="button" class="pillu" aria-label="HSL Heater" style="left: 82px; top: 267px;"><span class="ind on"></span>165°C</button>
+                <div class="st" style="left: 110px; top: 295px; width: 10px; height: 3px; border-radius: 0 0 1px 1px;"></div>
+                <div class="p" style="left: 114px; top: 298px; width: 2px; height: 34px;"></div>
+                <button type="button" class="vbox" aria-label="Gas Sample Solenoid" style="left: 98px; top: 332px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#EAEAEA"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#EAEAEA" stroke-width="0.77"></path></svg></button>
+                <div class="p" style="left: 114px; top: 368px; width: 2px; height: 18px;"></div>
+                
+                
+                
+                  <div class="gs" style="left: 101px; top: 386px; width: 28px; height: 7px;"></div>
+                  <div class="gs" style="left: 26px; top: 392px; width: 184px; height: 40px; border-radius: 0;"></div>
+                
+                
+                
+                
+                
+              </div>
+            
+              <div style="left: 522px; top: 0; width: 150px; height: 470px;">
+                <button type="button" class="clbl" style="left: 0; top: 0; border: 1px solid transparent; color: #FFFFFF; font-family: inherit; cursor: pointer; box-sizing: border-box;" aria-label="G/E #2 — tap to change sampling line" onClick="() =&gt; askLine(i)">G/E #2</button>
+                <img src="assets/probe.svg" alt="" style="position: absolute; left: 0px; top: 48px; width: 36px; height: 130px;">
+                <div class="cdb" style="left: 38px; top: 48px;"><b>PM</b><i>0.7 mg/m³</i></div>
+                <div class="cdb" style="left: 38px; top: 91px;"><b>Gas Flow</b><i>4.1 sm³/s</i></div>
+                
+                <div style="left: 80px; top: 134px; width: 70px; height: 108px; background: #29303B; border-radius: 4px;"></div>
+                <div class="p" style="left: 16px; top: 164px; width: 70px; height: 2px;"></div>
+                <div style="left: 82px; top: 155px; width: 4px; height: 20px; background: #BAC7D5; border-radius: 1px 0 0 1px;"></div>
+                <div style="left: 86px; top: 147px; width: 4px; height: 36px; background: #BAC7D5; border-radius: 1px 0 0 1px;"></div>
+                <button type="button" aria-label="Probe Heater" style="left: 90px; top: 140px; width: 50px; height: 50px; box-sizing: border-box; background: #050618; border: 2px solid #BAC7D5; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; font-family: inherit; font-size: 12px; line-height: 14px; padding: 0; cursor: pointer;">180°C<span></span></button>
+                <div class="p" style="left: 114px; top: 190px; width: 2px; height: 8px;"></div>
+                <button type="button" class="vbox" aria-label="Gas Probe Solenoid" style="left: 98px; top: 198px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#EAEAEA"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#EAEAEA" stroke-width="0.77"></path></svg></button>
+                <div class="p" style="left: 114px; top: 234px; width: 2px; height: 30px;"></div>
+                <div class="st" style="left: 110px; top: 264px; width: 10px; height: 3px; border-radius: 1px 1px 0 0;"></div>
+                <button type="button" class="pillu" aria-label="HSL Heater" style="left: 82px; top: 267px;"><span class="ind on"></span>165°C</button>
+                <div class="st" style="left: 110px; top: 295px; width: 10px; height: 3px; border-radius: 0 0 1px 1px;"></div>
+                <div class="p" style="left: 114px; top: 298px; width: 2px; height: 34px;"></div>
+                <button type="button" class="vbox" aria-label="Gas Sample Solenoid" style="left: 98px; top: 332px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#EAEAEA"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#EAEAEA" stroke-width="0.77"></path></svg></button>
+                <div class="p" style="left: 114px; top: 368px; width: 2px; height: 18px;"></div>
+                
+                
+                
+                  <div class="gs" style="left: 101px; top: 386px; width: 28px; height: 7px;"></div>
+                  <div class="gs" style="left: 26px; top: 392px; width: 184px; height: 40px; border-radius: 0;"></div>
+                
+                
+                
+                
+                
+              </div>
+            
+              <div style="left: 696px; top: 0; width: 150px; height: 470px;">
+                <button type="button" class="clbl" style="left: 0; top: 0; border: 1px solid transparent; color: #FFFFFF; font-family: inherit; cursor: pointer; box-sizing: border-box;" aria-label="G/E #3 — tap to change sampling line" onClick="() =&gt; askLine(i)">G/E #3</button>
+                <img src="assets/probe.svg" alt="" style="position: absolute; left: 0px; top: 48px; width: 36px; height: 130px;">
+                <div class="cdb" style="left: 38px; top: 48px;"><b>PM</b><i>0.8 mg/m³</i></div>
+                <div class="cdb" style="left: 38px; top: 91px;"><b>Gas Flow</b><i>4.4 sm³/s</i></div>
+                
+                <div style="left: 80px; top: 134px; width: 70px; height: 108px; background: #29303B; border-radius: 4px;"></div>
+                <div class="p" style="left: 16px; top: 164px; width: 70px; height: 2px;"></div>
+                <div style="left: 82px; top: 155px; width: 4px; height: 20px; background: #BAC7D5; border-radius: 1px 0 0 1px;"></div>
+                <div style="left: 86px; top: 147px; width: 4px; height: 36px; background: #BAC7D5; border-radius: 1px 0 0 1px;"></div>
+                <button type="button" aria-label="Probe Heater" style="left: 90px; top: 140px; width: 50px; height: 50px; box-sizing: border-box; background: #050618; border: 2px solid #BAC7D5; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; font-family: inherit; font-size: 12px; line-height: 14px; padding: 0; cursor: pointer;">180°C<span></span></button>
+                <div class="p" style="left: 114px; top: 190px; width: 2px; height: 8px;"></div>
+                <button type="button" class="vbox" aria-label="Gas Probe Solenoid" style="left: 98px; top: 198px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#EAEAEA"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#EAEAEA" stroke-width="0.77"></path></svg></button>
+                <div class="p" style="left: 114px; top: 234px; width: 2px; height: 30px;"></div>
+                <div class="st" style="left: 110px; top: 264px; width: 10px; height: 3px; border-radius: 1px 1px 0 0;"></div>
+                <button type="button" class="pillu" aria-label="HSL Heater" style="left: 82px; top: 267px;"><span class="ind on"></span>165°C</button>
+                <div class="st" style="left: 110px; top: 295px; width: 10px; height: 3px; border-radius: 0 0 1px 1px;"></div>
+                <div class="p" style="left: 114px; top: 298px; width: 2px; height: 34px;"></div>
+                <button type="button" class="vbox" aria-label="Gas Sample Solenoid" style="left: 98px; top: 332px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#EAEAEA"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#EAEAEA" stroke-width="0.77"></path></svg></button>
+                <div class="p" style="left: 114px; top: 368px; width: 2px; height: 18px;"></div>
+                
+                
+                
+                  <div class="gs" style="left: 101px; top: 386px; width: 28px; height: 7px;"></div>
+                  <div class="gs" style="left: 26px; top: 392px; width: 184px; height: 40px; border-radius: 0 2px 2px 0;"></div>
+                
+                
+                
+                
+                  <div class="gs" style="left: 210px; top: 398px; width: 7px; height: 28px;"></div>
+                
+                
+                  <div class="gs" style="left: 102px; top: 432px; width: 28px; height: 7px;"></div>
+                  <div class="p" style="left: 115px; top: 439px; width: 2px; height: 10px;"></div>
+                  <div class="p" style="left: 41px; top: 447px; width: 175px; height: 2px;"></div>
+                
+              </div>
+            
+              <div style="left: 870px; top: 0; width: 150px; height: 470px;">
+                <button type="button" class="clbl" style="left: 0; top: 0; border: 1px solid transparent; color: #FFFFFF; font-family: inherit; cursor: pointer; box-sizing: border-box;" aria-label="G/E #4 — tap to change sampling line" onClick="() =&gt; askLine(i)">G/E #4</button>
+                <img src="assets/probe.svg" alt="" style="position: absolute; left: 0px; top: 48px; width: 36px; height: 130px;">
+                <div class="cdb" style="left: 38px; top: 48px;"><b>PM</b><i>0.9 mg/m³</i></div>
+                <div class="cdb" style="left: 38px; top: 91px;"><b>Gas Flow</b><i>4.7 sm³/s</i></div>
+                
+                <div style="left: 80px; top: 134px; width: 70px; height: 108px; background: #29303B; border-radius: 4px;"></div>
+                <div class="p" style="left: 16px; top: 164px; width: 70px; height: 2px;"></div>
+                <div style="left: 82px; top: 155px; width: 4px; height: 20px; background: #BAC7D5; border-radius: 1px 0 0 1px;"></div>
+                <div style="left: 86px; top: 147px; width: 4px; height: 36px; background: #BAC7D5; border-radius: 1px 0 0 1px;"></div>
+                <button type="button" aria-label="Probe Heater" style="left: 90px; top: 140px; width: 50px; height: 50px; box-sizing: border-box; background: #050618; border: 2px solid #BAC7D5; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; font-family: inherit; font-size: 12px; line-height: 14px; padding: 0; cursor: pointer;">180°C<span></span></button>
+                <div class="p" style="left: 114px; top: 190px; width: 2px; height: 8px;"></div>
+                <button type="button" class="vbox" aria-label="Gas Probe Solenoid" style="left: 98px; top: 198px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#EAEAEA"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#EAEAEA" stroke-width="0.77"></path></svg></button>
+                <div class="p" style="left: 114px; top: 234px; width: 2px; height: 30px;"></div>
+                <div class="st" style="left: 110px; top: 264px; width: 10px; height: 3px; border-radius: 1px 1px 0 0;"></div>
+                <button type="button" class="pillu" aria-label="HSL Heater" style="left: 82px; top: 267px;"><span class="ind on"></span>165°C</button>
+                <div class="st" style="left: 110px; top: 295px; width: 10px; height: 3px; border-radius: 0 0 1px 1px;"></div>
+                <div class="p" style="left: 114px; top: 298px; width: 2px; height: 34px;"></div>
+                <button type="button" class="vbox" aria-label="Gas Sample Solenoid" style="left: 98px; top: 332px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#EAEAEA"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#EAEAEA" stroke-width="0.77"></path></svg></button>
+                <div class="p" style="left: 114px; top: 368px; width: 2px; height: 18px;"></div>
+                
+                
+                  <div class="p" style="left: 114px; top: 386px; width: 2px; height: 27px;"></div>
+                  <div class="p" style="left: 16px; top: 411px; width: 100px; height: 2px;"></div>
+                
+                
+                
+                
+                
+                
+              </div>
+            
+
+            <div class="shift" style="left: 0px; top: 0; width: 1020px; height: 698.5px; pointer-events: none;">
+            
+            <button type="button" class="pillu" aria-label="Manifold Heater" style="left: 471px; top: 398px; border-color: transparent;"><span class="ind on"></span>170°C</button>
+
+            
+            <div class="p" style="left: 314px; top: 467px; width: 10px; height: 2px;"></div>
+            <div class="st" style="left: 324px; top: 463px; width: 3px; height: 10px; border-radius: 1px 0 0 1px;"></div>
+            <button type="button" class="pillu" aria-label="FTIR Line Heater" style="left: 327px; top: 454px;"><span class="ind on"></span>180°C</button>
+            <div class="st" style="left: 395px; top: 463px; width: 3px; height: 10px; border-radius: 0 1px 1px 0;"></div>
+            <div class="p" style="left: 398px; top: 467px; width: 50px; height: 2px;"></div>
+            <div class="st" style="left: 448px; top: 463px; width: 3px; height: 10px; border-radius: 1px 0 0 1px;"></div>
+            <div class="cdb" style="left: 451px; top: 448.5px; width: 70px; border-color: #FFFFFF;"><b>PT</b><i>950.3 mbar</i></div>
+            <div class="st" style="left: 521px; top: 463px; width: 3px; height: 10px; border-radius: 0 1px 1px 0;"></div>
+            <div class="p" style="left: 524px; top: 467px; width: 50px; height: 2px;"></div>
+            <button type="button" class="vbox" aria-label="Gas Measuring Solenoid" style="left: 574px; top: 451px; width: 36px; height: 34px;"><svg width="26" height="24" viewBox="0 0 22 20" aria-hidden="true"><g transform="rotate(-90 11 10) translate(1 -1)"><g fill="#15D557"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g></g></svg></button>
+            <div class="p" style="left: 610px; top: 467px; width: 40px; height: 2px;"></div>
+            <button type="button" aria-label="Pump" style="left: 650px; top: 455.5px; width: 25px; height: 25px; padding: 0; border: none; background: none; cursor: pointer;"><img src="assets/pump.svg" alt="" style="width: 25px; height: 25px; display: block;"></button>
+            <div class="p" style="left: 675px; top: 467px; width: 30px; height: 2px;"></div>
+            <div class="p" style="left: 703px; top: 468px; width: 2px; height: 50.5px;"></div>
+
+            
+            <div class="cga">
+              <div style="position: static; height: 44px; background: #050618; display: flex; align-items: center; justify-content: center; font-size: 20px; line-height: 30px; letter-spacing: -0.2px; color: #FFFFFF;">Gas Analyzer</div>
+              <table>
+                <colgroup><col style="width: 205px;"><col style="width: 146px;"><col style="width: 205px;"><col style="width: 146px;"></colgroup>
+                <tr><td class="k">Cell Temperature</td><td class="v">191.0 ℃</td><td class="k">Cell Pressure</td><td class="v">1013.2 mbar</td></tr>
+                <tr><td class="k">NO</td><td class="v">412 ppm</td><td class="k">CO₂</td><td class="v">5 %</td></tr>
+                <tr><td class="k">NO₂</td><td class="v">18 ppm</td><td class="k">CH₄</td><td class="v">3 ppm</td></tr>
+                <tr><td class="k">SO₂</td><td class="v">27 ppm</td><td class="k">N₂O</td><td class="v">1 ppm</td></tr>
+                <tr><td class="k">CO</td><td class="v">64 ppm</td><td class="k"></td><td class="v"></td></tr>
+              </table>
+            </div>
+
+            
+            <div style="left: 820px; top: 448.5px; width: 240px; height: 250px;">
+              
+                <div style="left: 18px; top: 0; width: 92px; height: 250px;">
+                  <div class="p" style="left: 45px; top: 0; width: 2px; height: 64px;"></div>
+                  <button type="button" class="vbox" aria-label="N2 Purge" style="left: 29px; top: 20px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#EAEAEA"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#EAEAEA" stroke-width="0.77"></path></svg></button>
+                  <img src="assets/gas-tank.svg" alt="" style="position: absolute; left: 23px; top: 64px; width: 49px; height: 174px;">
+                  <span style="left: 32px; top: 146px; font-size: 20px; line-height: 24px; font-weight: 700; color: #FFFFFF;">N2</span>
+                </div>
+              
+                <div style="left: 120px; top: 0; width: 92px; height: 250px;">
+                  <div class="p" style="left: 45px; top: 0; width: 2px; height: 64px;"></div>
+                  <button type="button" class="vbox" aria-label="Air Purge" style="left: 29px; top: 20px;"><svg width="24" height="26" viewBox="0 0 20 22" aria-hidden="true"><g fill="#EAEAEA"><path d="M6.15 10L12.15 20.96H0.16Z"></path><path d="M6.15 11.54L0.16 0.58H12.15Z"></path><path d="M20 10.77C20 14.17 18.2 16.92 16.92 16.92H13.08V4.62H16.92C18.2 4.62 20 7.37 20 10.77Z"></path></g><path d="M6.15 10.77H13.85" stroke="#EAEAEA" stroke-width="0.77"></path></svg></button>
+                  <img src="assets/gas-tank.svg" alt="" style="position: absolute; left: 23px; top: 64px; width: 49px; height: 174px;">
+                  <span style="left: 30px; top: 146px; font-size: 20px; line-height: 24px; font-weight: 700; color: #FFFFFF;">AIR</span>
+                </div>
+              
+            </div>
+            </div>
+          </div>
+</div>
+            </div>
+          
+          
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 184px; height: 864px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="V2Overview.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Overview</a>
+  
+    <a href="V2History.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="V2Alarm.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Alarm</a>
+  
+    <a href="V2Status.html" aria-current="page" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321; font-weight: 700;">System Status</a>
+  
+    <a href="V2SysConfig.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Setting</a>
+  
+    <a href="V2Trend.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Trend View</a>
+  
+    <a href="V2Report.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Report &amp; Export</a>
+  
+    <a href="V2Manual.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Manual Operation</a>
+  
+    <a href="V2Information.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1280px; height: 64px; box-sizing: border-box; padding: 0 20px; background: #2E2E2E; display: flex; align-items: center; gap: 28px; font-family: 'HanwhaGothic', sans-serif; font-size: 15px; line-height: 20px; color: #FFFFFF; white-space: nowrap;">
+  <span>Ship Name <span style="color: #F37321;">: HO VICTORY</span></span>
+  <span>Ship Type <span style="color: #F37321;">: LNG Carrier</span></span>
+  <span>IMO No. <span style="color: #F37321;">: 9876543</span></span>
+  <span>Gas Flowrate <span style="color: #F37321;">: Carbon Balance</span></span>
+  <span>Mode <span style="color: #F37321;">: Auto</span></span>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="margin-left: auto; width: 128px; height: 38px;">
+</footer>
+
+
+  
+  
+    <div class="scrim">
+      <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="cf-t" style="width: 540px; gap: 16px;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div class="ic" style="background: #B71818;">■</div>
+          <h2 id="cf-t" class="t-page" style="margin: 0; font-weight: 700;">Exit CEMS program?</h2>
+        </div>
+        <p class="t-body" style="margin: 0; color: #D0D5DD;">Monitoring and control from this PC stop until the program is started again.</p>
+        <div class="panel" style="display: flex; flex-direction: column; gap: 6px; font-size: 16px;">
+          <div style="display: flex; gap: 12px;"><span style="width: 150px; color: #98A2B3;">User</span><span style="color: #F4F6F9;">admin · Super Administrator</span></div><div style="display: flex; gap: 12px;"><span style="width: 150px; color: #98A2B3;">Running</span><span style="color: #FBB584;">Auto Mode</span></div>
+        </div>
+        <div style="font-size: 15px; color: #FBB584;">⚠ Auto Mode is running. It stops when the program closes.</div>
+        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+          <button type="button" class="btn btn-o btn-lg" style="min-width: 140px;" onClick="() =&gt; this.setState({ cf: null })">CANCEL</button>
+          <button type="button" class="btn btn-lg" style="min-width: 160px; background: #B71818; color: #FFFFFF; font-weight: 700;" onClick="() =&gt; {
+      const g = cf.go; const nx = { cf: null };
+      if (g.t === 'op') { const r = Object.assign({}, run); r[g.k] = !r[g.k]; nx.run = r; }
+      if (g.t === 'mode') nx.mode = g.to;
+      if (g.t === 'line') nx.act = g.i;
+      if (g.t === 'exit') { nx.closed = true; this.setState(nx); return; }
+      this.setState(nx); say(g.log + ' — recorded in History');
+    }">Exit</button>
+        </div>
+      </div>
+    </div>
+  
+  
+  
+  
+</div>
+
+</div>
+
+</div>
+<script src="dc-components.js"></script>
+<script src="dc-runtime.js"></script>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.addEventListener('submit',function(e){e.preventDefault();});
+try{window.__dcStart("V2ExitConfirm",s);}catch(e){console.error(e);}})();
+</script>
+</body>
+</html>

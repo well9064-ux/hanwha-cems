@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 · 계정 추가 · 입력 오류 · Hanwha CEMS</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+body{margin:0}
+
+body{margin:0}
+.fld{display:flex;flex-direction:column;gap:6px}
+.req{color:#FF6B6B}
+.em{font-size:14px;color:#FF6B6B;min-height:18px}
+.pw{display:flex;align-items:center;height:48px;background:#050618;border:1px solid #9E9E9E;border-radius:6px}
+.pw.err{border-color:#FF5656;box-shadow:0 0 0 1px #FF5656}
+.pw input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:#F4F6F9;font-family:inherit;font-size:17px;font-weight:300;padding:0 14px;height:100%}
+.pw input::placeholder{color:#667085}
+.dd.err{border-color:#FF5656;box-shadow:0 0 0 1px #FF5656}
+.rc{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 16px;border-radius:8px;border:1px solid #3A4250;background:#1F242D;color:#F4F6F9;font-family:inherit;text-align:left;cursor:pointer;width:100%}
+.rc .o{width:24px;height:24px;border:2px solid #FFFFFF;border-radius:50%;flex:none}
+.rc.on{border-color:#21A3E6;background:rgba(10,114,242,0.14)}
+.rc.on .o{border-color:#21A3E6;background:radial-gradient(circle,#21A3E6 0 5.5px,transparent 6px)}
+.rc.dis{opacity:.4;cursor:not-allowed}
+.rc .d{font-size:14px;color:#BAC7D5;line-height:20px}
+.pchip{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:13px;font-size:14px;color:#FFFFFF;white-space:nowrap}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:1024px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div style="width: 1280px; height: 1024px; overflow: hidden; font-family: 'HanwhaGothic', sans-serif;">
+  
+
+<div class="v2">
+  
+
+<header style="width: 1280px; height: 96px; box-sizing: border-box; padding: 12px 16px; background: #2E2E2E; display: flex; align-items: center; gap: 12px; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF;">
+  <div style="width: 340px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: baseline; gap: 6px; font-size: 17px; line-height: 24px; white-space: nowrap; overflow: hidden;">
+      <span style="flex: none;">Ship Position :</span>
+      <span style="color: #F37321; overflow: hidden; text-overflow: ellipsis; font-weight: 700;" title="North American ECA">North American ECA</span>
+    </div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">Lat 40° 30′ N · Lon 70° 12′ W</div>
+  </div>
+  <div style="width: 360px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px;">System Status : <span style="height: 24px; padding: 0 12px; border-radius: 12px; background: #0A6935; font-size: 15px; display: inline-flex; align-items: center;">NORMAL</span></div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">UTC 12-08 05:26 · H<sub style="font-size: 10px;">a</sub> 12.4 g/kg · T<sub style="font-size: 10px;">a</sub> 24.6 ℃</div>
+  </div>
+  <a href="V2Alarm.html" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
+    <img src="assets/bell.svg" alt="" style="width: 64px; height: 64px; display: block;">
+    <span style="position: absolute; top: -2px; right: -2px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 13px; line-height: 24px; text-align: center;">3</span>
+  </a>
+  <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+    <img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 150px; height: 38px; display: block;">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px;">
+      <span><span style="color: #FFFFFF;">admin</span> · <span style="color: #FF6B6B;">Super Administrator</span></span>
+      <button type="button" onClick="() =&gt; this.setState({ out: true })" style="height: 40px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; background: transparent; font-family: inherit; font-size: 15px; cursor: pointer;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</button>
+    </div>
+  </div>
+</header>
+
+
+
+  <div class="v2-body">
+    <main class="v2-main">
+      <div class="cb">
+        
+        <div style="height: 76px; flex: none; padding: 0 20px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #667085;">
+          <a href="V2AccountList.html" class="btn btn-o" style="min-width: 128px;"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Back</a>
+          <div style="display: flex; flex-direction: column;">
+            <span class="t-sm">System Setting › Account Management</span>
+            <h1 class="t-page" style="margin: 0;">Add Customer</h1>
+          </div>
+          <span class="new" style="margin-left: 4px;">NEW</span>
+          <span class="t-sm" style="margin-left: auto;">New account</span>
+        </div>
+
+        <div style="flex: 1; min-height: 0; padding: 20px 24px; display: flex; gap: 32px;">
+          
+          <div style="width: 420px; flex: none; display: flex; flex-direction: column; gap: 6px;">
+            <div class="fld">
+              <label class="lbl" for="a-id">User ID <span class="req">*</span></label>
+              <input id="a-id" class="inp err" value="ja" onChange="(e) =&gt; this.setState(Object.assign({ id: e.target.value }, reset()))" maxlength="20" autocomplete="off" placeholder="4–20 letters, numbers, _ . -">
+              <span class="em">User ID: 4–20 letters, numbers, _ . -</span>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="a-pw">Password <span class="req">*</span></label>
+              <div class="pw err">
+                <input id="a-pw" type="password" value="1234" onChange="(e) =&gt; this.setState(Object.assign({ pw: e.target.value }, reset()))" autocomplete="new-password" placeholder="At least 8 characters">
+                <button type="button" class="ibtn" aria-label="비밀번호 표시" aria-pressed="false" style="margin-right: 2px;" onClick="() =&gt; this.setState({ eye: !S.eye })"><img src="assets/eye.svg" alt="" style="width: 22px; height: 22px; opacity: 0.55;"></button>
+              </div>
+              <span class="em">Password must be at least 8 characters.</span>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="a-name">Name <span class="req">*</span></label>
+              <input id="a-name" class="inp err" value="" onChange="(e) =&gt; this.setState(Object.assign({ name: e.target.value }, reset()))" maxlength="40" placeholder="Please enter Name">
+              <span class="em">Please enter Name.</span>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="a-job">Position/Job <span class="req">*</span></label>
+              <div class="dd err">
+                <select id="a-job" onChange="(e) =&gt; this.setState(Object.assign({ job: e.target.value }, reset()))" style="color: #667085;">
+                  <option value="" selected>Please select Position/Job</option><option value="Master">Master</option><option value="Chief Engineer">Chief Engineer</option><option value="Second Engineer">Second Engineer</option><option value="Third Engineer">Third Engineer</option><option value="ETO">ETO</option><option value="Chief Officer">Chief Officer</option>
+                </select>
+                <svg width="14" height="9" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#BAC7D5" stroke-width="1.8" stroke-linecap="round"></path></svg>
+              </div>
+              <span class="em">Please select Position/Job.</span>
+            </div>
+          </div>
+
+          
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
+            <h2 class="t-sec" style="margin: 0;">Permission <span class="req">*</span> <span class="t-sm" style="color: #98A2B3;">Only Engineer and Viewer accounts can be created here</span></h2>
+            <div role="radiogroup" aria-label="Permission" style="display: flex; flex-direction: column; gap: 10px;">
+              
+                <button type="button" class="rc dis" role="radio" aria-checked="false" aria-disabled="true" onClick="() =&gt; locked ? this.setState({ done: '', lockMsg: '🔒 ' + r + ' accounts can’t be created here.' }) : this.setState(Object.assign({ perm: r, lockMsg: '' }, reset()))">
+                  <span class="o"></span>
+                  <span style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
+                    <span><span class="pchip" style="background: #B71818;">Super Administrator</span></span>
+                    <span class="d">All functions including system settings</span>
+                  </span>
+                  <img src="assets/lock.svg" alt="선택 불가" style="width: 22px; height: 22px;">
+                </button>
+              
+                <button type="button" class="rc dis" role="radio" aria-checked="false" aria-disabled="true" onClick="() =&gt; locked ? this.setState({ done: '', lockMsg: '🔒 ' + r + ' accounts can’t be created here.' }) : this.setState(Object.assign({ perm: r, lockMsg: '' }, reset()))">
+                  <span class="o"></span>
+                  <span style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
+                    <span><span class="pchip" style="background: #C2410C;">Administrator</span></span>
+                    <span class="d">Engineer functions + manage Engineer / Viewer accounts</span>
+                  </span>
+                  <img src="assets/lock.svg" alt="선택 불가" style="width: 22px; height: 22px;">
+                </button>
+              
+                <button type="button" class="rc on" role="radio" aria-checked="true" aria-disabled="false" onClick="() =&gt; locked ? this.setState({ done: '', lockMsg: '🔒 ' + r + ' accounts can’t be created here.' }) : this.setState(Object.assign({ perm: r, lockMsg: '' }, reset()))">
+                  <span class="o"></span>
+                  <span style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
+                    <span><span class="pchip" style="background: #1C7FB6;">Engineer</span></span>
+                    <span class="d">Operation and monitoring (Manual Operation, Alarm Acknowledge)</span>
+                  </span>
+                  
+                </button>
+              
+                <button type="button" class="rc" role="radio" aria-checked="false" aria-disabled="false" onClick="() =&gt; locked ? this.setState({ done: '', lockMsg: '🔒 ' + r + ' accounts can’t be created here.' }) : this.setState(Object.assign({ perm: r, lockMsg: '' }, reset()))">
+                  <span class="o"></span>
+                  <span style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
+                    <span><span class="pchip" style="background: #585A64;">Viewer</span></span>
+                    <span class="d">Monitoring only — operation buttons are locked</span>
+                  </span>
+                  
+                </button>
+              
+            </div>
+            <div class="panel" style="display: flex; align-items: center; gap: 16px; margin-top: 4px;">
+              <span class="lbl" style="flex: 1;">Login<br><span class="t-sm" style="color: #98A2B3;">Disabled accounts can't sign in</span></span>
+              <label class="sw"><input type="checkbox" checked onChange="(e) =&gt; this.setState(Object.assign({ on: e.target.checked }, reset()))"><span class="tr"></span><span style="min-width: 70px; color: #15D557;">Enabled</span></label>
+            </div>
+          </div>
+        </div>
+
+        
+        <div style="height: 80px; flex: none; padding: 0 20px; border-top: 1px solid #667085; display: flex; align-items: center; gap: 12px;">
+          <span role="status" style="font-size: 16px; color: #FF6B6B; flex: 1; min-width: 0;">User ID: 4–20 letters, numbers, _ . -</span>
+          <a href="V2AccountList.html" class="btn btn-o btn-lg" style="min-width: 140px;">Cancel</a>
+          
+            <button type="button" class="btn btn-f btn-lg" style="min-width: 160px;" onClick="() =&gt; {
+      if (Object.keys(err).length) return this.setState({ tried: true });
+      if (edit) {
+        const ch = [];
+        if (name !== D.name) ch.push('Name: ' + D.name + ' → ' + name);
+        if (job !== D.job) ch.push('Job Title: ' + D.job + ' → ' + job);
+        if (perm !== D.perm) ch.push('Permission: ' + D.perm + ' → ' + perm);
+        if (on !== D.on) ch.push('Login: ' + (D.on ? 'Enabled' : 'Disabled') + ' → ' + (on ? 'Enabled' : 'Disabled'));
+        if (pw) ch.push('Password: changed');
+        return this.setState({ tried: true, done: ch.length ? '✓ [Account] ' + id + ' modified · ' + ch.join(', ') + ' — recorded in History' : 'No changes to save.' });
+      }
+      this.setState({ tried: true, done: '✓ [Account] ' + id + ' created · Permission: ' + perm + ', Login: ' + (on ? 'Enabled' : 'Disabled') + ' — recorded in History' });
+    }">Create</button>
+          
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 184px; height: 864px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="V2Overview.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Overview</a>
+  
+    <a href="V2History.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="V2Alarm.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Alarm</a>
+  
+    <a href="V2Status.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Status</a>
+  
+    <a href="V2SysConfig.html" aria-current="page" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321; font-weight: 700;">System Setting</a>
+  
+    <a href="V2Trend.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Trend View</a>
+  
+    <a href="V2Report.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Report &amp; Export</a>
+  
+    <a href="V2Manual.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Manual Operation</a>
+  
+    <a href="V2Information.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1280px; height: 64px; box-sizing: border-box; padding: 0 20px; background: #2E2E2E; display: flex; align-items: center; gap: 28px; font-family: 'HanwhaGothic', sans-serif; font-size: 15px; line-height: 20px; color: #FFFFFF; white-space: nowrap;">
+  <span>Ship Name <span style="color: #F37321;">: HO VICTORY</span></span>
+  <span>Ship Type <span style="color: #F37321;">: LNG Carrier</span></span>
+  <span>IMO No. <span style="color: #F37321;">: 9876543</span></span>
+  <span>Gas Flowrate <span style="color: #F37321;">: Carbon Balance</span></span>
+  <span>Mode <span style="color: #F37321;">: Auto</span></span>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="margin-left: auto; width: 128px; height: 38px;">
+</footer>
+
+</div>
+
+</div>
+
+</div>
+<script src="dc-components.js"></script>
+<script src="dc-runtime.js"></script>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.addEventListener('submit',function(e){e.preventDefault();});
+try{window.__dcStart("V2AccountAddError",s);}catch(e){console.error(e);}})();
+</script>
+</body>
+</html>

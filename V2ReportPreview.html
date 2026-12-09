@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 · Report Preview · Summary (3장) · Hanwha CEMS</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+
+body{margin:0}
+.rpv{flex:1;min-height:0;overflow-y:auto;background:#3A404C;padding:20px 0;overscroll-behavior:contain;scrollbar-color:#8A94A6 #2A2F38}
+.rpv::-webkit-scrollbar{width:16px}
+.rpv::-webkit-scrollbar-track{background:#2A2F38}
+.rpv::-webkit-scrollbar-thumb{background:#8A94A6;border-radius:8px;border:3px solid #2A2F38}
+.rpage{width:794px;min-height:1123px;margin:0 auto 20px;background:#16191F;color:#E8ECF1;font-family:'HanwhaGothic',sans-serif;box-sizing:border-box;padding:34px 38px 64px;position:relative;box-shadow:0 2px 12px rgba(0,0,0,.5);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #E97C35;padding-bottom:10px;margin-bottom:16px}
+.rh h2{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
+.rh .pg{font-size:11px;color:#98A2B3}
+.rs{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-size:13px;font-weight:700;letter-spacing:.6px}
+.rs::before{content:'';width:4px;height:16px;background:#4FA1E0;border-radius:1px}
+.rp{background:#20242C;border-radius:4px;padding:12px 14px}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kv div{background:#20242C;border-radius:4px;padding:8px 10px;font-size:10.5px;color:#98A2B3}
+.kv b{display:block;font-size:13px;color:#E8ECF1;margin-top:3px;font-weight:400}
+.card{background:#20242C;border-radius:4px;padding:12px;border-top:3px solid #E97C35}
+.card .l{font-size:10px;color:#98A2B3;letter-spacing:.4px}
+.card .v{font-size:24px;font-weight:700;margin-top:6px}
+.card .u{font-size:11px;color:#BAC7D5;margin-left:4px;font-weight:400}
+.rt{width:100%;border-collapse:collapse;font-size:11px}
+.rt th{background:#050617;color:#E8ECF1;font-weight:700;padding:6px 6px;text-align:center}
+.rt td{border-bottom:1px solid #2E3440;padding:5px 6px;text-align:center;font-weight:300}
+.rt td:first-child{text-align:left;font-weight:400}
+.rt tr.avg td{background:#262B35;font-weight:700}
+.st{display:flex;align-items:center;padding:7px 0;border-bottom:1px solid #2E3440;font-size:12px}
+.st .b{margin-left:auto;padding:2px 10px;border-radius:10px;font-size:10.5px;font-weight:700}
+.rf{position:absolute;left:38px;right:38px;bottom:22px;display:flex;justify-content:space-between;font-size:9px;color:#7D8DA3;border-top:1px solid #2E3440;padding-top:6px;letter-spacing:.3px}
+.tx{font-size:12px;line-height:19px;color:#D0D5DD;margin:0}
+@media print{
+  header,footer,nav[aria-label="메인 메뉴"],.noprint{display:none!important}
+  .v2,.v2-body,.v2-main,.cb,.rpv{width:auto!important;height:auto!important;overflow:visible!important;display:block!important;padding:0!important;background:none!important;border:0!important}
+  .rpage{margin:0;box-shadow:none;break-after:page}
+}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:1024px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div class="v2">
+  
+
+<header style="width: 1280px; height: 96px; box-sizing: border-box; padding: 12px 16px; background: #2E2E2E; display: flex; align-items: center; gap: 12px; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF;">
+  <div style="width: 340px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: baseline; gap: 6px; font-size: 17px; line-height: 24px; white-space: nowrap; overflow: hidden;">
+      <span style="flex: none;">Ship Position :</span>
+      <span style="color: #F37321; overflow: hidden; text-overflow: ellipsis; font-weight: 700;" title="North American ECA">North American ECA</span>
+    </div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">Lat 40° 30′ N · Lon 70° 12′ W</div>
+  </div>
+  <div style="width: 360px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px;">System Status : <span style="height: 24px; padding: 0 12px; border-radius: 12px; background: #0A6935; font-size: 15px; display: inline-flex; align-items: center;">NORMAL</span></div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">UTC 12-08 05:26 · H<sub style="font-size: 10px;">a</sub> 12.4 g/kg · T<sub style="font-size: 10px;">a</sub> 24.6 ℃</div>
+  </div>
+  <a href="V2Alarm.html" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
+    <img src="assets/bell.svg" alt="" style="width: 64px; height: 64px; display: block;">
+    <span style="position: absolute; top: -2px; right: -2px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 13px; line-height: 24px; text-align: center;">3</span>
+  </a>
+  <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+    <img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 150px; height: 38px; display: block;">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px;">
+      <span><span style="color: #FFFFFF;">admin</span> · <span style="color: #FF6B6B;">Super Administrator</span></span>
+      <button type="button" onClick="() =&gt; this.setState({ out: true })" style="height: 40px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; background: transparent; font-family: inherit; font-size: 15px; cursor: pointer;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</button>
+    </div>
+  </div>
+</header>
+
+
+
+  <div class="v2-body">
+    <main class="v2-main">
+      <div class="cb">
+        
+        <div class="noprint" style="height: 76px; flex: none; padding: 0 20px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #667085;">
+          <a href="V2Report.html" class="btn btn-o" style="min-width: 128px;"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Back</a>
+          <div style="display: flex; flex-direction: column;">
+            <span class="t-sm" style="white-space: nowrap;">Report &amp; Export › Report</span>
+            <h1 class="t-page" style="margin: 0; white-space: nowrap;">Report Preview</h1>
+          </div>
+          <span class="new">NEW</span>
+          <span class="t-sm" style="margin-left: auto; text-align: right; white-space: nowrap;">12-01 05:26 ~ 12-08 05:26 UTC<br>Page 1 / 3 · aggregated every 1 day</span>
+          <button type="button" class="ibtn" style="border: 1px solid #0A72F2; background: #243043;" aria-label="이전 페이지" onClick="(e) =&gt; { const el = e.currentTarget.closest('.cb').querySelector('.rpv'); const pg = Math.max(1, (this.state.page || 1) - 1); el.scrollTop = (pg - 1) * 1143; this.setState({ page: pg }); }"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 15.4L12 10.8l4.6 4.6L18 14l-6-6-6 6z" fill="#45BEFC"></path></svg></button>
+          <button type="button" class="ibtn" style="border: 1px solid #0A72F2; background: #243043;" aria-label="다음 페이지" onClick="(e) =&gt; { const el = e.currentTarget.closest('.cb').querySelector('.rpv'); const pg = Math.min(3, (this.state.page || 1) + 1); el.scrollTop = (pg - 1) * 1143; this.setState({ page: pg }); }"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6L12 13.2l4.6-4.6L18 10l-6 6-6-6z" fill="#45BEFC"></path></svg></button>
+          <button type="button" class="btn btn-f" style="min-width: 168px;" onClick="() =&gt; { try { window.print(); } catch (err) {} }"><img src="assets/download.svg" alt="" style="width: 20px; height: 20px;">Print / Save PDF</button>
+        </div>
+        <div class="rpv" onScroll="(e) =&gt; { const el = e.currentTarget; const pg = Math.min(3, Math.floor((el.scrollTop + el.clientHeight / 3) / 1143) + 1); if (pg !== (this.state.page || 1)) this.setState({ page: pg }); }">
+          
+          <section class="rpage" aria-label="Page 1">
+            <div class="rh"><h2>CEMS EMISSION SUMMARY REPORT</h2><span class="pg">PAGE 01 / 03</span></div>
+            <div class="kv">
+              <div>Ship Name<b>HO VICTORY</b></div><div>IMO No.<b>9876543</b></div><div>Measuring Points<b>6 (2 M/E · 4 G/E)</b></div><div>Reporting Period<b style="font-size: 11px;">2026-12-01 05:26 ~ 2026-12-08 05:26</b></div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px;">
+              <div class="card"><div class="l">AVG NOx</div><div class="v">2.8<span class="u">g/kWh</span></div></div><div class="card"><div class="l">AVG SO₂/CO₂</div><div class="v">3.7<span class="u"></span></div></div><div class="card"><div class="l">AVG GHG</div><div class="v">632.1<span class="u">g/kWh</span></div></div><div class="card"><div class="l">DATA AVAILABILITY</div><div class="v">99.2<span class="u">%</span></div></div>
+            </div>
+            <div class="rs">INTEGRATED EMISSION PERFORMANCE <span style="font-weight: 300; color: #98A2B3; letter-spacing: 0;">% of reference by measuring point</span></div>
+            <div class="rp">
+              <div class="svw" style="position: relative; width: 694px; height: 170px;"><svg width="100%" height="100%" viewBox="0 0 694 170" role="img" aria-label="NOx and SO2/CO2 percent of reference by point" style=" display: block;">
+                <line x1="34" y1="142.0" x2="690" y2="142.0" stroke="#2E3440"></line><line x1="34" y1="112.0" x2="690" y2="112.0" stroke="#2E3440"></line><line x1="34" y1="82.0" x2="690" y2="82.0" stroke="#2E3440"></line><line x1="34" y1="52.0" x2="690" y2="52.0" stroke="#2E3440"></line><line x1="34" y1="22.0" x2="690" y2="22.0" stroke="#2E3440"></line>
+                <line x1="34" y1="22" x2="690" y2="22" stroke="#E5484D" stroke-dasharray="5 4" stroke-width="1.5"></line>
+                
+                  <rect x="60.7" y="39.6" width="26.0" height="102.4" fill="#E97C35"></rect>
+                  <rect x="90.7" y="41.3" width="26.0" height="100.7" fill="#3FB68B"></rect>
+                  
+                
+                  <rect x="170.0" y="32.6" width="26.0" height="109.4" fill="#E97C35"></rect>
+                  <rect x="200.0" y="37.2" width="26.0" height="104.8" fill="#3FB68B"></rect>
+                  
+                
+                  <rect x="279.3" y="50.2" width="26.0" height="91.8" fill="#E97C35"></rect>
+                  <rect x="309.3" y="44.3" width="26.0" height="97.7" fill="#3FB68B"></rect>
+                  
+                
+                  <rect x="388.7" y="43.2" width="26.0" height="98.8" fill="#E97C35"></rect>
+                  <rect x="418.7" y="38.5" width="26.0" height="103.5" fill="#3FB68B"></rect>
+                  
+                
+                  <rect x="498.0" y="36.1" width="26.0" height="105.9" fill="#E97C35"></rect>
+                  <rect x="528.0" y="32.6" width="26.0" height="109.4" fill="#3FB68B"></rect>
+                  
+                
+                  <rect x="607.3" y="46.7" width="26.0" height="95.3" fill="#E97C35"></rect>
+                  <rect x="637.3" y="40.3" width="26.0" height="101.7" fill="#3FB68B"></rect>
+                  
+                
+              </svg><div class="svo" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; font-family: HanwhaGothic, sans-serif;"><span style="position: absolute; left: calc(28 / 694 * 100%); top: calc(145.0 / 170 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">0%</span><span style="position: absolute; left: calc(28 / 694 * 100%); top: calc(115.0 / 170 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">25%</span><span style="position: absolute; left: calc(28 / 694 * 100%); top: calc(85.0 / 170 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">50%</span><span style="position: absolute; left: calc(28 / 694 * 100%); top: calc(55.0 / 170 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">75%</span><span style="position: absolute; left: calc(28 / 694 * 100%); top: calc(25.0 / 170 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">100%</span>
+<span style="position: absolute; left: calc(88.7 / 694 * 100%); top: calc(162 / 170 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #D0D5DD;">M/E #1</span><span style="position: absolute; left: calc(198.0 / 694 * 100%); top: calc(162 / 170 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #D0D5DD;">M/E #2</span><span style="position: absolute; left: calc(307.3 / 694 * 100%); top: calc(162 / 170 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #D0D5DD;">G/E #1</span><span style="position: absolute; left: calc(416.7 / 694 * 100%); top: calc(162 / 170 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #D0D5DD;">G/E #2</span><span style="position: absolute; left: calc(526.0 / 694 * 100%); top: calc(162 / 170 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #D0D5DD;">G/E #3</span><span style="position: absolute; left: calc(635.3 / 694 * 100%); top: calc(162 / 170 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 10px; color: #D0D5DD;">G/E #4</span></div></div>
+              <div style="display: flex; gap: 18px; font-size: 10px; color: #BAC7D5;"><span><i style="display: inline-block; width: 10px; height: 10px; background: #E97C35; margin-right: 5px;"></i>NOx (Tier III 3.4 g/kWh = 100 %)</span><span><i style="display: inline-block; width: 10px; height: 10px; background: #3FB68B; margin-right: 5px;"></i>SO₂/CO₂ (4.3 = sulphur 0.10 % = 100 %)</span><span style="color: #E5484D;">- - - 100 % reference</span></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+              <div>
+                <div class="rs">REGULATORY STATUS</div>
+                <div class="rp" style="padding: 4px 14px;">
+                  <div class="st"><span>NOx Tier III limit<br><span style="font-size: 10px; color: #98A2B3;">period max 3.3 / limit 3.4 g/kWh</span></span><span class="b" style="background: #0A6935;">PASSED</span></div><div class="st"><span>NOx Tier II limit<br><span style="font-size: 10px; color: #98A2B3;">period max 3.3 / limit 14.4 g/kWh</span></span><span class="b" style="background: #0A6935;">PASSED</span></div><div class="st"><span>SOx Global Cap<br><span style="font-size: 10px; color: #98A2B3;">period max SO₂/CO₂ 4.6 / 21.7 (S 0.50 %)</span></span><span class="b" style="background: #0A6935;">PASSED</span></div>
+                </div>
+              </div>
+              <div>
+                <div class="rs">HARDWARE DIAGNOSTICS</div>
+                <div class="rp" style="padding: 4px 14px;">
+                  <div class="st"><span>CEMS Data Availability<br><span style="font-size: 10px; color: #98A2B3;">59,996 / 60,480 one-minute records</span></span><span style="margin-left: auto; font-weight: 700;">99.2 %</span></div>
+                  <div class="st" style="border-bottom: 0;"><span>Sampling Flow Rate<br><span style="font-size: 10px; color: #98A2B3;">avg of point averages · range of bin values</span></span><span style="margin-left: auto; font-weight: 700;">2.1 L/min <span style="font-weight: 300; color: #98A2B3;">(1.9–2.3)</span></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="rs">ENGINE-SPECIFIC EMISSION PROFILES <span style="font-weight: 300; color: #98A2B3; letter-spacing: 0;">period average by point</span></div>
+            <table class="rt" style="font-size: 11px;">
+              <thead><tr><th style="text-align: left;">Point</th><th style="width: 128px;">NOx g/kWh</th><th>SO₂ ppm</th><th>CO ppm</th><th>CO₂ %</th><th>CH₄ ppm</th><th>N₂O ppm</th><th>O₂ %</th><th>GHG g/kWh</th></tr></thead>
+              <tbody><tr><td>M/E #1</td><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 56px; height: 6px; background: #2E3440; display: inline-block; position: relative;"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 85%; background: #E97C35;"></span></span>2.9</span></td><td>18.4</td><td>96.0</td><td>5.1</td><td>512.0</td><td>2.1</td><td>13.2</td><td>655.4</td></tr><tr><td>M/E #2</td><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 56px; height: 6px; background: #2E3440; display: inline-block; position: relative;"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 91%; background: #E97C35;"></span></span>3.1</span></td><td>19.9</td><td>104.3</td><td>5.3</td><td>548.2</td><td>2.3</td><td>12.8</td><td>681.0</td></tr><tr><td>G/E #1</td><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 56px; height: 6px; background: #2E3440; display: inline-block; position: relative;"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 76%; background: #E97C35;"></span></span>2.6</span></td><td>16.1</td><td>88.1</td><td>4.6</td><td>14.6</td><td>1.8</td><td>14.1</td><td>598.2</td></tr><tr><td>G/E #2</td><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 56px; height: 6px; background: #2E3440; display: inline-block; position: relative;"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 82%; background: #E97C35;"></span></span>2.8</span></td><td>17.8</td><td>91.7</td><td>4.8</td><td>16.1</td><td>1.9</td><td>13.7</td><td>622.7</td></tr><tr><td>G/E #3</td><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 56px; height: 6px; background: #2E3440; display: inline-block; position: relative;"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 88%; background: #E97C35;"></span></span>3.0</span></td><td>19.6</td><td>99.6</td><td>5.0</td><td>15.3</td><td>2.0</td><td>13.4</td><td>649.1</td></tr><tr><td>G/E #4</td><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 56px; height: 6px; background: #2E3440; display: inline-block; position: relative;"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 79%; background: #E97C35;"></span></span>2.7</span></td><td>16.4</td><td>86.4</td><td>4.5</td><td>13.8</td><td>1.7</td><td>14.3</td><td>585.9</td></tr></tbody>
+            </table>
+            <div class="rf"><span>OFFICIAL ELECTRONIC REPORT · GENERATED BY CEMS REMOTE APPLICATION v1.3</span><span>Generated 2026-12-08 05:26 UTC</span></div>
+          </section>
+
+          
+          <section class="rpage" aria-label="Page 2">
+            <div class="rh"><h2>MAIN ENGINE ANALYSIS</h2><span class="pg">PAGE 02 / 03 · M/E #1, M/E #2</span></div>
+            <div class="rs">EMISSION TREND <span style="font-weight: 300; color: #98A2B3; letter-spacing: 0;">M/E average per 1 day</span></div>
+            <div class="rp">
+              <div class="svw" style="position: relative; width: 694px; height: 230px;"><svg width="100%" height="100%" viewBox="0 0 694 230" role="img" aria-label="Main engine NOx and CH4 trend" style=" display: block;">
+                <line x1="36" y1="200.0" x2="656" y2="200.0" stroke="#2E3440"></line><line x1="36" y1="156.0" x2="656" y2="156.0" stroke="#2E3440"></line><line x1="36" y1="112.0" x2="656" y2="112.0" stroke="#2E3440"></line><line x1="36" y1="68.0" x2="656" y2="68.0" stroke="#2E3440"></line><line x1="36" y1="24.0" x2="656" y2="24.0" stroke="#2E3440"></line>
+                <line x1="36" y1="50.4" x2="656" y2="50.4" stroke="#E5484D" stroke-dasharray="5 4" stroke-width="1.5"></line>
+                
+                
+                  <rect x="61.3" y="68.0" width="18.0" height="132.0" fill="#4FA1E0"></rect>
+                  <rect x="81.3" y="59.5" width="18.0" height="140.5" fill="#E97C35"></rect>
+                  
+                  
+                
+                  <rect x="149.9" y="58.7" width="18.0" height="141.3" fill="#4FA1E0"></rect>
+                  <rect x="169.9" y="60.4" width="18.0" height="139.6" fill="#E97C35"></rect>
+                  
+                  
+                
+                  <rect x="238.4" y="63.0" width="18.0" height="137.0" fill="#4FA1E0"></rect>
+                  <rect x="258.4" y="70.5" width="18.0" height="129.5" fill="#E97C35"></rect>
+                  
+                  
+                
+                  <rect x="327.0" y="74.7" width="18.0" height="125.3" fill="#4FA1E0"></rect>
+                  <rect x="347.0" y="75.1" width="18.0" height="124.9" fill="#E97C35"></rect>
+                  
+                  
+                
+                  <rect x="415.6" y="76.6" width="18.0" height="123.4" fill="#4FA1E0"></rect>
+                  <rect x="435.6" y="67.5" width="18.0" height="132.5" fill="#E97C35"></rect>
+                  
+                  
+                
+                  <rect x="504.1" y="65.9" width="18.0" height="134.1" fill="#4FA1E0"></rect>
+                  <rect x="524.1" y="58.7" width="18.0" height="141.3" fill="#E97C35"></rect>
+                  
+                  
+                
+                  <rect x="592.7" y="58.3" width="18.0" height="141.7" fill="#4FA1E0"></rect>
+                  <rect x="612.7" y="61.7" width="18.0" height="138.3" fill="#E97C35"></rect>
+                  
+                  
+                
+              </svg><div class="svo" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; font-family: HanwhaGothic, sans-serif;"><span style="position: absolute; left: calc(30 / 694 * 100%); top: calc(203.0 / 230 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">0</span><span style="position: absolute; left: calc(662 / 694 * 100%); top: calc(203.0 / 230 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">0</span><span style="position: absolute; left: calc(30 / 694 * 100%); top: calc(159.0 / 230 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">1</span><span style="position: absolute; left: calc(662 / 694 * 100%); top: calc(159.0 / 230 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">175</span><span style="position: absolute; left: calc(30 / 694 * 100%); top: calc(115.0 / 230 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">2</span><span style="position: absolute; left: calc(662 / 694 * 100%); top: calc(115.0 / 230 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">350</span><span style="position: absolute; left: calc(30 / 694 * 100%); top: calc(71.0 / 230 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">3</span><span style="position: absolute; left: calc(662 / 694 * 100%); top: calc(71.0 / 230 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">525</span><span style="position: absolute; left: calc(30 / 694 * 100%); top: calc(27.0 / 230 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">4</span><span style="position: absolute; left: calc(662 / 694 * 100%); top: calc(27.0 / 230 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">700</span>
+<span style="position: absolute; left: calc(40 / 694 * 100%); top: calc(46.4 / 230 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #E5484D;">Tier III 3.4</span>
+<span style="position: absolute; left: calc(70.3 / 694 * 100%); top: calc(64.0 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #BFE0FA;">3.0</span><span style="position: absolute; left: calc(80.3 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-01</span><span style="position: absolute; left: calc(158.9 / 694 * 100%); top: calc(54.7 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #BFE0FA;">3.2</span><span style="position: absolute; left: calc(168.9 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-02</span><span style="position: absolute; left: calc(247.4 / 694 * 100%); top: calc(59.0 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #BFE0FA;">3.1</span><span style="position: absolute; left: calc(257.4 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-03</span><span style="position: absolute; left: calc(336.0 / 694 * 100%); top: calc(70.7 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #BFE0FA;">2.8</span><span style="position: absolute; left: calc(346.0 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-04</span><span style="position: absolute; left: calc(424.6 / 694 * 100%); top: calc(72.6 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #BFE0FA;">2.8</span><span style="position: absolute; left: calc(434.6 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-05</span><span style="position: absolute; left: calc(513.1 / 694 * 100%); top: calc(61.9 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #BFE0FA;">3.0</span><span style="position: absolute; left: calc(523.1 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-06</span><span style="position: absolute; left: calc(601.7 / 694 * 100%); top: calc(54.3 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #BFE0FA;">3.2</span><span style="position: absolute; left: calc(611.7 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-07</span></div></div>
+              <div style="display: flex; gap: 18px; font-size: 10px; color: #BAC7D5;"><span><i style="display: inline-block; width: 10px; height: 10px; background: #4FA1E0; margin-right: 5px;"></i>NOx g/kWh (left 0–4)</span><span><i style="display: inline-block; width: 10px; height: 10px; background: #E97C35; margin-right: 5px;"></i>CH₄ ppm (right 0–700)</span></div>
+            </div>
+            <div class="rs">ANALYSIS REPORT</div>
+            <div class="rp"><p class="tx">2 main engine measuring points were analysed. NOx ranged 2.8–3.2 g/kWh per 1 day (Tier III limit 3.4 g/kWh, period max 3.2). CH₄ slip ranged 496.6–561.9 ppm.</p></div>
+            <div class="rs">MEASURED RAW DATA TABLE <span style="font-weight: 300; color: #98A2B3; letter-spacing: 0;">M/E average per 1 day</span></div>
+            <table class="rt">
+              <thead><tr><th style="text-align: left;">Period</th><th>NOx avg g/kWh</th><th>NOx max g/kWh</th><th>CH₄ ppm</th><th>CO₂ %</th><th>SO₂/CO₂</th></tr></thead>
+              <tbody>
+                <tr class=""><td>12-01</td><td style="color: #8FC8F5;">3.0</td><td>3.3</td><td>558.6</td><td>5.3</td><td>3.7</td></tr><tr class=""><td>12-02</td><td style="color: #8FC8F5;">3.2</td><td>3.5</td><td>555.4</td><td>5.2</td><td>3.6</td></tr><tr class=""><td>12-03</td><td style="color: #8FC8F5;">3.1</td><td>3.4</td><td>515.0</td><td>5.1</td><td>3.6</td></tr><tr class=""><td>12-04</td><td style="color: #8FC8F5;">2.8</td><td>3.1</td><td>496.6</td><td>5.1</td><td>3.8</td></tr><tr class=""><td>12-05</td><td style="color: #8FC8F5;">2.8</td><td>3.1</td><td>527.2</td><td>5.3</td><td>3.8</td></tr><tr class=""><td>12-06</td><td style="color: #8FC8F5;">3.0</td><td>3.3</td><td>561.9</td><td>5.3</td><td>3.7</td></tr><tr class=""><td>12-07</td><td style="color: #8FC8F5;">3.2</td><td>3.5</td><td>549.9</td><td>5.1</td><td>3.6</td></tr><tr class="avg"><td>AVERAGE PERFORMANCE</td><td style="color: #8FC8F5;">3.0</td><td>3.3</td><td>530.1</td><td>5.2</td><td>3.7</td></tr>
+              </tbody>
+            </table>
+            <div class="rf"><span>OFFICIAL ELECTRONIC REPORT · GENERATED BY CEMS REMOTE APPLICATION v1.3</span><span>Generated 2026-12-08 05:26 UTC</span></div>
+          </section>
+
+          
+          <section class="rpage" aria-label="Page 3">
+            <div class="rh"><h2>GENERATOR ANALYSIS</h2><span class="pg">PAGE 03 / 03 · G/E #1, G/E #2, G/E #3, G/E #4</span></div>
+            <div class="rs">EMISSION CONSISTENCY CHECK <span style="font-weight: 300; color: #98A2B3; letter-spacing: 0;">G/E average per 1 day</span></div>
+            <div class="rp">
+              <div class="svw" style="position: relative; width: 694px; height: 230px;"><svg width="100%" height="100%" viewBox="0 0 694 230" role="img" aria-label="Generator SO2/CO2 and CO2 trend" style=" display: block;">
+                <line x1="36" y1="200.0" x2="656" y2="200.0" stroke="#2E3440"></line><line x1="36" y1="156.0" x2="656" y2="156.0" stroke="#2E3440"></line><line x1="36" y1="112.0" x2="656" y2="112.0" stroke="#2E3440"></line><line x1="36" y1="68.0" x2="656" y2="68.0" stroke="#2E3440"></line><line x1="36" y1="24.0" x2="656" y2="24.0" stroke="#2E3440"></line>
+                <line x1="36" y1="48.6" x2="656" y2="48.6" stroke="#E5484D" stroke-dasharray="5 4" stroke-width="1.5"></line>
+                
+                
+                  <rect x="61.3" y="61.0" width="18.0" height="139.0" fill="#3FB68B"></rect>
+                  <rect x="81.3" y="97.8" width="18.0" height="102.2" fill="#8A94A6"></rect>
+                  
+                  
+                
+                  <rect x="149.9" y="67.1" width="18.0" height="132.9" fill="#3FB68B"></rect>
+                  <rect x="169.9" y="92.9" width="18.0" height="107.1" fill="#8A94A6"></rect>
+                  
+                  
+                
+                  <rect x="238.4" y="74.5" width="18.0" height="125.5" fill="#3FB68B"></rect>
+                  <rect x="258.4" y="93.4" width="18.0" height="106.6" fill="#8A94A6"></rect>
+                  
+                  
+                
+                  <rect x="327.0" y="72.4" width="18.0" height="127.6" fill="#3FB68B"></rect>
+                  <rect x="347.0" y="98.6" width="18.0" height="101.4" fill="#8A94A6"></rect>
+                  
+                  
+                
+                  <rect x="415.6" y="63.8" width="18.0" height="136.2" fill="#3FB68B"></rect>
+                  <rect x="435.6" y="100.9" width="18.0" height="99.1" fill="#8A94A6"></rect>
+                  
+                  
+                
+                  <rect x="504.1" y="61.4" width="18.0" height="138.6" fill="#3FB68B"></rect>
+                  <rect x="524.1" y="96.9" width="18.0" height="103.1" fill="#8A94A6"></rect>
+                  
+                  
+                
+                  <rect x="592.7" y="68.6" width="18.0" height="131.4" fill="#3FB68B"></rect>
+                  <rect x="612.7" y="92.4" width="18.0" height="107.6" fill="#8A94A6"></rect>
+                  
+                  
+                
+              </svg><div class="svo" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; font-family: HanwhaGothic, sans-serif;"><span style="position: absolute; left: calc(30 / 694 * 100%); top: calc(203.0 / 230 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">0</span><span style="position: absolute; left: calc(662 / 694 * 100%); top: calc(203.0 / 230 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">0</span><span style="position: absolute; left: calc(30 / 694 * 100%); top: calc(159.0 / 230 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">1</span><span style="position: absolute; left: calc(662 / 694 * 100%); top: calc(159.0 / 230 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">2</span><span style="position: absolute; left: calc(30 / 694 * 100%); top: calc(115.0 / 230 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">3</span><span style="position: absolute; left: calc(662 / 694 * 100%); top: calc(115.0 / 230 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">4</span><span style="position: absolute; left: calc(30 / 694 * 100%); top: calc(71.0 / 230 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">4</span><span style="position: absolute; left: calc(662 / 694 * 100%); top: calc(71.0 / 230 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">6</span><span style="position: absolute; left: calc(30 / 694 * 100%); top: calc(27.0 / 230 * 100%); transform: translate(-100%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">5</span><span style="position: absolute; left: calc(662 / 694 * 100%); top: calc(27.0 / 230 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">8</span>
+<span style="position: absolute; left: calc(40 / 694 * 100%); top: calc(44.6 / 230 * 100%); transform: translate(0, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #E5484D;">4.3 (S 0.10 %)</span>
+<span style="position: absolute; left: calc(70.3 / 694 * 100%); top: calc(57.0 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #B8F0D8;">3.9</span><span style="position: absolute; left: calc(80.3 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-01</span><span style="position: absolute; left: calc(158.9 / 694 * 100%); top: calc(63.1 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #B8F0D8;">3.8</span><span style="position: absolute; left: calc(168.9 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-02</span><span style="position: absolute; left: calc(247.4 / 694 * 100%); top: calc(70.5 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #B8F0D8;">3.6</span><span style="position: absolute; left: calc(257.4 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-03</span><span style="position: absolute; left: calc(336.0 / 694 * 100%); top: calc(68.4 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #B8F0D8;">3.6</span><span style="position: absolute; left: calc(346.0 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-04</span><span style="position: absolute; left: calc(424.6 / 694 * 100%); top: calc(59.8 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #B8F0D8;">3.9</span><span style="position: absolute; left: calc(434.6 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-05</span><span style="position: absolute; left: calc(513.1 / 694 * 100%); top: calc(57.4 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #B8F0D8;">3.9</span><span style="position: absolute; left: calc(523.1 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-06</span><span style="position: absolute; left: calc(601.7 / 694 * 100%); top: calc(64.6 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #B8F0D8;">3.7</span><span style="position: absolute; left: calc(611.7 / 694 * 100%); top: calc(222 / 230 * 100%); transform: translate(-50%, -82%); white-space: nowrap; line-height: 1; font-size: 9px; color: #98A2B3;">12-07</span></div></div>
+              <div style="display: flex; gap: 18px; font-size: 10px; color: #BAC7D5;"><span><i style="display: inline-block; width: 10px; height: 10px; background: #3FB68B; margin-right: 5px;"></i>SO₂/CO₂ (left 0–5)</span><span><i style="display: inline-block; width: 10px; height: 10px; background: #8A94A6; margin-right: 5px;"></i>CO₂ % (right 0–8)</span></div>
+            </div>
+            <div class="rs">STABILITY CHECK</div>
+            <div class="rp"><p class="tx">4 generator measuring points were analysed. NOx varied by ±5.5 % around the period average. Average SO₂/CO₂ was 3.7, well below the global cap of 21.7.</p></div>
+            <div class="rs">STATISTICAL EMISSION RECORD <span style="font-weight: 300; color: #98A2B3; letter-spacing: 0;">G/E average per 1 day</span></div>
+            <table class="rt">
+              <thead><tr><th style="text-align: left;">Period</th><th>NOx avg g/kWh</th><th>CH₄ ppm</th><th>CO₂ %</th><th>O₂ %</th><th>SO₂/CO₂</th></tr></thead>
+              <tbody>
+                <tr class=""><td>12-01</td><td>2.7</td><td>13.9</td><td>4.6</td><td>14.1</td><td style="color: #7FE0B5;">3.9</td></tr><tr class=""><td>12-02</td><td>2.6</td><td>15.0</td><td>4.9</td><td>14.2</td><td style="color: #7FE0B5;">3.8</td></tr><tr class=""><td>12-03</td><td>2.8</td><td>16.1</td><td>4.8</td><td>13.8</td><td style="color: #7FE0B5;">3.6</td></tr><tr class=""><td>12-04</td><td>2.9</td><td>15.6</td><td>4.6</td><td>13.6</td><td style="color: #7FE0B5;">3.6</td></tr><tr class=""><td>12-05</td><td>2.8</td><td>14.2</td><td>4.5</td><td>13.8</td><td style="color: #7FE0B5;">3.9</td></tr><tr class=""><td>12-06</td><td>2.6</td><td>14.0</td><td>4.7</td><td>14.1</td><td style="color: #7FE0B5;">3.9</td></tr><tr class=""><td>12-07</td><td>2.7</td><td>15.3</td><td>4.9</td><td>14.1</td><td style="color: #7FE0B5;">3.7</td></tr><tr class="avg"><td>AVERAGE PERFORMANCE</td><td>2.8</td><td>14.9</td><td>4.7</td><td>13.9</td><td style="color: #7FE0B5;">3.7</td></tr>
+              </tbody>
+            </table>
+            <div class="rf"><span>OFFICIAL ELECTRONIC REPORT · GENERATED BY CEMS REMOTE APPLICATION v1.3</span><span>Generated 2026-12-08 05:26 UTC</span></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 184px; height: 864px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="V2Overview.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Overview</a>
+  
+    <a href="V2History.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="V2Alarm.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Alarm</a>
+  
+    <a href="V2Status.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Status</a>
+  
+    <a href="V2SysConfig.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Setting</a>
+  
+    <a href="V2Trend.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Trend View</a>
+  
+    <a href="V2Report.html" aria-current="page" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321; font-weight: 700;">Report &amp; Export</a>
+  
+    <a href="V2Manual.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Manual Operation</a>
+  
+    <a href="V2Information.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1280px; height: 64px; box-sizing: border-box; padding: 0 20px; background: #2E2E2E; display: flex; align-items: center; gap: 28px; font-family: 'HanwhaGothic', sans-serif; font-size: 15px; line-height: 20px; color: #FFFFFF; white-space: nowrap;">
+  <span>Ship Name <span style="color: #F37321;">: HO VICTORY</span></span>
+  <span>Ship Type <span style="color: #F37321;">: LNG Carrier</span></span>
+  <span>IMO No. <span style="color: #F37321;">: 9876543</span></span>
+  <span>Gas Flowrate <span style="color: #F37321;">: Carbon Balance</span></span>
+  <span>Mode <span style="color: #F37321;">: Auto</span></span>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="margin-left: auto; width: 128px; height: 38px;">
+</footer>
+
+</div>
+
+</div>
+<script src="dc-components.js"></script>
+<script src="dc-runtime.js"></script>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.addEventListener('submit',function(e){e.preventDefault();});
+try{window.__dcStart("V2ReportPreview",s);}catch(e){console.error(e);}})();
+</script>
+</body>
+</html>

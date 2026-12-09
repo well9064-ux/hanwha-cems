@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 · Trend View · Gas (1차 그대로) · Hanwha CEMS</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+body{margin:0}
+
+body{margin:0}
+.seg2{display:inline-flex;height:48px;border:1px solid #06A63D;border-radius:24px;overflow:hidden;background:#050618}
+.seg2 button{min-width:96px;padding:0 16px;border:0;background:transparent;color:#98A2B3;font-family:inherit;font-size:16px;cursor:pointer}
+.seg2 button.on{background:#06A63D;color:#FFFFFF;font-weight:700;border-radius:24px}
+.ptag{height:34px;padding:0 12px;border-radius:4px;border:1px solid #21A3E6;background:transparent;color:#45BEFC;font-family:inherit;font-size:14px;cursor:pointer;align-self:flex-start}
+.ptag.on{background:#21A3E6;color:#FFFFFF;font-weight:700}
+.lgb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #3A4250;background:transparent;color:#F4F6F9;font-family:inherit;font-size:15px;cursor:pointer}
+.lgb i{width:18px;height:3px;border-radius:2px}
+.lgb.off{opacity:.35;text-decoration:line-through}
+.pchip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #3A4250;background:#1F242D;color:#F4F6F9;font-family:inherit;font-size:15px;cursor:pointer}
+.pchip.on{background:#0A72F2;border-color:#0A72F2;font-weight:700}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#FF5656}
+.live i{width:8px;height:8px;border-radius:50%;background:#FF3B3B}
+
+
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Light.otf') format('opentype');font-weight:300}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'HanwhaGothic';src:url('assets/HanwhaGothic-Bold.otf') format('opentype');font-weight:700}
+body{margin:0}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:1024px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div style="width: 1280px; height: 1024px; overflow: hidden; font-family: 'HanwhaGothic', sans-serif;">
+  
+
+<div class="v2">
+  
+
+<header style="width: 1280px; height: 96px; box-sizing: border-box; padding: 12px 16px; background: #2E2E2E; display: flex; align-items: center; gap: 12px; font-family: 'HanwhaGothic', sans-serif; color: #FFFFFF;">
+  <div style="width: 340px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: baseline; gap: 6px; font-size: 17px; line-height: 24px; white-space: nowrap; overflow: hidden;">
+      <span style="flex: none;">Ship Position :</span>
+      <span style="color: #F37321; overflow: hidden; text-overflow: ellipsis; font-weight: 700;" title="North American ECA">North American ECA</span>
+    </div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">Lat 40° 30′ N · Lon 70° 12′ W</div>
+  </div>
+  <div style="width: 360px; height: 72px; box-sizing: border-box; background: #050618; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px;">System Status : <span style="height: 24px; padding: 0 12px; border-radius: 12px; background: #0A6935; font-size: 15px; display: inline-flex; align-items: center;">NORMAL</span></div>
+    <div style="font-size: 15px; line-height: 20px; font-weight: 300; color: #D9E1E5; white-space: nowrap;">UTC 12-08 05:26 · H<sub style="font-size: 10px;">a</sub> 12.4 g/kg · T<sub style="font-size: 10px;">a</sub> 24.6 ℃</div>
+  </div>
+  <a href="V2Alarm.html" aria-label="알람 (발생 3건)" style="position: relative; display: block; width: 64px; height: 64px; flex: none;">
+    <img src="assets/bell.svg" alt="" style="width: 64px; height: 64px; display: block;">
+    <span style="position: absolute; top: -2px; right: -2px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #F6362B; color: #FFFFFF; font-size: 13px; line-height: 24px; text-align: center;">3</span>
+  </a>
+  <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+    <img src="assets/logo-cems.png" alt="CEMS Hanwha Engine CEMS" style="width: 150px; height: 38px; display: block;">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px;">
+      <span><span style="color: #FFFFFF;">admin</span> · <span style="color: #FF6B6B;">Super Administrator</span></span>
+      <button type="button" onClick="() =&gt; this.setState({ out: true })" style="height: 40px; padding: 0 12px; border: 1px solid #585A64; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; color: #F4F6F9; background: transparent; font-family: inherit; font-size: 15px; cursor: pointer;"><img src="assets/logout.svg" alt="" style="width: 18px; height: 18px;">Logout</button>
+    </div>
+  </div>
+</header>
+
+
+
+  <div class="v2-body">
+    <main class="v2-main">
+      <div class="cb">
+        <div style="padding: 16px 16px 0;">
+          <nav class="tabs" aria-label="Trend 구분">
+            <a href="#" class="tab" aria-current="false" onClick="(e) =&gt; { e.preventDefault(); this.setState({ view: 'time', hidden: {} }); }">Time</a>
+            <a href="#" class="tab on" aria-current="page" onClick="(e) =&gt; { e.preventDefault(); this.setState({ view: 'gas', hidden: {} }); }">Gas</a>
+          </nav>
+        </div>
+        <div class="divider"></div>
+        <div style="flex: 1; min-height: 0; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px;">
+          
+          
+          
+            <div style="display: flex; align-items: center; justify-content: space-between; height: 52px; flex: none;">
+              <h1 class="tt">Gas View</h1>
+              <div style="display: flex; align-items: center; gap: 16px;">
+                <label for="gop" class="lbl">Operation</label>
+                <div class="dd" style="width: 260px; height: 52px;">
+                  <select id="gop" onChange="(e) =&gt; this.setState({ op: e.target.value })"><option value="SOx" selected>SOx</option><option value="NOx">NOx</option><option value="GHG &amp; Methane">GHG &amp; Methane</option></select>
+                  <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#F4F6F9" stroke-width="1.6"></path></svg>
+                </div>
+              </div>
+            </div>
+          
+          
+          
+
+          
+          
+
+          
+            <div style="flex: 1; min-height: 0; padding: 4px 8px; display: flex; flex-direction: column;">
+              <span style="font-size: 14px; color: #D9E1E5;">(g/kWh)</span>
+              <div style="position: relative; height: 330px; margin-top: 8px; flex: none;" role="img" aria-label="Measuring point SO₂ bar chart (g/kWh)">
+                
+                  <div style="position: absolute; left: 44px; right: 0; top: 275.0px; border-top: 1px dashed #667085;"></div>
+                  <span style="position: absolute; left: 0; width: 36px; top: 267.0px; text-align: right; font-size: 12px; color: #D9E1E5;">0.0</span>
+                
+                  <div style="position: absolute; left: 44px; right: 0; top: 220.2px; border-top: 1px dashed #667085;"></div>
+                  <span style="position: absolute; left: 0; width: 36px; top: 212.2px; text-align: right; font-size: 12px; color: #D9E1E5;">0.1</span>
+                
+                  <div style="position: absolute; left: 44px; right: 0; top: 165.4px; border-top: 1px dashed #667085;"></div>
+                  <span style="position: absolute; left: 0; width: 36px; top: 157.4px; text-align: right; font-size: 12px; color: #D9E1E5;">0.3</span>
+                
+                  <div style="position: absolute; left: 44px; right: 0; top: 110.6px; border-top: 1px dashed #667085;"></div>
+                  <span style="position: absolute; left: 0; width: 36px; top: 102.6px; text-align: right; font-size: 12px; color: #D9E1E5;">0.4</span>
+                
+                  <div style="position: absolute; left: 44px; right: 0; top: 55.8px; border-top: 1px dashed #667085;"></div>
+                  <span style="position: absolute; left: 0; width: 36px; top: 47.8px; text-align: right; font-size: 12px; color: #D9E1E5;">0.5</span>
+                
+                  <div style="position: absolute; left: 44px; right: 0; top: 1.0px; border-top: 1px dashed #667085;"></div>
+                  <span style="position: absolute; left: 0; width: 36px; top: -7.0px; text-align: right; font-size: 12px; color: #D9E1E5;">0.7</span>
+                
+                
+                  <div style="position: absolute; left: 107.5px; width: 34px; top: 87.1px; height: 187.9px; background: #4A9087;"></div>
+                  <span style="position: absolute; left: 64.5px; width: 120px; top: 284px; text-align: center; font-size: 17px; font-weight: 300; color: #F4F6F9;">M/E #1</span>
+                
+                  <div style="position: absolute; left: 268.5px; width: 34px; top: 106.7px; height: 168.3px; background: #4A9087;"></div>
+                  <span style="position: absolute; left: 225.5px; width: 120px; top: 284px; text-align: center; font-size: 17px; font-weight: 300; color: #F4F6F9;">M/E #2</span>
+                
+                  <div style="position: absolute; left: 429.5px; width: 34px; top: 28.4px; height: 246.6px; background: #4A9087;"></div>
+                  <span style="position: absolute; left: 386.5px; width: 120px; top: 284px; text-align: center; font-size: 17px; font-weight: 300; color: #F4F6F9;">G/E #1</span>
+                
+                  <div style="position: absolute; left: 590.5px; width: 34px; top: 48.0px; height: 227.0px; background: #4A9087;"></div>
+                  <span style="position: absolute; left: 547.5px; width: 120px; top: 284px; text-align: center; font-size: 17px; font-weight: 300; color: #F4F6F9;">G/E #2</span>
+                
+                  <div style="position: absolute; left: 751.5px; width: 34px; top: 67.5px; height: 207.5px; background: #4A9087;"></div>
+                  <span style="position: absolute; left: 708.5px; width: 120px; top: 284px; text-align: center; font-size: 17px; font-weight: 300; color: #F4F6F9;">G/E #3</span>
+                
+                  <div style="position: absolute; left: 912.5px; width: 34px; top: 126.3px; height: 148.7px; background: #4A9087;"></div>
+                  <span style="position: absolute; left: 869.5px; width: 120px; top: 284px; text-align: center; font-size: 17px; font-weight: 300; color: #F4F6F9;">G/E #4</span>
+                
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 14px 62px; margin-top: 4px;">
+                <span style="display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 300;"><span style="width: 12px; height: 12px; background: #4A9087;"></span>SO₂</span>
+              </div>
+              <h3 style="margin: 18px 0 12px; font-size: 20px; line-height: 28px; font-weight: 400;">Live Data</h3>
+              <div style="background: #29303B; border-radius: 6px; padding: 16px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px;">
+                
+                  <div style="display: flex; align-items: center; height: 52px;"><span style="flex: 1; font-size: 17px;">Fuel Type / SFOC</span><span style="flex: 1.6; display: flex; align-items: center; gap: 8px;"><span style="flex: 1; height: 44px; border-radius: 4px; border: 1px solid #667085; background: #2B3442; display: flex; align-items: center; justify-content: center; font-size: 17px;">Gas / Distillate Fuel Oil</span><span style="width: 64px; font-size: 16px;">Type</span></span></div>
+                
+                  <div style="display: flex; align-items: center; height: 52px;"><span style="flex: 1; font-size: 17px;">SO₂/CO₂ Ratio</span><span style="flex: 1.6; display: flex; align-items: center; gap: 8px;"><span style="flex: 1; height: 44px; border-radius: 4px; border: 1px solid #667085; background: #2B3442; display: flex; align-items: center; justify-content: center; font-size: 17px;">4.12</span><span style="width: 64px; font-size: 16px;">µg/m²</span></span></div>
+                
+                  <div style="display: flex; align-items: center; height: 52px;"><span style="flex: 1; font-size: 17px;">SO₂ emissions</span><span style="flex: 1.6; display: flex; align-items: center; gap: 8px;"><span style="flex: 1; height: 44px; border-radius: 4px; border: 1px solid #667085; background: #2B3442; display: flex; align-items: center; justify-content: center; font-size: 17px;">0.44</span><span style="width: 64px; font-size: 16px;">g/kWh</span></span></div>
+                
+                  <div style="display: flex; align-items: center; height: 52px;"><span style="flex: 1; font-size: 17px;">CO₂ emissions</span><span style="flex: 1.6; display: flex; align-items: center; gap: 8px;"><span style="flex: 1; height: 44px; border-radius: 4px; border: 1px solid #667085; background: #2B3442; display: flex; align-items: center; justify-content: center; font-size: 17px;">668.02</span><span style="width: 64px; font-size: 16px;">g/kWh</span></span></div>
+                
+              </div>
+            </div>
+          
+
+          
+          
+        </div>
+      </div>
+    </main>
+    
+
+<nav aria-label="메인 메뉴" style="width: 184px; height: 864px; box-sizing: border-box; background: #2E2E2E; border-top: 1px solid #585A64; display: flex; flex-direction: column; font-family: 'HanwhaGothic', sans-serif;">
+  
+    <a href="V2Overview.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Overview</a>
+  
+    <a href="V2History.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">History</a>
+  
+    <a href="V2Alarm.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Alarm</a>
+  
+    <a href="V2Status.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Status</a>
+  
+    <a href="V2SysConfig.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">System Setting</a>
+  
+    <a href="V2Trend.html" aria-current="page" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: #F37321; font-weight: 700;">Trend View</a>
+  
+    <a href="V2Report.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Report &amp; Export</a>
+  
+    <a href="V2Manual.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Manual Operation</a>
+  
+    <a href="V2Information.html" aria-current="false" style="display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 20px; font-size: 17px; line-height: 22px; color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #585A64; background: linear-gradient(180deg, rgba(74,75,77,0.5), #343537);">Information</a>
+  
+</nav>
+
+  </div>
+  
+
+<footer style="width: 1280px; height: 64px; box-sizing: border-box; padding: 0 20px; background: #2E2E2E; display: flex; align-items: center; gap: 28px; font-family: 'HanwhaGothic', sans-serif; font-size: 15px; line-height: 20px; color: #FFFFFF; white-space: nowrap;">
+  <span>Ship Name <span style="color: #F37321;">: HO VICTORY</span></span>
+  <span>Ship Type <span style="color: #F37321;">: LNG Carrier</span></span>
+  <span>IMO No. <span style="color: #F37321;">: 9876543</span></span>
+  <span>Gas Flowrate <span style="color: #F37321;">: Carbon Balance</span></span>
+  <span>Mode <span style="color: #F37321;">: Auto</span></span>
+  <img src="assets/logo-hanwha.png" alt="Hanwha" style="margin-left: auto; width: 128px; height: 38px;">
+</footer>
+
+</div>
+
+</div>
+
+</div>
+<script src="dc-components.js"></script>
+<script src="dc-runtime.js"></script>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.addEventListener('submit',function(e){e.preventDefault();});
+try{window.__dcStart("V2TrendGas",s);}catch(e){console.error(e);}})();
+</script>
+</body>
+</html>

@@ -138,7 +138,7 @@
     var out = [];
     seen = {}; mounted = [];
     try { renderComp(PAGE, {}, 'root', out); } catch (err) { rendering = false; console.error(err); return; }
-    for (var p in insts) if (!seen[p]) delete insts[p];
+    for (var p in insts) if (!seen[p]) { try { if (insts[p].componentWillUnmount) insts[p].componentWillUnmount(); } catch (e) {} delete insts[p]; }
     patchChildren(root, prev, out, false); prev = out;
     rendering = false;
     var m = mounted; mounted = [];

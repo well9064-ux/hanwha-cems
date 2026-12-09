@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 · 로그인 (신규) · Hanwha CEMS</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+
+body{margin:0}
+.lf{display:flex;align-items:center;height:60px;background:#050618;border:1px solid #9E9E9E;border-radius:6px}
+.lf.err{border-color:#FF5656;box-shadow:0 0 0 1px #FF5656}
+.lf input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:#F4F6F9;font-family:inherit;font-size:18px;font-weight:300;height:100%}
+.lf input::placeholder{color:#667085}
+.qa{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:8px 12px;border-radius:6px;border:1px solid #3A4250;background:#1F242D;color:#F4F6F9;font-family:inherit;font-size:16px;cursor:pointer;flex:1;min-width:0}
+.qa .r{font-size:12px}
+.qa.on{border-color:#21A3E6;box-shadow:inset 0 0 0 1px #21A3E6}
+
+html,body{margin:0;height:100%;background:#16181d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:1024px;transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+
+<div class="v2" style="flex-direction: row; background: #1F242D;">
+  <div style="width: 560px; height: 1024px; background: #050618; display: flex; align-items: center; justify-content: center;">
+    <img src="assets/logo-signin.png" alt="CEMS Hanwha Engine CEMS" style="width: 380px; height: 321px;">
+  </div>
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 100px; gap: 28px;">
+    <div style="display: flex; align-items: center; gap: 12px;"><h1 style="margin: 0; font-size: 34px; line-height: 42px; font-weight: 700;">Login</h1><span class="new">NEW</span></div>
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <label for="lg-id" class="lbl">User ID</label>
+      <div class="lf">
+        <img src="assets/user.svg" alt="" style="width: 24px; height: 24px; margin: 0 14px;">
+        <input id="lg-id" type="text" autocomplete="username" placeholder="Please enter your ID" value="admin" onChange="(e) =&gt; this.setState({ id: e.target.value, err: '', bad: '' })">
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <label for="lg-pw" class="lbl">Password</label>
+      <div class="lf">
+        <img src="assets/lock.svg" alt="" style="width: 24px; height: 24px; margin: 0 14px;">
+        <input id="lg-pw" type="password" autocomplete="current-password" placeholder="Please enter your password" value="" onChange="(e) =&gt; this.setState({ pw: e.target.value, err: '', bad: '' })">
+        <button type="button" class="ibtn" aria-label="비밀번호 표시" aria-pressed="false" style="margin-right: 6px;" onClick="() =&gt; this.setState({ eye: !S.eye })"><img src="assets/eye.svg" alt="" style="width: 24px; height: 24px; opacity: 0.55;"></button>
+      </div>
+    </div>
+    <div role="alert" style="min-height: 24px; font-size: 16px; color: #FF6B6B;"></div>
+    
+    
+      <button type="button" class="btn btn-f btn-lg" style="width: 100%; min-height: 60px; font-size: 20px;" onClick="() =&gt; {
+      const u = id.trim();
+      if (!u || !pw) return this.setState({ err: 'Please enter your ID and password.', bad: !u ? 'id' : 'pw' });
+      const a = ACC[u];
+      if (!a) return this.setState({ err: 'User ID not found.', bad: 'id' });
+      if (!a.on) return this.setState({ err: 'This account is disabled. Contact your administrator.', bad: 'id' });
+    }">Login</button>
+    
+
+    
+    <div style="margin-top: 12px; border-top: 1px dashed #3A4250; padding-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+      <span class="t-sm" style="color: #98A2B3;">Prototype · sample accounts (password is not checked)</span>
+      <div style="display: flex; gap: 8px;">
+        
+          <button type="button" class="qa on" onClick="() =&gt; this.setState({ id: k, pw: 'password', err: '', bad: '' })"><span>admin</span><span class="r" style="color: #FF6B6B;">Super Administrator</span></button>
+        
+          <button type="button" class="qa" onClick="() =&gt; this.setState({ id: k, pw: 'password', err: '', bad: '' })"><span>dave15</span><span class="r" style="color: #F37321;">Administrator</span></button>
+        
+          <button type="button" class="qa" onClick="() =&gt; this.setState({ id: k, pw: 'password', err: '', bad: '' })"><span>java1</span><span class="r" style="color: #45BEFC;">Engineer</span></button>
+        
+          <button type="button" class="qa" onClick="() =&gt; this.setState({ id: k, pw: 'password', err: '', bad: '' })"><span>guest</span><span class="r" style="color: #98A2B3;">Viewer</span></button>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script src="dc-components.js"></script>
+<script src="dc-runtime.js"></script>
+<script>
+(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/1024);s.style.transform='translate(-50%,-50%) scale('+k+')';}fit();addEventListener('resize',fit);
+document.addEventListener('submit',function(e){e.preventDefault();});
+try{window.__dcStart("V2Login",s);}catch(e){console.error(e);}})();
+</script>
+</body>
+</html>
